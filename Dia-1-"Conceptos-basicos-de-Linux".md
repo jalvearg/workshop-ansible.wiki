@@ -137,7 +137,7 @@ Para poder utilizar el editor vi debemos entender el siguiente flujo basico:
   * Operación básica del editor (abrir, cerrar, escribir ...)
   * Edición masiva a través de `comandos ex`
 
-# Atajos para Vim (Teoria)
+# Atajos para Vi
 
 **Atajos de Edición**
 | Key | Descripción |
