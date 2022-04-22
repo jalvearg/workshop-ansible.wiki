@@ -1,27 +1,17 @@
-# 1. Sistema de archivos linux
-![](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel002.png)
 
-**Meta:**
-  * Entender los conceptos necesarios para la administración del sistema de archivos linux.
-
-**Objetivos:** 
-  * Describir como se organizan los archivos en Linux, y cual es el propósito de cada directorio en la jerarquía del sistema de archivos.
-
-**Secciones:**
-  * Describiendo el sistema de archivos linux conceptos. (Teoría - Quiz)
-
-**Laboratorio:**
-  * Explorando el sistema de archivos linux.
-
-# Describiendo el sistema de archivos linux conceptos (Teoría)
-
-**Objetivos**:
+**Contenidos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Describir la jerarquía de sistema de archivos linux.
-* Desplazarse e interactuar sobre el sistema de archivos linux.
+*  Estructura de directorios Linux
+*  Edición de archivos con vi
+*  Manejo de archivos comprimidos
+*  Búsqueda de archivos en el sistema de archivos
+*  Manejo básico de usuarios
+*  Instalación de paquetes
 
-# Sistema de archivos linux conceptos (Teoría - Quiz)
 
+
+
+# Sistema de archivos linux conceptos 
 ![Linux FS](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel001.png)
 
 **El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
