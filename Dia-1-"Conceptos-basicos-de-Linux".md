@@ -222,6 +222,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 | -J, --xz | Usa xz para compresion (.tar.xz).|
 
 ```
+```
 
 **Ejemplos .tar**
 <br>
