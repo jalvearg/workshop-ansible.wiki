@@ -207,6 +207,8 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 **El siguiente cuadro indica en resumen de las opciones y funciones de **tar**.**
 ```
+```
+
 | Opción | Descripción |
 | --- | --- |
 | -c, --create | Crea un nuevo archivo.|
