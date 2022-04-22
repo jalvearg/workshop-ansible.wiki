@@ -198,6 +198,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 4. Instalar el servicio vsftpd.
 5. Instalar el servicio httpd
 6. Desinstalar el servicio httpd y sus dependencias
+```
 
 
 # 4. Compresión de archivos y búsquedas.
@@ -205,7 +206,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 **Tar** es una herramienta de línea de comando utilizada para crear y manipular archivos de almacenamiento en sistemas Linux y Unix.
 
 **El siguiente cuadro indica en resumen de las opciones y funciones de **tar**.**
-
+```
 | Opción | Descripción |
 | --- | --- |
 | -c, --create | Crea un nuevo archivo.|
@@ -217,6 +218,8 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 | -z, --gzip | Usa gzip para compresion (.tar.gz).|
 | -j, --bzip2 | Usa bzip2 para compresion (.tar.bz2). |
 | -J, --xz | Usa xz para compresion (.tar.xz).|
+
+```
 
 **Ejemplos .tar**
 <br>
