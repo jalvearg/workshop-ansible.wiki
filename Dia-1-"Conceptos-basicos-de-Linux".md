@@ -170,6 +170,7 @@ rhel84-BaseOS                                                         RHEL84 Bas
 ```
 [root@nova ~]# yum install -y vim 
 ```
+```
 
 
 | Directorio | Descripción |
