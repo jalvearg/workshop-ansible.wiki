@@ -109,3 +109,6 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+
+
+
