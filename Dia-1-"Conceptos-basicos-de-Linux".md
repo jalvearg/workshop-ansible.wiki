@@ -139,8 +139,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 **1. Habilitación de repositorio local**
 ```
-```
-[root@nova ~]# cat /etc/yum.repos.d/rhel84.repo
+[root@prr ~]# cat /etc/yum.repos.d/rhel84.repo
 
 [rhel8.4-BaseOS]
 name=RHEL7 BaseOS Local Repository
@@ -157,18 +156,18 @@ gpgcheck=0
 ```
 **Verificar que el repositorio cargue sin problema**
 ```
-[root@nova ~]# yum repolist
+[root@prr ~]# yum repolist
 Updating Subscription Management repositories.
 Unable to read consumer identity
 This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
 repo id                                                               repo name
 rhel84-AppStream                                                      RHEL84 AppStream Local Repository
 rhel84-BaseOS                                                         RHEL84 BaseOS Local Repository
-[root@nova ~]# yum list all
+[root@prr ~]# yum list all
 ```
 **Instalar software para validar que el repositorio es funcional**
 ```
-[root@nova ~]# yum install -y vim 
+[root@prr ~]# yum install -y vim 
 ```
 ```
 
