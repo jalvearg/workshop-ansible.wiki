@@ -141,33 +141,38 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 **1. Habilitación de repositorio local**
 ```
-
-**Validar el registro automático vía yum**
 ```
-[root@nova ~]# yum clean all
+[root@nova ~]# cat /etc/yum.repos.d/rhel84.repo
+
+[rhel8.4-BaseOS]
+name=RHEL7 BaseOS Local Repository
+baseurl=http://192.168.0.251/rhel84/BaseOS
+enabled=1
+gpgcheck=0
+
+[rhel84-AppStream]
+name=RHEL84 AppStream Local Repository
+baseurl=http://192.168.0.251/rhel84/BaseOS
+enabled=1
+gpgcheck=0
+
+```
+**Verificar que el repositorio cargue sin problema**
+```
 [root@nova ~]# yum repolist
-[root@satellite ~]# yum repolist
-repo id                                          repo name                                                                            status
-rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Server (RPMs)                                             172+29,253
+Updating Subscription Management repositories.
+Unable to read consumer identity
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+repo id                                                               repo name
+rhel84-AppStream                                                      RHEL84 AppStream Local Repository
+rhel84-BaseOS                                                         RHEL84 BaseOS Local Repository
+[root@nova ~]# yum list all
+```
+**Instalar software para validar que el repositorio es funcional**
+```
+[root@nova ~]# yum install -y vim 
 ```
 
-**Quitar registros de un sistema**
-```
-[root@nova ~]# subscription-manager remove --all
-[root@nova ~]# subscription-manager unregister
-[root@nova ~]# subscription-manager clean
-[root@nova ~]# yum clean all
-```
-# Utilizando el gestor de paqueteria yum (Teórico - Demostración)
-
-**Objetivos**:
-  Después de completar esta sección el estudiante estará preparado para:
-* Administrar la paqueteria de software mediante el uso de yum.
-
-# Administrando paqueteria de software con yum (Teórico - Demostración)
-![Linux FS](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel009.png)
-<br>
-**El siguiente cuadro referencial indica en resumen la función de cada directorio del sistema de archivos linux**
 
 | Directorio | Descripción |
 | --- | --- |
@@ -184,87 +189,7 @@ rhel-7-server-rpms/7Server/x86_64                Red Hat Enterprise Linux 7 Serv
 | yum group info '\<groupname>\'| Muestra la información del grupo de paquetes a instalar.|
 | yum group install '\<groupname>\'| Instala el grupo de paquetes indicado.|
 
-# Configurando repositorios locales con yum (Demostrativo)
-**Objetivos**:
-  Después de completar esta sección el estudiante estará preparado para:
-* Gestionar repositorios locales
 
-# Creando repositorios locales mediante la ISO (Demostrativo)
-A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso de la ISO
-<br>
-**1. Descargar la iso de la versión de sistema operativo a utilizar**
-<br> Descargar la iso necesario de la pagina de Red Hat [Descargar ISO](https://access.redhat.com/downloads/). Deberán autenticarse utilizando sus credenciales Red Hat.
-
-**2. Crear una carpeta en el sistema y montar la iso**
-```
-[root@nova ~]# mkdir /mnt/rhel84 ; mount -o loop /root/rhel84.iso /mnt/rhel84
-```
-**3. Configuración del repositorio local**
-```
-[root@nova ~]# cat /etc/yum.repos.d/rhel84.repo
-[rhel84-BaseOS]
-name=RHEL84 BaseOS Local Repository
-baseurl=file:///mnt/rhel84/BaseOS
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel84-AppStream]
-name=RHEL84 AppStream Local Repository
-baseurl=file:///mnt/rhel84/AppStream
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-```
-**Verificar que el repositorio cargue sin problema**
-```
-[root@nova ~]# yum repolist
-Updating Subscription Management repositories.
-Unable to read consumer identity
-This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
-repo id                                                               repo name
-rhel84-AppStream                                                      RHEL84 AppStream Local Repository
-rhel84-BaseOS                                                         RHEL84 BaseOS Local Repository
-[root@nova ~]# yum list all
-```
-**Instalar software para validar que el repositorio es funcional**
-```
-[root@nova ~]# yum install -y vim git net-tools
-```
-
-# Creando repositorios locales mediante enlaces locales (Demostrativo)
-A continuación se indicaran los pasos necesario para la creación de repositorios locales mediante el uso enlaces (ftp - http) locales.
-<br>
-**1. Configuración del repositorio local**
-```
-[root@nova ~]# cat /etc/yum.repos.d/rhel84.repo
-[rhel84-BaseOS]
-name=RHEL84 BaseOS Local Repository
-baseurl=ftp://classroom.opennova.pe/rhel8/BaseOS
-enabled=1
-gpgecheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel84-AppStream]
-name=RHEL84 AppStream Local Repository
-baseurl=ftp://classroom.opennova.pe/rhel8/AppStream
-enabled=1
-gpgecheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-```
-**Verificar que el repositorio cargue sin problema**
-```
-[root@nova ~]# yum repolist
-Updating Subscription Management repositories.
-Unable to read consumer identity
-This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
-repo id                                                               repo name
-rhel84-AppStream                                                      RHEL84 AppStream Local Repository
-rhel84-BaseOS                                                         RHEL84 BaseOS Local Repository
-[root@nova ~]# yum list all
-```
-**Instalar software para validar que el repositorio es funcional**
-```
-[root@nova ~]# yum install -y vim git net-tools
-```
 
 
 # Laboratorio: Configurando repositorio local e instalando software
@@ -277,52 +202,3 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 6. Desinstalar el servicio httpd y sus dependencias
 
 
-Solución:
-
-1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel84.repo y deberá contener las directivas de configuración para los repositorios BaseOS y AppStream.
-```
-[root@nova ~]# cat /etc/yum.repos.d/rhel84.repo
-[rhel84-BaseOS]
-name=RHEL84 BaseOS Local Repository
-baseurl=ftp://classroom.opennova.pe/rhel8/BaseOS
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel84-AppStream]
-name=RHEL84 AppStream Local Repository
-baseurl=ftp://classroom.opennova.pe/rhel8/AppStream
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-```
-
-2. Instalar los paquetes de bash-completion, sos.
-```
-[root@nova ~]# yum install -y bash-completion sos
-```
-3. Instalar el grupo de paquetes Networking Tools.
-```
-[root@nova ~]# yum groupinstall 'Networking Tools'
-```
-4. Instalar el servicio vsftpd.
-```
-[root@nova ~]# yum install -y vsftpd 
-```
-5. Instalar el servicio httpd
-```
-[root@nova ~]# yum install -y httpd
-```
-6. Desinstalar el servicio httpd y sus dependencias
-<br> En este punto con el comando yum history validar que ID contiene la instalación previa de httpd para poder deshacer el cambio.
-```
-[root@nova ~]# yum history
-Updating Subscription Management repositories.
-Unable to read consumer identity
-This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
-ID     | Command line             | Date and time    | Action(s)      | Altered
--------------------------------------------------------------------------------
-     4 | install httpd            | 2020-08-24 00:33 | Install        |   10
-     3 | group install Networking | 2020-08-24 00:29 | Install        |   13
-     2 | install -y vim git net-t | 2020-08-24 00:21 | Install        |   53
-     1 |                          | 2020-08-23 23:43 | Install        |  422 EE
-[root@nova ~]# yum history undo 4
