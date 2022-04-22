@@ -7,7 +7,7 @@
 </h1>
 
 | Host | IP | User | Password |
-| --- | --- | --- | --- | --- | --- | 
+| --- | --- | --- | --- | 
 |workshop-client1  | 192.168.0.44| root |  redhat |
 |workshop-client2  | 192.168.0.45| root |  redhat |
 |workshop-client3  | 192.168.0.46| root |  redhat |
