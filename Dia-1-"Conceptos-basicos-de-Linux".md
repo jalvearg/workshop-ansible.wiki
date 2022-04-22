@@ -129,12 +129,10 @@ Para poder utilizar el editor vi debemos entender el siguiente flujo basico:
 
 # Laboratorio: Editando archivos de configuración utilizando atajos.
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
-2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
-3. Modificar la directiva #ListenAddress 0.0.0.0 a ListenAddress <ipv4_asignada> utilizando el modo de ejecución :%s/\<old\>/\<new\>/g
-4. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
-5. Modificar la directiva #Banner none a Banner /etc/issue que se encuentra en la linea 123, utilizando el modo de ejecucion :\<number_line\> 
-6. Grabar los cambios en un nuevo archivo que se llame sshd_config_template_final.
+1. Editar el archivo sshd_config_template ubicado en el home del usuario root, modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
+2. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
+3. Modificar la directiva #Banner none a Banner /etc/issue que se encuentra en la linea 123, utilizando el modo de ejecucion :\<number_line\> 
+4. Grabar los cambios.
 
 
 # 3. Instalación de paquetes de software
