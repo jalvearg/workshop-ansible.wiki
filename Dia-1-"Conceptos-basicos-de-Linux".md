@@ -169,7 +169,6 @@ rhel84-BaseOS                                                         RHEL84 Bas
 ```
 [root@prr ~]# yum install -y vim 
 ```
-```
 
 
 | Directorio | Descripción |
@@ -187,6 +186,7 @@ rhel84-BaseOS                                                         RHEL84 Bas
 | yum group info '\<groupname>\'| Muestra la información del grupo de paquetes a instalar.|
 | yum group install '\<groupname>\'| Instala el grupo de paquetes indicado.|
 
+```
 
 
 
