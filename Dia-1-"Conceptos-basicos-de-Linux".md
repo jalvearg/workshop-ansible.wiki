@@ -202,34 +202,10 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 
 # 4. Compresión de archivos y búsquedas.
-![](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel010.png)
 
-**Meta:**
-  * Entender los conceptos necesarios para la compresión de archivos y búsquedas 
-
-**Objetivos:** 
-  * Describir como se realizan las compresiones y búsquedas dentro del sistema operativo linux.
-
-**Secciones:**
-  * Describiendo la herramienta de compresión tar. (Teoría - Demostración)
-  * Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
-
-**Laboratorio:**
-  * Respaldo de directorios y búsqueda de archivos.
-  * Generación de SOS Report.
-
-# Describiendo la herramienta de compresión tar. (Teoría - Demostración)
-
-**Objetivos**:
-  Después de completar esta sección el estudiante estará preparado para:
-* Gestionar la compresión de archivos con tar en sus diferentes formatos mas utilizados.
-
-# Compresión de archivos TAR (Teoría - Demostración).
-![tar1](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel011.png)
-<br>
 **Tar** es una herramienta de línea de comando utilizada para crear y manipular archivos de almacenamiento en sistemas Linux y Unix.
 
-**El siguiente cuadro referencial indica en resumen de las opciones y funciones de **tar**.**
+**El siguiente cuadro indica en resumen de las opciones y funciones de **tar**.**
 
 | Opción | Descripción |
 | --- | --- |
@@ -248,32 +224,32 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 <br>
 **Crear archivo .tar**
 ```
-[root@nova ~]# tar -cvf etc.tar /etc
-[root@nova ~]# ls -l /root/etc.tar
+[root@prr ~]# tar -cvf etc.tar /etc
+[root@prr ~]# ls -l /root/etc.tar
 ```
 **Listar archivo .tar**
 ```
-[root@nova ~]# tar -tvf /root/etc.tar
+[root@prr ~]# tar -tvf /root/etc.tar
 ```
 **Extraer archivo .tar**
 ```
-[root@nova ~]# tar -xvf etc.tar
+[root@prr ~]# tar -xvf etc.tar
 ```
 **Ejemplo .tar.gz**
 <br>
 <br>
 **Crear archivo .tar.gz**
 ```
-[root@nova ~]# tar -zcvf etc.tar.gz /etc
-[root@nova ~]# ls -l /root/etc.tar.gz
+[root@prr ~]# tar -zcvf etc.tar.gz /etc
+[root@prr ~]# ls -l /root/etc.tar.gz
 ```
 **Listar archivo .tar.gz**
 ```
-[root@nova ~]# tar -tvf /root/etc.tar.gz
+[root@prr ~]# tar -tvf /root/etc.tar.gz
 ```
 **Extraer archivo .tar.gz**
 ```
-[root@nova ~]# tar -zxvf etc.tar.gz
+[root@prr ~]# tar -zxvf etc.tar.gz
 ```
 **Ejemplos .tar.bz2**
 **NOTA:Validar que el paquete bzip2 este instalado**
@@ -281,16 +257,16 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 <br>
 **Crear archivo .tar.bz2**
 ```
-[root@nova ~]# tar -jcvf etc.tar.bz2 /etc
-[root@nova ~]# ls -l /root/etc.tar.bz2
+[root@prr ~]# tar -jcvf etc.tar.bz2 /etc
+[root@prr ~]# ls -l /root/etc.tar.bz2
 ```
 **Listar archivo .tar.bz2**
 ```
-[root@nova ~]# tar -tvf /root/etc.tar.bz2
+[root@prr ~]# tar -tvf /root/etc.tar.bz2
 ```
 **Extraer archivo .tar.bz2**
 ```
-[root@nova ~]# tar -jxvf etc.tar.gz
+[root@prr ~]# tar -jxvf etc.tar.gz
 ```
 
 **Ejemplos .tar.xz**
@@ -298,94 +274,47 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 <br>
 **Crear archivo .tar.xz**
 ```
-[root@nova ~]# tar -Jcvf etc.tar.xz /etc
-[root@nova ~]# ls -l /root/etc.tar.xz
+[root@prr ~]# tar -Jcvf etc.tar.xz /etc
+[root@prr ~]# ls -l /root/etc.tar.xz
 ```
 **Listar archivo .tar.xz**
 ```
-[root@nova ~]# tar -tvf /root/etc.tar.xz
+[root@prr ~]# tar -tvf /root/etc.tar.xz
 ```
 **Extraer archivo .tar.xz**
 ```
-[root@nova ~]# tar -Jxvf etc.tar.xz
+[root@prr ~]# tar -Jxvf etc.tar.xz
 ```
 **Verificar los pesos para determinar cual tiene mejor compresion**
 ```
-[root@nova ~]# du -sh etc.*
+[root@prr ~]# du -sh etc.*
 21M     etc.tar
 3.6M    etc.tar.bz2
 5.0M    etc.tar.gz
 3.1M    etc.tar.xz
 ```
-**Instalando sosreport para recolectar datos para soporte**
-```
-[root@nova ~]# yum install sos -y
-[root@nova ~]# sosreport
 
-sosreport (version 3.8)
 
-This command will collect diagnostic and configuration information from
-this Red Hat Enterprise Linux system and installed applications.
+# 5.Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
 
-An archive containing the collected information will be generated in
-/var/tmp/sos.kh8e48bc and may be provided to a Red Hat support
-representative.
 
-Any information provided to Red Hat will be treated in accordance with
-the published support policies at:
-
-  https://access.redhat.com/support/
-
-The generated archive may contain data considered sensitive and its
-content should be reviewed by the originating organization before being
-passed to any third party.
-
-No changes will be made to system configuration.
-
-Press ENTER to continue, or CTRL-C to quit.
-
-Please enter the case id that you are generating this report for []: 100203040
-
- Setting up archive ...
- Setting up plugins ...
-[plugin:networking] skipped command 'ip -s macsec show': required kernel modules or services not present (kmods=[macsec] services=[]). Use '--allow-system-changes' to enable collection.
-[plugin:networking] skipped command 'ss -peaonmi': required kernel modules or services not present (kmods=[tcp_diag,udp_diag,inet_diag,unix_diag,netlink_diag,af_packet_diag] services=[]). Use '--allow-system-changes' to enable collection.
- Running plugins. Please wait ...
-
-  Finishing plugins              [Running: yum]                                           ]
-  Finished running plugins
-Creating compressed archive...
-
-Your sosreport has been generated and saved in:
-  /var/tmp/sosreport-nova-100203040-2020-08-24-whaaabp.tar.xz
-
-The checksum is: e51bed0ebdbc593f2dc1802bc336bcb7
-
-Please send this file to your support representative.
-```
-# Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
-**Objetivos**:
-  Después de completar esta sección el estudiante estará preparado para:
-* Utilizar los comandos de búsqueda locate y find.
-
-# Búsquedas con locate y find (Teoría - Demostración).
-![tar1](https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/rhel012.png)
+# Búsquedas con locate y find 
 
 **locate**, es un utilitario que permite hacer búsquedas rápidas dentro del sistema operativo.
 Para utilizar locate debemos tener instalado el paquete mlocate.
 ```
-[root@nova ~]# yum install -y mlocate
+[root@prr ~]# yum install -y mlocate
 ```
 ```
-[root@nova ~]# updatedb
-[root@nova ~]# locate sshd_config
+[root@prr ~]# updatedb
+[root@prr ~]# locate sshd_config
 /etc/ssh/sshd_config
 /root/etc/ssh/sshd_config
 /usr/share/man/man5/sshd_config.5.gz
 ```
 Con la opcion **-i** podemos ignorar el case-sensitive
 ```
-[root@nova ~]# locate -i message
+[root@prr ~]# locate -i message
 ...
 /usr/share/vim/vim80/lang/zh_TW.UTF-8/LC_MESSAGES
 /usr/share/vim/vim80/lang/zh_TW.UTF-8/LC_MESSAGES/vim.mo
@@ -401,12 +330,12 @@ Con la opcion **-i** podemos ignorar el case-sensitive
 **Ejemplos:**
 **Búsqueda en directorios específicos en tiempo real**
 ```
-[root@nova ~]# find /etc -name sshd_config
+[root@prr ~]# find /etc -name sshd_config
 /etc/ssh/sshd_config
 ```
 **Ingorar case-sensitive**
 ```
-[root@nova ~]# find / -iname message
+[root@prr ~]# find / -iname message
 /var/log/MESSAGE
 /usr/lib/modules/4.18.0-193.el8.x86_64/kernel/drivers/message
 /usr/share/mime/message
@@ -415,58 +344,58 @@ Con la opcion **-i** podemos ignorar el case-sensitive
 <br>
 **user**
 ```
-[root@nova ~]# find / -user nova 2> /dev/null
+[root@prr ~]# find / -user prr 2> /dev/null
 /var/spool/mail/nova
-/home/nova
-/home/nova/.bash_logout
-/home/nova/.bash_profile
-/home/nova/.bashrc
+/home/prr
+/home/prr/.bash_logout
+/home/prr/.bash_profile
+/home/prr/.bashrc
 ```
 **group**
 ```
-[root@nova ~]# find / -group nova 2> /dev/null
-/home/nova
-/home/nova/.bash_logout
-/home/nova/.bash_profile
-/home/nova/.bashrc
+[root@prr ~]# find / -group prr 2> /dev/null
+/home/prr
+/home/prr/.bash_logout
+/home/prr/.bash_profile
+/home/prr/.bashrc
 ```
 **uid**
 ```
-[root@nova ~]# find / -uid 1000 2> /dev/null
+[root@prr ~]# find / -uid 1000 2> /dev/null
 /var/spool/mail/nova
-/home/nova
-/home/nova/.bash_logout
-/home/nova/.bash_profile
-/home/nova/.bashrc
+/home/prr
+/home/prr/.bash_logout
+/home/prr/.bash_profile
+/home/prr/.bashrc
 ```
 **gid**
 ```
-[root@nova ~]# find / -gid 1000 2> /dev/null
-/home/nova
-/home/nova/.bash_logout
-/home/nova/.bash_profile
-/home/nova/.bashrc
+[root@prr ~]# find / -gid 1000 2> /dev/null
+/home/prr
+/home/prr/.bash_logout
+/home/prr/.bash_profile
+/home/prr/.bashrc
 ```
 **user and group**
 ```
-[root@nova ~]# find / -user root -group mail 2> /dev/null
+[root@prr ~]# find / -user root -group mail 2> /dev/null
 ```
 
 **Busquedas basadas en permisos**
 <br>
 **perm**
 ```
-[root@nova ~]# find /root/find -perm 600
+[root@prr ~]# find /root/find -perm 600
 /root/find/file600
-[root@nova find]# ls -l /root/find/file600
+[root@prr find]# ls -l /root/find/file600
 -rw-------. 1 root root 0 Aug 24 02:16 /root/find/file600
 ```
 ```
-[root@nova ~]# find /root/find -perm -644
+[root@prr ~]# find /root/find -perm -644
 /root/find
 /root/find/file644
 /root/find/file664
-[root@nova find]# ls -l
+[root@prr find]# ls -l
 total 0
 -rw-------. 1 root root 0 Aug 24 02:16 file600
 -rw-r--r--. 1 root root 0 Aug 24 02:16 file644
@@ -475,66 +404,33 @@ total 0
 drwxr-xr-x. 2 root root 51 Aug 24 02:20 /root/find/
 ```
 ```
-[root@nova ~]# find /root/find -perm /004
+[root@prr ~]# find /root/find -perm /004
 /root/find
 /root/find/file644
 /root/find/file664
-[root@nova find]# ls -ld /root/find/
+[root@prr find]# ls -ld /root/find/
 drwxr-xr-x. 2 root root 51 Aug 24 02:20 /root/find/
 ```
 **Busquedas basadas en tamaño**
 <br>
 **size**
 ```
-[root@nova ~]# dd if=/dev/urandom of=/root/find/size10M bs=1M count=10
+[root@prr ~]# dd if=/dev/urandom of=/root/find/size10M bs=1M count=10
 ```
 ```
-[root@nova ~]# find /root/find -size 10M
+[root@prr ~]# find /root/find -size 10M
 /root/find/size10M
 ```
 ```
-[root@nova ~]# find /root/find -size -10M
+[root@prr ~]# find /root/find -size -10M
 /root/find
 /root/find/file600
 /root/find/file644
 /root/find/file664
 ```
 ```
-[root@nova ~]# find /root/find -size +10M
-[root@nova ~]#
-```
-**Busquedas basadas en minutos**
-<br>
-**mmin**
-```
-[root@nova ~]# find / -mmin 60
-```
-```
-[root@nova ~]# find / -mmin -60
-```
-```
-[root@nova ~]# find / -mmin +60
-```
-
-**Busquedas basadas en tipo**
-<br>
-**f - file**
-```
-[root@nova find]# find /etc -name sshd -type f
-/etc/pam.d/sshd
-/etc/sysconfig/sshd
-```
-**d - directory**
-```
-[root@nova find]# find /etc -name ssh -type d
-/etc/ssh
-```
-**b - bloque**
-```
-[root@nova find]# find /dev -type b
-/dev/sda2
-/dev/sda1
-/dev/sda
+[root@prr ~]# find /root/find -size +10M
+[root@prr ~]#
 ```
 
 # Laboratorio: Explorando el sistema de archivos linux
