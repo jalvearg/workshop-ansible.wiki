@@ -160,8 +160,9 @@ Para poder utilizar el editor vi debemos entender el siguiente flujo basico:
 | H | Mover el cursor al inicio.|
 | M | Mover el cursor al medio.|
 | L | Mover el cursor al final.|
-| gg | Mover el cursor al inicio.|
-| G | Mover el cursor al final.|
+| w | Mover el cursor una palabra hacia la derecha.|
+| b | Mover el cursor una palabra hacia la izquierda.|
+| e | Mover el cursor hasta el último carácter de la palabra actual.|
 | ^ | Mover el cursor al inicio de la linea.|
 | $ | Mover el cursor al final de la linea.|
 
