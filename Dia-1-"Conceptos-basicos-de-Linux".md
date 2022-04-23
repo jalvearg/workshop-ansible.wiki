@@ -300,7 +300,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 ```
 
 
-# 5.Describiendo las opciones de búsqueda de archivos. (Teoría - Demostración)
+# 5.Describiendo las opciones de búsqueda de archivos. 
 
 
 # Búsquedas con locate y find 
@@ -452,7 +452,7 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 # 6. Manejo básico de usuarios y grupos.
 
 
-# Usuarios Locales Linux (Teoría - Demostración)
+
 Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
 **Superusuario**
