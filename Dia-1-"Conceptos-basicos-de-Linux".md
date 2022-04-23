@@ -539,7 +539,7 @@ uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
   Después de completar esta sección el estudiante estará preparado para:
 * Crear grupos locales y entender los archivos de configuración implicados.
 
-# Grupos Locales Linux (Teoría - Demostración)
+# Grupos Locales Linux 
 Hay dos tipos de grupos: **grupos primarios, grupos secundarios o suplementarios.**
 <br>
 <br>**Grupos primarios**
