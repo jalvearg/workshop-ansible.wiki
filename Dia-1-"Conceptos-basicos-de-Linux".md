@@ -501,7 +501,7 @@ El **UID 1000+** es el rango disponible para su asignación a **usuarios regular
 | 5 | Directorio de trabajo.|
 | 6 | Shell.|
 
-# Creación de usuarios locales. (Teoría - Demostración)
+# Creación de usuarios locales. 
 **Comando para crear usuario**
 <br>``useradd <opciones> <username>``
 <br>**Comando para modificar usuario**
@@ -533,7 +533,7 @@ uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
 ```
 [root@prr ~]# userdel -r operador100
 ```
-# Administración de grupos locales. (Teoría - Demostración)
+# Administración de grupos locales. 
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
