@@ -143,13 +143,13 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 [rhel8.4-BaseOS]
 name=RHEL7 BaseOS Local Repository
-baseurl=http://192.168.0.251/rhel84/BaseOS
+baseurl=http://192.168.0.100/rhel84/BaseOS
 enabled=1
 gpgcheck=0
 
 [rhel84-AppStream]
 name=RHEL84 AppStream Local Repository
-baseurl=http://192.168.0.251/rhel84/BaseOS
+baseurl=http://192.168.0.100/rhel84/BaseOS
 enabled=1
 gpgcheck=0
 
