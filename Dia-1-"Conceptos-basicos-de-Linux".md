@@ -613,5 +613,4 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
 6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
 Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán conservar su grupo primario.
-```
 
