@@ -132,6 +132,17 @@ Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalac
 |Red Hat Enterprise Linux 6 | x86_64, i386|
 |Red Hat Enterprise Linux 5 | x86_64, i386|
 
+# Planificar escenarios de despliegue. (Teórico)
+### **Arquitectura del sistema Red Hat Satellite 6**
+<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat101.png?raw=true" width="850" height="600"></p>
+
+
+### **Topología de satélite con cápsula interna**
+<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat103.png?raw=true" width="850" height="600"></p>
+
+### **Topología de satélite con cápsula aislada**
+<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat102.png?raw=true" width="850" height="600"></p>
+
 
 <h1>Entendimiento y visualización del proceso de instalación</h1>
 <p>
