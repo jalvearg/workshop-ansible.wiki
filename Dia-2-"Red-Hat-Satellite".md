@@ -140,7 +140,7 @@ Red Hat Satellite 6 incluye paquetes Puppet compatibles. El programa de instalac
 </p>
 <p>
 <strong>Objetivos:</strong>
-<br>- Instalación de Red Hat Satellite (Demostración)
+<br>- Instalación de Red Hat Satellite (Paso a Paso)
 </p>
 <p>
 <strong>Secciones:</strong>
