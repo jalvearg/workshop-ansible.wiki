@@ -14,5 +14,10 @@
 |workshop-client4  | 192.168.0.47| root |  redhat |
 |workshop-client5  | 192.168.0.48| root |  redhat |
 |workshop-client6  | 192.168.0.49| root |  redhat |
+|workshop-client6  | 192.168.0.50| root |  redhat |
+|workshop-client7  | 192.168.0.51| root |  redhat |
+|workshop-client8  | 192.168.0.52| root |  redhat |
+|workshop-client9  | 192.168.0.53| root |  redhat |
+|workshop-client10  | 192.168.0.54| root |  redhat |
 |satellite.local  | 192.168.0.251| root |  redhat |
 |ansibletower.local  | 192.168.0.250| root |  redhat |
