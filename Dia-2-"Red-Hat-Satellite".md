@@ -243,7 +243,7 @@ Puertos de red opcionales
 |389,636|TCP|LDAP,LDAPS|Comunicaciones satellite, para LDAP y fuentes de autenticación LDAP seguras.|
 |5900 to 5930|TCP|SSL/TLS|Comunicaciones satellite, para la consola NoVNC en la interfaz de usuario web a los hipervisores.|
 
-# Instalación de Red Hat Satellite. (Demostración)
+# Instalación de Red Hat Satellite. (Paso a Paso)
 **Verificando conectividad y resolución DNS**
 ```
 [root@satellite ~]# ping -c1 localhost
