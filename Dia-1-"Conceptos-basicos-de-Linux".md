@@ -604,6 +604,7 @@ developers:x:2000:
 uid=1002(devops) gid=1002(devops) groups=1002(devops),2001(prod),2002(dev),2003(qa)
 
 ```
+```
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Crear el grupo prod con identificador de grupo 2000
