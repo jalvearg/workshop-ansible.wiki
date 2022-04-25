@@ -292,7 +292,7 @@ Es buena idea indicar el el archivo /etc/hosts
 **Habilitación de los siguientes repositorios:**
 ```
 [root@satellite ~]# subscription-manager repos --enable=rhel-7-server-rpms \
---enable=rhel-7-server-satellite-6.9-rpms \
+--enable=rhel-7-server-satellite-6.10-rpms \
 --enable=rhel-7-server-satellite-maintenance-6-rpms \
 --enable=rhel-server-rhscl-7-rpms \
 --enable=rhel-7-server-ansible-2.9-rpms
@@ -359,69 +359,7 @@ There is a screen on:
 [root@satellite ~]# screen -r 3081
 ```
 
-### **Instalacion offline**
-
-Validar que el cliente tenga el repositorio local para Red Hat Enteprise Linux 7.9
-```
-[root@satellite ~]# cat /etc/yum.repos.d/rhel.repo
-[rhel]
-name=rhel
-enabled=1
-baseurl=ftp://classroom.opennova.pe/rhel7
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[selinux]
-name=selinux
-enabled=1
-baseurl=ftp://classroom.opennova.pe/selinux
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-```
-```
-[root@satellite ~]# yum repolist
-```
-Es buena idea indicar el el archivo /etc/hosts
-<br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
-<br>**NOTA: Utilizar las ips y nombres dns asignados**
-```
-192.168.0.151 server01.opennova.pe server01
-```
-
-Instalar paquetes necesarios para su administracion
-```
-[root@satellite ~]# yum install sos wget git net-tools vim mlocate chrony screen bash-completion selinux-policy
-[root@satellite ~]# systemctl start chronyd
-[root@satellite ~]# systemctl enable chronyd
-```
-
-```
-[root@satellite ~]# firewall-cmd \
---add-port="80/tcp" --add-port="443/tcp" \
---add-port="5647/tcp" --add-port="8000/tcp" \
---add-port="8140/tcp" --add-port="9090/tcp" \
---add-port="53/udp" --add-port="53/tcp" \
---add-port="67/udp" --add-port="69/udp" \
---add-port="5000/tcp"
-```
-```
-[root@satellite ~]# firewall-cmd --runtime-to-permanent
-```
-```
-[root@satellite ~]# firewall-cmd --list-all
-```
-```
-[root@satellite ~]# rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[root@satellite ~]# wget ftp://classroom.opennova.pe/sat69.iso
-[root@satellite ~]# mkdir /mnt/sat69
-[root@satellite ~]# mount /root/sat69.iso /mnt/sat69
-[root@satellite ~]# cd /mnt/sat69; ./install_packages
-[root@satellite ~]# satellite-installer --help
-[root@satellite ~]# satellite-installer --scenario satellite \
---foreman-initial-admin-username admin \
---foreman-initial-admin-password redhat
-```
-
-Ingresar a la url `https://satellite.opennova.pe`
+Ingresar a la url `https://satellite.example.com`
 <br>usuario: **admin**
 <br>password: **redhat**
 
