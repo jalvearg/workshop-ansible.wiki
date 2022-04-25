@@ -9,9 +9,8 @@
 </p>
 <p>
 <strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
 <br>- Validación de pre-requisitos para la instalación de Red Hat Satellite.(Teórico)
-<br>- Instalación de Red Hat Satellite. (Demostración)
+<br>- Instalación de Red Hat Satellite. (Procedimiento)
 </p>
 <p>
 <strong>Laboratorios:</strong>
@@ -35,18 +34,15 @@ NOTA: El servidor en el cual se instalara satellite deberá ser dedicado para es
 
 **Requerimientos de almacenamiento**
 
-| Directorio | Tamaño en instalacion | Tamaño en ejecucion|
+| Directorio | Tamaño en instalación | Tamaño en ejecución|
 | --- | --- | --- |
-| /var/cache/pulp/ | 1 MB | 20 GB |
-| /var/lib/pulp/ | 1 MB | 300 GB |
-|/var/lib/mongodb/ | 3.5 GB | 50 GB|
-|/var/lib/qpidd/ | 25 MB | Not Applicable|
-|/var/log/ |10 MB | 10 GB |
-|/var/opt/rh/rh-postgresql12 | 100 MB | 10 GB |
-|/var/spool/squid/ | 0 MB | 10 GB |
+| /var/log | 10 MB | 10 GB |
+| /var/opt/rh/rh-postgresql12/lib/pgsql | 100 MB | 20 GB |
 | /usr | 3 GB | Not Applicable |
 | /opt | 3 GB | Not Applicable |
 | /opt/puppetlabs | 500 MB | Not Applicable |
+| /var/lib/pulp | 1 MB | 300 GB |
+| /var/lib/qpidd/ | 25 MB | Not Applicable |
 
 **Directrices para sistema de archivos**
 * Utilice el sistema de archivos XFS para Red Hat Satellite 6 porque no tiene las limitaciones de inodo que tiene ext4. Debido a que Satellite Server usa muchos enlaces simbólicos, es probable que su sistema se quede sin inodos si usa ext4 con su configuracion por defecto.
