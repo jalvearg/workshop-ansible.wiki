@@ -370,7 +370,7 @@ Ingresar a la url `https://satellite.local`
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat200.png?raw=true" width="800" height="400"></p>
 
 Una vez indicada las credenciales podremos logearnos y accesar al dashboard de satellite
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/master/images/dashboard_sat.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat201.png?raw=true" width="800" height="400"></p>
 
 **Instalar software adicional posterior a la instalacion**
 ```
@@ -492,7 +492,7 @@ Reset to user: admin, password: zaJxRftxb7Gbvca
 **Ingresar con el password y cambiar por uno nuevo**
 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat205.png?raw=true"width="800" height="400"></p>
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat206.png?raw=true"width="800" height="400"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/master/images/dashboard_sat.png?raw=true"width="800" height="400"></p>
 
 **Asignar una contraseña nueva**
 ```
