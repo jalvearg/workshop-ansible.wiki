@@ -320,12 +320,6 @@ NOTA: Para identificar la información de organización,ubicación y fuente de a
 [root@satellite ~]# hammer location list
 
 [root@satellite ~]# hammer auth-source list
----|----------|--------------------
-ID | NOMBRE   | TYPE OF AUTH SOURCE
----|----------|--------------------
-1  | Internal | AuthSourceInternal 
-3  | External | AuthSourceExternal 
----|----------|--------------------
 ```
 
 Listar los usuarios para validar
@@ -337,19 +331,6 @@ ID | LOGIN      | NOMBRE     | EMAIL                  | ADMIN | DISABLED | LAST 
 4  | admin      | Admin User | root@local             | sí    | no       | 2022/04/26 17:42:54 | Internal     
 5  | andy.reyes | Andy Reyes | andy.reyes@example.com | sí    | no       |                     | Internal     
 ---|------------|------------|------------------------|-------|----------|---------------------|--------------
-```
-
-Autenticarse por linea de comandos con el usuario andy.reyes y realizar consultas.
-```
-[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat
-Successfully logged in as 'andy.reyes'.
-
-[root@satellite ~]# hammer organization list
-PEGAR SALIDA
-[root@satellite ~]# hammer location list
-PEGAR SALIDA
-[root@satellite ~]# hammer user list
-PEGAR SALIDA
 ```
 
 Validar el acceso por GUI
@@ -365,21 +346,7 @@ Actualizar la contraseña del usuario andy.reyes
 [Foreman] Password for andy.reyes:
 User [andy.reyes] updated.
 ```
-Validar que ahora acepte la nueva contraseña
-```
-[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat
-Invalid credentials, continuing with session for 'andy.reyes'.
-[root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat123
-Successfully logged in as 'andy.reyes'.
-[root@satellite ~]# hammer user list
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
-8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   | 2020/08/29 17:14:23 | Internal
-5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-```
+Validar que ahora acepte la nueva contraseña volviendo a realizar login.
 
 Borrar el usuario andy.reyes
 ```
@@ -389,12 +356,11 @@ User [andy.reyes] deleted.
 Listar las organizaciones para validar
 ```
 [root@satellite ~]# hammer user list
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
-5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
----|---------------|---------------|---------------------------|-------|---------------------|--------------
+---|-------|------------|------------|-------|----------|---------------------|--------------
+ID | LOGIN | NOMBRE     | EMAIL      | ADMIN | DISABLED | LAST LOGIN          | AUTHORIZED BY
+---|-------|------------|------------|-------|----------|---------------------|--------------
+4  | admin | Admin User | root@local | sí    | no       | 2022/04/26 21:18:17 | Internal     
+---|-------|------------|------------|-------|----------|---------------------|--------------
 ```
 
 # Crear Grupos de usuarios en Satellite por GUI. (Demostrativo)
@@ -421,92 +387,84 @@ En la opción de **roles** seleccionar la **casilla de Administrar** y darle al 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat608_01.png?raw=true"width="800" height="400"></p>
 
 # Crear Grupos de usuario en Satellite por CLI hammer. (Demostrativo)
-Autenticarse utilizando la herramienta hammer
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
-```
+
 Crear el grupo de usuario dba_admins con los datos que se muestran en la siguiente salida.
 ```
-[root@satellite ~]# hammer user-group create --name dba_admins --organization "Default Organization" --location "Default Location" --admin true --users andy.reyes
+[root@satellite ~]# hammer user-group create --name dba_admins --admin true --users andy.reyes
 User group [dba_admins] created.
 ```
 Listar los grupos de usuario para validar
 ```
 [root@satellite ~]# hammer user-group list
----|-------------|------
-ID | NAME        | ADMIN
----|-------------|------
-1  | apps_admins | yes
-2  | dba_admins  | yes
----|-------------|------
+---|------------|------
+ID | NOMBRE     | ADMIN
+---|------------|------
+2  | dba_admins | sí   
+---|------------|------
 ```
 Listar la información del grupo de usuario dba_admins
 
 ```
 [root@satellite ~]# hammer user-group info --name dba_admins
-Id:                   2
-Name:                 dba_admins
-Admin:                yes
-Users:
+ID:                   2
+Nombre:               dba_admins
+Admin:                sí
+Users:                
     andy.reyes
-User groups:
+User groups:          
 
-External user groups:
+External user groups: 
 
-Roles:
-
-Created at:           2020/08/29 18:11:53
-Updated at:           2020/08/29 18:11:53
+Roles:                
 ```
 Listar la información del usuario y verificar que tiene el grupo asociado
 ```
-[root@satellite ~]# hammer user info --login andy.reyes
-Id:                    9
+ID:                    6
 Login:                 andy.reyes
-Name:                  Andy Reyes
-Email:                 andy.reyes@opennova.pe
-Admin:                 yes
-Last login:            2020/08/29 18:45:40
+Nombre:                Andy Reyes
+Email:                 andy.reyes@example.com
+Admin:                 sí
+Disabled:              no
+Last login:            
 Authorized by:         Internal
-Effective admin:       yes
+Effective admin:       sí
 Locale:                default
 Timezone:              default
-Description:
-Default organization:  Default Organization
-Default location:      Default Location
-Roles:
+Descripción:           
+Default organization:  Redhat
+Default location:      Santiago
+Roles:                 
 
-User groups:
+User groups:           
  1) Usergroup: dba_admins
     Roles:
-Inherited User groups:
+Inherited User groups: 
 
-Created at:            2020/08/29 17:05:52
-Updated at:            2020/08/29 18:45:25
+Created at:            2022/04/26 21:25:42
+Updated at:            2022/04/26 21:25:42
 ```
+CAMBIAR
+Crear y agregar un nuevo usuario al grupo dba_admins
+```
+[root@satellite ~]# hammer user create --login andy.reyes --firstname Andy --lastname Reyes --mail andy.reyes@example.com --default-organization 'Redhat' --default-location 'Santiago' --password redhat --auth-source 'Internal' --admin true
 
-Agregar un nuevo usuario al grupo dba_admins
-```
-[root@satellite ~]# hammer user-group add-user --user jaime.zamudio --name dba_admins
+[root@satellite ~]# hammer user-group add-user --user c.suarez --name dba_admins
 The user has been associated.
 [root@satellite ~]# hammer user-group info --name dba_admins
-Id:                   2
-Name:                 dba_admins
-Admin:                yes
-Users:
+ID:                   2
+Nombre:               dba_admins
+Admin:                sí
+Users:                
     andy.reyes
-    jaime.zamudio
-User groups:
+    c.suarez
+User groups:          
 
-External user groups:
+External user groups: 
 
-Roles:
+Roles:                
 
-Created at:           2020/08/29 18:11:53
-Updated at:           2020/08/29 18:11:53
+Created at:           2022/04/26 21:27:14
+Updated at:           2022/04/26 21:27:14
 ```
 
 Modificar el nombre del grupo de usuarios a dbas_admin
@@ -515,26 +473,26 @@ Modificar el nombre del grupo de usuarios a dbas_admin
 User group [dbas_admins] updated.
 [root@satellite ~]# hammer user-group list
 ---|-------------|------
-ID | NAME        | ADMIN
+ID | NOMBRE      | ADMIN
 ---|-------------|------
-1  | apps_admins | yes
-2  | dbas_admins | yes
+2  | dbas_admins | sí   
 ---|-------------|------
+
 [root@satellite ~]# hammer user-group info --name dbas_admins
-Id:                   2
-Name:                 dbas_admins
-Admin:                yes
-Users:
+ID:                   2
+Nombre:               dbas_admins
+Admin:                sí
+Users:                
     andy.reyes
-    jaime.zamudio
-User groups:
+    c.suarez
+User groups:          
 
-External user groups:
+External user groups: 
 
-Roles:
+Roles:                
 
-Created at:           2020/08/29 18:11:53
-Updated at:           2020/08/29 19:20:02
+Created at:           2022/04/26 21:27:14
+Updated at:           2022/04/26 21:44:57
 ```
 
 
@@ -546,11 +504,9 @@ User group [dbas_admins] deleted.
 Listar el grupo de usuario para validar
 ```
 [root@satellite ~]# hammer user-group list
----|-------------|------
-ID | NAME        | ADMIN
----|-------------|------
-1  | apps_admins | yes
----|-------------|------
+---|--------|------
+ID | NOMBRE | ADMIN
+---|--------|------
 ```
 # Crear Roles en Satellite por GUI. (Demostrativo)
 **Administrar > Roles**
@@ -586,56 +542,51 @@ Validar en el perfil de un usuario si en la opción de **roles** ahora se pueda 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat616.png?raw=true"width="800" height="400"></p>
 
 # Crear Roles en Satellite por CLI hammer. (Demostrativo)
-Autenticarse utilizando la herramienta hammer
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
-```
+
 Crear el rol **Database Admins** con los datos que se muestran en la siguiente salida.
 ```
-[root@satellite ~]# hammer role create --name 'Database Admins' --description 'Administradores de Base de Datos' --organization 'Default Organization' --location 'Default Location'
+[root@satellite ~]# hammer role create --name 'Database Admins' --description 'Administradores de Base de Datos' --organization 'Redhat' --location 'Santiago'
 User role [Database Admins] created.
 ```
 Listar los roles para validar
 ```
 [root@satellite ~]# hammer role list
 ---|--------------------------------|--------
-ID | NAME                           | BUILTIN
+ID | NOMBRE                         | BUILTIN
 ---|--------------------------------|--------
-27 | Access Insights Admin          | no
-26 | Access Insights Viewer         | no
-16 | Ansible Roles Manager          | no
-17 | Ansible Tower Inventory Reader | no
-32 | Application Admins             | no
-11 | Auditor                        | no
-10 | Bookmarks manager              | no
-24 | Boot disk access               | no
-29 | Compliance manager             | no
-28 | Compliance viewer              | no
-30 | Create ARF report              | no
-33 | Database Admins                | no
-1  | Default role                   | yes
-19 | Discovery Manager              | no
-18 | Discovery Reader               | no
-7  | Edit hosts                     | no
-5  | Edit partition tables          | no
-2  | Manager                        | no
-3  | Organization admin             | no
-25 | Red Hat Access Logs            | no
-20 | Register hosts                 | no
-15 | Remote Execution Manager       | no
-14 | Remote Execution User          | no
-9  | Site manager                   | no
-4  | System admin                   | no
-12 | Tasks Manager                  | no
-13 | Tasks Reader                   | no
-8  | Viewer                         | no
-6  | View hosts                     | no
-22 | Virt-who Manager               | no
-21 | Virt-who Reporter              | no
-23 | Virt-who Viewer                | no
+16 | Ansible Roles Manager          | no     
+17 | Ansible Tower Inventory Reader | no     
+11 | Auditor                        | no     
+10 | Bookmarks manager              | no     
+20 | Boot disk access               | no     
+28 | Compliance manager             | no     
+27 | Compliance viewer              | no     
+23 | Content Exporter               | no     
+22 | Content Importer               | no     
+29 | Create ARF report              | no     
+33 | Database Admins                | no     
+1  | Default role                   | sí     
+19 | Discovery Manager              | no     
+18 | Discovery Reader               | no     
+7  | Edit hosts                     | no     
+5  | Edit partition tables          | no     
+30 | ForemanRhCloud                 | no     
+2  | Manager                        | no     
+3  | Organization admin             | no     
+21 | Register hosts                 | no     
+15 | Remote Execution Manager       | no     
+14 | Remote Execution User          | no     
+9  | Site manager                   | no     
+4  | System admin                   | no     
+12 | Tasks Manager                  | no     
+13 | Tasks Reader                   | no     
+8  | Viewer                         | no     
+6  | View hosts                     | no     
+25 | Virt-who Manager               | no     
+24 | Virt-who Reporter              | no     
+26 | Virt-who Viewer                | no     
+32 | Webhooks Manager               | no     
+31 | Webhooks Reader                | no     
 ---|--------------------------------|--------
 ```
 También se puede simplificar la vista con el siguiente comando
@@ -651,11 +602,10 @@ Listar el permiso **access dashboard**
 ```
 [root@satellite ~]# hammer filter available-permissions --search 'access_dashboard'
 ---|------------------|----------------
-ID | NAME             | RESOURCE
+ID | NOMBRE           | RESOURCE       
 ---|------------------|----------------
-35 | access_dashboard | (Miscellaneous)
+37 | access_dashboard | (Miscellaneous)
 ---|------------------|----------------
-
 ```
 Asociar permiso **access_dashboard** a rol **Database Admins**
 ```
@@ -666,13 +616,13 @@ Listar el filtro asociado al rol 'Database Admins'
 ```
 [root@satellite ~]# hammer filter list --search 'Database Admins'
 ----|-----------------|--------|------------|-----------|-----------------|-----------------
-ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE            | PERMISSIONS
+ID  | RESOURCE TYPE   | SEARCH | UNLIMITED? | OVERRIDE? | ROLE            | PERMISSIONS     
 ----|-----------------|--------|------------|-----------|-----------------|-----------------
-321 | (Miscellaneous) | none   | yes        | no        | Database Admins | access_dashboard
+335 | (Miscellaneous) | none   | sí         | no        | Database Admins | access_dashboard
 ----|-----------------|--------|------------|-----------|-----------------|-----------------
 ```
 
-Asignar el rol 'Database Admins' al usuari 'dbasuser'
+Asignar el rol 'Database Admins' al usuario 'dbasuser'
 ```
 [root@satellite ~]# hammer user add-role --role 'Database Admins' --login 'dbasuser'
 ```
@@ -704,48 +654,48 @@ User role [Oracle Database Admins] deleted.
 <br>
 ### <br>**1. Crear un usuario, grupo y rol utilizando la GUI**
 <br>**Crear una usuario con los siguiente datos:**
-<br> Login: **appsuser** 
-<br> Nombre: Administrador
-<br> Apellido: Aplicaciones
-<br> Correo: appsuser@redhat.com
+<br> Login: **Por Definir** 
+<br> Nombre: Por Definir
+<br> Apellido: Por Definir
+<br> Correo: pordefinir@example.com
 <br> Autorizado por: INTERNAL
 <br> Contraseña: redhat
 <br> Verificar: redhat
 <br> Habilitar al usuario como Administrador de Satellite.
 
 <br>**Crear una grupo de usuarios con los siguiente datos:**
-<br>Nombre: **apps_admins**
-<br> Asociar el usuario appsuser al grupo apps_admins
+<br>Nombre: **Por Definir**
+<br> Asociar el usuario appsuser al grupo creado anteriormente
 <br> Marcar al grupo como administrador
 <br> 
 
 <br>**Crear un rol con los siguiente datos:**
-<br> Nombre: **Application Admins**
-<br> Ubicacion y Organizacion: Default Location, Default Organization
+<br> Nombre: **Por Definir**
+<br> Ubicacion y Organizacion: Santiago, Redhat
 <br> Aplicar el filtro de access_dashboard
-<br> Asociar el rol al usuario appsuser 
+<br> Asociar el rol al usuario creado anteriormente
 <br>
 
 ### 2. Crear un usuario, grupo y rol utilizando la CLI hammer.
 <br>**Crear una usuario con los siguiente datos:**
-<br> Login: **dbasuser** 
-<br> Nombre: Administrador
-<br> Apellido: Base de Datos
-<br> Correo: dbasuser@redhat.com
+<br> Login: **Por Definir** 
+<br> Nombre: Por Definir
+<br> Apellido: Por Definir
+<br> Correo: pordefinir@example.com
 <br> Autorizado por: INTERNAL
 <br> Contraseña: redhat
 <br> Verificar: redhat
 <br> Habilitar al usuario como Administrador de Satellite.
 
 <br>**Crear una grupo de usuarios con los siguiente datos:**
-<br>Nombre: **dbas_admins**
-<br> Asociar el usuario dbasuser al grupo dbas_admins
+<br>Nombre: **Por Definir**
+<br> Asociar el usuario dbasuser al grupo creado anteriormente
 <br> Marcar al grupo como administrador
 <br> 
 
 <br>**Crear un rol con los siguiente datos:**
-<br> Nombre: **Database Admins**
-<br> Ubicacion y Organizacion: Default Location, Default Organization
+<br> Nombre: **Por Definir**
+<br> Ubicacion y Organizacion: Santiago, Redhat
 <br> Aplicar el filtro de access_dashboard
-<br> Asociar el rol al usuario dbasuser 
+<br> Asociar el rol al usuario creado anteriormente
 <br>
