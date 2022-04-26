@@ -15,10 +15,7 @@
 <br>- Crear Ubicaciones en Satellite por GUI. (Demostrativo)
 <br>- Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
 <br>- Laboratorio: Creando Organizaciones y Ubicaciones en Red Hat Satellite por GUI y Hammer
-</p>
-<p>
-<strong>Laboratorios:</strong>
-</p>
+
 
 # Crear Organizaciones en Satellite por GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a crear organizaciones por la herramienta gráfica.
