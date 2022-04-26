@@ -169,45 +169,40 @@ Options:
  --title TITLE                   Organization title
  -h, --help                      Print help
 ```
-CAMBIAR
 ```
-[root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-15 | Aplicaciones         | Aplicaciones         | Servidores del area de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
-```
-CAMBIAR
-```
-[root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
+[root@satellite /]# hammer organization list
+---|--------------|--------------|-------------------------------------|-------
+ID | TITLE        | NOMBRE       | DESCRIPCIÓN                         | LABEL 
+---|--------------|--------------|-------------------------------------|-------
+9  | Aplicaciones | Aplicaciones | Servidores del área de aplicaciones | apps  
+1  | Redhat       | Redhat       |                                     | Redhat
+---|--------------|--------------|-------------------------------------|-------
+
 ```
 ```
-[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
+[root@satellite /]# hammer location list
+---|-------------|-------------|--------------------
+ID | TITLE       | NOMBRE      | DESCRIPCIÓN        
+---|-------------|-------------|--------------------
+2  | Santiago    | Santiago    |                    
+10 | Tegucigalpa | Tegucigalpa | Data Center Level 3
+---|-------------|-------------|--------------------
+```
+```
+[root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'Tegucigalpa'
 The location has been associated.
 ```
-CAMBIAR
 ```
-[root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
+[root@satellite /]# hammer organization info --name Aplicaciones | tail -n 10
 
-Locations:
-    San Isidro
-Created at:             2020/08/28 06:20:53
-Updated at:             2020/08/28 06:20:53
+Locations:              
+    Tegucigalpa
+Created at:             2022/04/26 17:17:04
+Updated at:             2022/04/26 17:17:09
 Label:                  apps
-Description:            Servidores del area de aplicaciones
+Descripción:            Servidores del área de aplicaciones
 Red Hat Repository URL: https://cdn.redhat.com
+Simple Content Access:  Disabled
 Service Levels:
 ```
 # Laboratorio de la Unidad
