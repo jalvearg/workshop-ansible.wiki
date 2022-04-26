@@ -219,7 +219,6 @@ Red Hat Repository URL: https://cdn.redhat.com
 Service Levels:
 ```
 # Laboratorio de la Unidad
-<br>El siguiente laboratorio se realizara en el servidor Satellite instalado en el capitulo anterior
 <br>
 ### <br>**1. Crear una Organización y Ubicaciones utilizando la GUI**
 <br>**Crear una Organización con los siguiente datos:**
