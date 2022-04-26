@@ -259,22 +259,22 @@ Puertos de red opcionales
 [root@satellite ~]# ping -c1 $(hostname -s)
 ```
 ```
-[root@satellite ~]# nslookup satellite.opennova.pe
-Server:         192.168.0.120
-Address:        192.168.0.120#53
+[root@satellite ~]# nslookup satellite.local
+Server:         192.168.0.251
+Address:        192.168.0.251#53
 
-Name:   satellite.opennova.pe
-Address: 192.168.0.140
+Name:   satellite.local
+Address: 192.168.0.251
 ```
 ```
-[root@satellite ~]# nslookup 192.168.0.140
-140.0.168.192.in-addr.arpa      name = satellite.opennova.pe
+[root@satellite ~]# nslookup 192.168.0.251
+140.0.168.192.in-addr.arpa      name = satellite.local
 ```
 
 Es buena idea indicar el el archivo /etc/hosts
 <br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
 ```
-192.168.0.140 satellite.opennova.pe satellite
+192.168.0.251 satellite.local satellite
 ```
 **Habilitación de conexiones de un cliente a un servidor satélite**
 ```
@@ -413,8 +413,7 @@ Session exists, currently logged in as 'admin'.
 ---|----------------------|----------------------|-------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION | LABEL
 ---|----------------------|----------------------|-------------|---------------------
-1  | Default Organization | Default Organization |             | Default_Organization
-3  | Opennova             | Opennova             |             | ON
+1  | RedHat               | RedHat               |             | 
 ---|----------------------|----------------------|-------------|---------------------
 ```
 ```
