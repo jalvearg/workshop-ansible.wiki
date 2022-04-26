@@ -244,9 +244,6 @@ Service Levels:
 <br>- Crear Roles en Satellite por CLI hammer. (Demostrativo)
 <br>- Laboratorio: Creando usuarios, grupos y roles en Red Hat Satellite por GUI y CLI
 </p>
-<p>
-<strong>Laboratorios:</strong>
-</p>
 
 # Crear usuarios en Satellite por GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a crear usuarios por la herramienta gráfica.
@@ -314,78 +311,45 @@ Successfully logged in as 'admin'.
 Crear usuario con los datos que se muestran en la siguiente salida.
 
 ```
-[root@satellite ~]# hammer user create --login andy.reyes --firstname Andy --lastname Reyes --mail andy.reyes@opennova.pe --default-organization 'Default Organization' --default-location 'Default Location' --password redhat --auth-source 'Internal' --admin true
+[root@satellite ~]# hammer user create --login andy.reyes --firstname Andy --lastname Reyes --mail andy.reyes@example.com --default-organization 'Redhat' --default-location 'Santiago' --password redhat --auth-source 'Internal' --admin true
 ```
-NOTA: Para identificar la información de organización,ubicación y fuente de autenticación utilizar las salidas indicadas.
+NOTA: Para identificar la información de organización,ubicación y fuente de autenticación utilizar los comandos a continuación.
 ```
 [root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-16 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
+
 [root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
+
 [root@satellite ~]# hammer auth-source list
 ---|----------|--------------------
-ID | NAME     | TYPE OF AUTH SOURCE
+ID | NOMBRE   | TYPE OF AUTH SOURCE
 ---|----------|--------------------
-1  | Internal | AuthSourceInternal
+1  | Internal | AuthSourceInternal 
+3  | External | AuthSourceExternal 
 ---|----------|--------------------
 ```
 
 Listar los usuarios para validar
 ```
 [root@satellite ~]# hammer user list
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
-8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   |                     | Internal
-5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
----|---------------|---------------|---------------------------|-------|---------------------|--------------
+---|------------|------------|------------------------|-------|----------|---------------------|--------------
+ID | LOGIN      | NOMBRE     | EMAIL                  | ADMIN | DISABLED | LAST LOGIN          | AUTHORIZED BY
+---|------------|------------|------------------------|-------|----------|---------------------|--------------
+4  | admin      | Admin User | root@local             | sí    | no       | 2022/04/26 17:42:54 | Internal     
+5  | andy.reyes | Andy Reyes | andy.reyes@example.com | sí    | no       |                     | Internal     
+---|------------|------------|------------------------|-------|----------|---------------------|--------------
 ```
 
 Autenticarse por linea de comandos con el usuario andy.reyes y realizar consultas.
 ```
 [root@satellite ~]# hammer auth login basic --username andy.reyes --password redhat
 Successfully logged in as 'andy.reyes'.
+
 [root@satellite ~]# hammer organization list
----|----------------------|----------------------|-------------------------------------|---------------------
-ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
----|----------------------|----------------------|-------------------------------------|---------------------
-16 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organizacion Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
----|----------------------|----------------------|-------------------------------------|---------------------
+PEGAR SALIDA
 [root@satellite ~]# hammer location list
----|------------------|------------------|--------------------
-ID | TITLE            | NAME             | DESCRIPTION
----|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-14 | San Isidro       | San Isidro       | Data Center Level 3
----|------------------|------------------|--------------------
+PEGAR SALIDA
 [root@satellite ~]# hammer user list
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-ID | LOGIN         | NAME          | EMAIL                     | ADMIN | LAST LOGIN          | AUTHORIZED BY
----|---------------|---------------|---------------------------|-------|---------------------|--------------
-4  | admin         | Admin User    | root@opennova.pe          | yes   | 2020/08/29 16:38:26 | Internal
-8  | andy.reyes    | Andy Reyes    | andy.reyes@opennova.pe    | yes   |                     | Internal
-5  | jaime.zamudio | Jaime Zamudio | jaime.zamudio@opennova.pe | yes   | 2020/08/29 02:01:47 | Internal
----|---------------|---------------|---------------------------|-------|---------------------|--------------
+PEGAR SALIDA
 ```
 
 Validar el acceso por GUI
