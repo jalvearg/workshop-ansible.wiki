@@ -209,25 +209,16 @@ Service Levels:
 <br>
 ### <br>**1. Crear una Organización y Ubicaciones utilizando la GUI**
 <br>**Crear una Organización con los siguiente datos:**
-<br>Nombre: **Aplicaciones**
-<br>Label: **apps**
+<br>Nombre: **A Definir**
+<br>Label: **A Definir**
 <br>
 <br>**Crear una Ubicación con los siguiente datos:**
-<br>Nombre: **Panamá**
-<br>Descripción: **'Sede Principal'**
+<br>Nombre: **A Definir**
+<br>Descripción: **'A Definir'**
 <br>**Asociar la Ubicación Panamá a la Organización Aplicaciones**
 <br>
-### 2. Crear una Organización y Ubicación utilizando la CLI hammer.**
-<br>**Crear una Organización con los siguiente datos:**
-<br>Nombre: **Cajeros**
-<br>Label: **caj**
-<br>Descripción: **'Servidores de la Organización Cajeros'** 
-<br>
-<br>**Crear una Ubicación con los siguiente datos:**
-<br>Nombre: **Lima** 
-<br>Descripción: **'Sede Sucursal'**
-<br>
-<br>**Asociar la Ubicación Lima a la Organización Cajeros**
+
+<br>**Asociar la Ubicación a la Organización creada**
 
 <br>Utilizar la demostración previa como solucionario para este laboratorio. 
 <br>Si tiene dudas o consultas escriba a los instructores a cargo por el chat.
