@@ -54,10 +54,8 @@ Listar las organizaciones para validar
 ---|----------------------|----------------------|-------------------------------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
 ---|----------------------|----------------------|-------------------------------------|---------------------
-12 | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
-1  | Default Organization | Default Organization |                                     | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal              | principal
-3  | Opennova             | Opennova             |                                     | ON
+8  | Aplicaciones         | Aplicaciones         | Servidores del área de aplicaciones | apps
+1  | Redhat               | Redhat               |                                     | Redhat               
 ---|----------------------|----------------------|-------------------------------------|---------------------
 ```
 
@@ -72,9 +70,7 @@ Listar las organizaciones para validar
 ---|----------------------|----------------------|------------------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
 ---|----------------------|----------------------|------------------------|---------------------
-1  | Default Organization | Default Organization |                        | Default_Organization
-4  | Global Bank          | Global Bank          | Organización Principal | principal
-3  | Opennova             | Opennova             |                        | ON
+1  | Redhat               | Redhat               |                        | Redhat             
 ---|----------------------|----------------------|------------------------|---------------------
 ```
 
@@ -123,9 +119,9 @@ Autenticarse utilizando la herramienta hammer
 [Foreman] Password for admin:
 Successfully logged in as 'admin'.
 ```
-Crear la ubicación **'San Isidro'** con la descripción 'Data Center Level 3'
+Crear la ubicación **'Tegucigalpa'** con la descripción 'Data Center Level 3'
 ```
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+[root@satellite ~]# hammer location create --name 'Tegucigalpa' --description 'Data Center Level 3'
 Location created.
 ```
 Listar las ubicaciones para validar
@@ -134,15 +130,13 @@ Listar las ubicaciones para validar
 ---|------------------|------------------|--------------------
 ID | TITLE            | NAME             | DESCRIPTION
 ---|------------------|------------------|--------------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
-13 | San Isidro       | San Isidro       | Data Center Level 3
+2  | Santiago         | Santiago         |
+6  | Tegucigalpa      | Tegucigalpa      | Data Center Level 3
 ---|------------------|------------------|--------------------
 ```
-Borrar la ubicación **'San Isidro'**
+Borrar la ubicación **'Tegucigalpa'**
 ```
-[root@satellite ~]# hammer location delete --name 'San Isidro'
+[root@satellite ~]# hammer location delete --name 'Tegucigalpa'
 Location deleted.
 ```
 Listar las ubicaciones para validar
@@ -151,18 +145,16 @@ Listar las ubicaciones para validar
 ---|------------------|------------------|---------------
 ID | TITLE            | NAME             | DESCRIPTION
 ---|------------------|------------------|---------------
-2  | Default Location | Default Location |
-6  | Lima             | Lima             | Sede Sucursal
-8  | Panamá           | Panamá           | Sede Principal
+1  | Santiago         | Santiago         |
 ---|------------------|------------------|---------------
 ```
 
 Crear la organización y ubicación eliminadas en los pasos anteriores
 ```
 [root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
-[root@satellite ~]# hammer location create --name 'San Isidro' --description 'Data Center Level 3'
+[root@satellite ~]# hammer location create --name 'Tegucigalpa' --description 'Data Center Level 3'
 ```
-Asignar la ubicación **'San Isidro'** a la organización **Aplicaciones**
+Asignar la ubicación **'Tegucigalpa'** a la organización **Aplicaciones**
 ```
 [root@satellite ~]# hammer organization add-location --help
 Usage:
@@ -177,6 +169,7 @@ Options:
  --title TITLE                   Organization title
  -h, --help                      Print help
 ```
+CAMBIAR
 ```
 [root@satellite ~]# hammer organization list
 ---|----------------------|----------------------|-------------------------------------|---------------------
@@ -188,6 +181,7 @@ ID | TITLE                | NAME                 | DESCRIPTION                  
 3  | Opennova             | Opennova             |                                     | ON
 ---|----------------------|----------------------|-------------------------------------|---------------------
 ```
+CAMBIAR
 ```
 [root@satellite ~]# hammer location list
 ---|------------------|------------------|--------------------
@@ -203,6 +197,7 @@ ID | TITLE            | NAME             | DESCRIPTION
 [root@satellite ~]# hammer organization add-location --name Aplicaciones --location 'San Isidro'
 The location has been associated.
 ```
+CAMBIAR
 ```
 [root@satellite ~]# hammer organization info --name Aplicaciones | tail -n 10
 
