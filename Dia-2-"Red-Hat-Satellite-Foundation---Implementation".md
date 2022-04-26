@@ -363,7 +363,7 @@ There is a screen on:
 [root@satellite ~]# screen -r 3081
 ```
 
-Ingresar a la url `https://satellite.example.com`
+Ingresar a la url `https://satellite.local`
 <br>usuario: **admin**
 <br>password: **redhat**
 
