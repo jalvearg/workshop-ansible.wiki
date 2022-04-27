@@ -37,12 +37,6 @@ Verificar que la nueva organización se haya creado de manera satisfactoria en l
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
 
 # Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
-Autenticarse utilizando la herramienta hammer
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
 ```
 Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'Servidores del área de aplicaciones'**
 ```
