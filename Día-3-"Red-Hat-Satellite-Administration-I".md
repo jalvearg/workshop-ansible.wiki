@@ -38,12 +38,13 @@ Verificar que la nueva organización se haya creado de manera satisfactoria en l
 </p>
 
 # Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
-```
+
 Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'Servidores del área de aplicaciones'**
 ```
 [root@satellite ~]# hammer organization create  --name Aplicaciones --label apps --description 'Servidores del área de aplicaciones'
 ```
 Listar las organizaciones para validar
+
 ```
 [root@satellite ~]# hammer organization list
 
