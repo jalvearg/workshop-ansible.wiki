@@ -1,6 +1,3 @@
-Día 4.. comming soon
-- Agregar Reposiorio de tercero 
-
 <h1>Registrando Hosts de contenido</h1>
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
@@ -695,6 +692,7 @@ Genere su reporte personal utilizando el reporte clonado: **Reporte_User_X**, do
 <br>`# ln -s Instructor-2020-09-01.html  index.html`
 <br>Validar la pagina por un navegador
 
+- Agregar Reposiorio de tercero 
 
 
 <p><br><a href="sat">volver</a></p>
