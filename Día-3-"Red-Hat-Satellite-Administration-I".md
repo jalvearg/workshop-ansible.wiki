@@ -35,6 +35,7 @@ Ingresar los datos como se muestra en la imagen y darle click al boton **Enviar*
 Verificar que la nueva organización se haya creado de manera satisfactoria en la pagina **Organizaciones**
 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat503.png?raw=true"width="800" height="400"></p>
+</p>
 
 # Crear Organizaciones en Satellite por CLI hammer. (Demostrativo)
 ```
