@@ -157,7 +157,6 @@ rhel-8-for-x86_64-baseos-rpms                                           Red Hat 
 satellite-tools-6.10-for-rhel-8-x86_64-rpms                                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
 ```
 
-```
 Finalmente en la vista de host de contenido podrán verificar que ahora pueden ver tanto: erratas, bugfix y mejoras, así como la cantidad de paquetes disponibles involucrados.
 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat708.png?raw=true"width="800" height="400"></p>
