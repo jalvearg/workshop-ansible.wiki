@@ -59,7 +59,6 @@ ID | TITLE                | NAME                 | DESCRIPTION                  
 Borrar la organización **Aplicaciones**
 ```
 [root@satellite ~]# hammer organization delete --name Aplicaciones
-[....................................................................................................................................................] [100%]
 ```
 Listar las organizaciones para validar
 ```
@@ -109,10 +108,10 @@ Luego darle click al botón **Enviar**
 En la parte superior izquierda en la parte oscura validar que exista la **organización Global Bank** y **la ubicación Panamá**
 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat511.png?raw=true"width="800" height="400"></p>
+</p>
 
 # Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
 
-```
 Crear la ubicación **'Tegucigalpa'** con la descripción 'Data Center Level 3'
 ```
 [root@satellite ~]# hammer location create --name 'Tegucigalpa' --description 'Data Center Level 3'
