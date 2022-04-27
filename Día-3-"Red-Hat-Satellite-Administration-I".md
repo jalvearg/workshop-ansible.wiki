@@ -45,6 +45,7 @@ Crear la organización **Aplicaciones** con etiqueta **apps** y descripción **'
 Listar las organizaciones para validar
 ```
 [root@satellite ~]# hammer organization list
+
 ---|----------------------|----------------------|-------------------------------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION                         | LABEL
 ---|----------------------|----------------------|-------------------------------------|---------------------
@@ -61,11 +62,13 @@ Borrar la organización **Aplicaciones**
 Listar las organizaciones para validar
 ```
 [root@satellite ~]# hammer organization list
+
 ---|----------------------|----------------------|------------------------|---------------------
 ID | TITLE                | NAME                 | DESCRIPTION            | LABEL
 ---|----------------------|----------------------|------------------------|---------------------
 1  | Redhat               | Redhat               |                        | Redhat             
 ---|----------------------|----------------------|------------------------|---------------------
+
 ```
 
 # Crear Ubicaciones en Satellite por GUI. (Demostrativo)
@@ -106,12 +109,7 @@ En la parte superior izquierda en la parte oscura validar que exista la **organi
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat511.png?raw=true"width="800" height="400"></p>
 
 # Crear Ubicaciones en Satellite por CLI hammer. (Demostrativo)
-Autenticarse utilizando la herramienta hammer
-```
-[root@satellite ~]# hammer auth login basic
-[Foreman] Username: admin
-[Foreman] Password for admin:
-Successfully logged in as 'admin'.
+
 ```
 Crear la ubicación **'Tegucigalpa'** con la descripción 'Data Center Level 3'
 ```
@@ -121,12 +119,14 @@ Location created.
 Listar las ubicaciones para validar
 ```
 [root@satellite ~]# hammer location list
+
 ---|------------------|------------------|--------------------
 ID | TITLE            | NAME             | DESCRIPTION
 ---|------------------|------------------|--------------------
 2  | Santiago         | Santiago         |
 6  | Tegucigalpa      | Tegucigalpa      | Data Center Level 3
 ---|------------------|------------------|--------------------
+
 ```
 Borrar la ubicación **'Tegucigalpa'**
 ```
@@ -136,11 +136,13 @@ Location deleted.
 Listar las ubicaciones para validar
 ```
 [root@satellite ~]# hammer location list
+
 ---|------------------|------------------|---------------
 ID | TITLE            | NAME             | DESCRIPTION
 ---|------------------|------------------|---------------
 1  | Santiago         | Santiago         |
 ---|------------------|------------------|---------------
+
 ```
 
 Crear la organización y ubicación eliminadas en los pasos anteriores
