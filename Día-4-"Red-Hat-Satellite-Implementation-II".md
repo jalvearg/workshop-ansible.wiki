@@ -42,101 +42,121 @@ Los siguientes pasos se realizaran posterior al registro de suscripción y al re
 Seguir la secuencia de pasos como se indica a continuación:
 
 ```
-[root@client01 ~]#  curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.local/pub/katello-ca-consumer-latest.noarch.rpm
-```
-```
-[root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
-```
-```
-[root@client01 ~]# subscription-manager register --org="Santiago" --environment="Library"
-Registering to: satellite.local:443/rhsm
-Username: admin
-Password:
-The system has been registered with ID: f3e3aea1-abce-4647-8a02-5533c5062ff5
-The registered system name is: client01.local
-```
+[root@prueba01 ~]# curl -sS --insecure 'https://192.168.0.251/register?activation_keys=AK_RHEL8_WORKSHOP&force=true&hostgroup_id=1&ignore_subman_errors=true&lifecycle_environment_id=2&location_id=2&operatingsystem_id=3&organization_id=1&update_packages=false' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo0LCJpYXQiOjE2NTEwOTU5MTEsImp0aSI6ImJkYzI5N2Q1ZTA0MDIwNTE1Zjc4YjVhMDNhYTAzYzIzNTkwNjg1MjQ1ZDUxYjJiMjFhZDgyM2EwYzAzNDU2N2YiLCJleHAiOjE2NTExMTAzMTEsInNjb3BlIjoicmVnaXN0cmF0aW9uI2dsb2JhbCByZWdpc3RyYXRpb24jaG9zdCJ9.TSgh_VCMFhr9iEgjII5H8JJu2JRueOBFBZ4KAOJfhcU' | bash
+#
+# Running registration
+#
+You are attempting to use a locale: "es_CL.UTF-8" that is not fully supported by this system.
+Este sistema no está registrado.
+You are attempting to use a locale: "es_CL.UTF-8" that is not fully supported by this system.
+Todos los datos eliminados
+Failed to set locale, defaulting to C.UTF-8
+Updating Subscription Management repositories.
+Unable to read consumer identity
 
-Una vez registrado el host de contenido este estará en estado **Unentitled** darle click al enlace del host
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
 
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat704.png?raw=true"width="800" height="400"></p>
+No match for argument: katello-ca-consumer*
+No packages marked for removal.
+Dependencies resolved.
+Nothing to do.
+Complete!
+Failed to set locale, defaulting to C.UTF-8
+Updating Subscription Management repositories.
+Unable to read consumer identity
 
-Se debe modificar el tab de Suscripciones como se muestra en la siguiente imagen para agregarle una suscripción valida.
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
 
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat705.png?raw=true"width="800" height="400"></p>
+Dependencies resolved.
+===================================================================================
+ Package                                Arch      Version    Repository       Size
+===================================================================================
+Installing:
+ katello-ca-consumer-satellite.local    noarch    1.0-1      @commandline    8.1 k
 
-Una vez modificado correctamente se deberá visualizar con el estado de **Fully Entitled**
+Transaction Summary
+===================================================================================
+Install  1 Package
 
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat705_00.png?raw=true"width="800" height="400"></p>
+Total size: 8.1 k
+Installed size: 20 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                           1/1 
+  Installing       : katello-ca-consumer-satellite.local-1.0-1.noarch          1/1 
+  Running scriptlet: katello-ca-consumer-satellite.local-1.0-1.noarch          1/1 
+  Verifying        : katello-ca-consumer-satellite.local-1.0-1.noarch          1/1 
+Installed products updated.
 
-En el tab de Información modificar el contenido como se muestra en la siguiente imagen
+Installed:
+  katello-ca-consumer-satellite.local-1.0-1.noarch                                 
 
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat706.png?raw=true"width="800" height="400"></p>
+Complete!
+You are attempting to use a locale: "es_CL.UTF-8" that is not fully supported by this system.
+El sistema ha sido registrado con ID: d6bbdad1-c30d-4332-bc51-5f027b27d41c
+El nombre del sistema registrado es: prueba01.local
 
-Luego de esto se podrá visualizar que esta operativo en la columna de Estatus de suscripción
-
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat707.png?raw=true"width="800" height="400"></p>
-
-Para validar deberemos ejecutar los siguientes comandos en el sistema operativo
-
-```
-[root@client01 ~]# subscription-manager list
+[root@prueba01 ~]# subscription-manager status
+You are attempting to use a locale: "es_CL.UTF-8" that is not fully supported by this system.
 +-------------------------------------------+
-    Installed Product Status
+   Información de estatus del sistema
 +-------------------------------------------+
-Product Name:   Red Hat Enterprise Linux for x86_64
-Product ID:     479
-Version:        8.2
-Arch:           x86_64
-Status:         Subscribed
-Status Details:
-Starts:         04/15/2020
-Ends:           04/14/2021
+Estado general: Disabled
+Content Access Mode is set to Simple Content Access. This host has access to content, regardless of subscription status.
+
+System Purpose Status: Disabled
 ```
 
 Validar los repositorios asociados
 ```
-[root@client01 ~]# subscription-manager repos --list
+[root@prueba01 ~]# subscription-manager repos --list
+You are attempting to use a locale: "es_CL.UTF-8" that is not fully supported by this system.
 +----------------------------------------------------------+
-    Available Repositories in /etc/yum.repos.d/redhat.repo
+    Repositorios disponibles en /etc/yum.repos.d/redhat.repo
 +----------------------------------------------------------+
-Repo ID:   rhel-8-for-x86_64-appstream-rpms
-Repo Name: Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/rhel8/8.2/x86_64/appstream/os
-Enabled:   1
+ID de repositorio:     rhel-8-for-x86_64-appstream-rpms
+Nombre de repositorio: Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+URL de repositorio:    https://satellite.local/pulp/content/Redhat/RHEL8_WORKSHOP/CV_RHEL8_WORKSHOP/content/dist/rhel8/$releasever/x86_64/appstream/os
+Activado:              1
 
-Repo ID:   satellite-tools-6.10-for-rhel-8-x86_64-rpms
-Repo Name: Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/layered/rhel8/x86_64/sat-tools/6.7/os
-Enabled:   0
+ID de repositorio:     satellite-tools-6.10-for-rhel-8-x86_64-rpms
+Nombre de repositorio: Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
+URL de repositorio:    https://satellite.local/pulp/content/Redhat/RHEL8_WORKSHOP/CV_RHEL8_WORKSHOP/content/dist/layered/rhel8/x86_64/sat-tools/6.10/os
+Activado:              1
 
-Repo ID:   rhel-8-for-x86_64-baseos-rpms
-Repo Name: Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library/content/dist/rhel8/8.2/x86_64/baseos/os
-Enabled:   1
+ID de repositorio:     rhel-8-for-x86_64-baseos-rpms
+Nombre de repositorio: Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+URL de repositorio:    https://satellite.local/pulp/content/Redhat/RHEL8_WORKSHOP/CV_RHEL8_WORKSHOP/content/dist/rhel8/$releasever/x86_64/baseos/os
+Activado:              1
 ```
 
-Ahora debemos habilitar el repositorio el repositorio satellite-tools-6.10-for-rhel-8-x86_64-rpms
+Habilitar y deshabilitar erepositorios
 
 ```
-[root@client01 ~]# subscription-manager repos --enable=satellite-tools-6.10-for-rhel-8-x86_64-rpms
-[root@client01 ~]# yum repolist
+[root@prueba01 ~]# subscription-manager repos --disable=satellite-tools-6.10-for-rhel-8-x86_64-rpms
+El repositorio 'satellite-tools-6.10-for-rhel-8-x86_64-rpms' está inhabilitado para este sistema.
+
+[root@prueba01 ~]# yum repolist
 Updating Subscription Management repositories.
-repo id                                                      repo name
-rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
-rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
+repo id                                                                 repo name
+rhel-8-for-x86_64-appstream-rpms                                        Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+rhel-8-for-x86_64-baseos-rpms                                           Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+
+[root@prueba01 ~]# subscription-manager repos --enable=satellite-tools-6.10-for-rhel-8-x86_64-rpms
+El repositorio 'satellite-tools-6.10-for-rhel-8-x86_64-rpms' está habilitado para este sistema.
+
+[root@prueba01 ~]# yum repolist
+Updating Subscription Management repositories.
+repo id                                                                 repo name
+rhel-8-for-x86_64-appstream-rpms                                        Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
+rhel-8-for-x86_64-baseos-rpms                                           Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+satellite-tools-6.10-for-rhel-8-x86_64-rpms                                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
 ```
 
-Procedemos a instalar las clientes y herramientas de katello 
-```
-[root@client01 ~]# yum -y install katello-host-tools
-[root@client01 ~]# yum -y install katello-host-tools-tracer
-[root@client01 ~]# yum -y install katello-agent
-```
-Instalar paquetes básicos de administración para validar el funcionamiento de los repositorios de sistema operativo
-
-```
-yum install -y net-tools bind-utils sos git vim bash-completion
 ```
 Finalmente en la vista de host de contenido podrán verificar que ahora pueden ver tanto: erratas, bugfix y mejoras, así como la cantidad de paquetes disponibles involucrados.
 
@@ -206,7 +226,7 @@ Updating Subscription Management repositories.
 repo id                                                      repo name
 rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
 rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
+satellite-tools-6.10-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
 [root@client01 ~]# yum list all
 ```
 Finalmente verificar en la pagina de Host de contenido que se pueda visualizar el sistema suscrito y con información disponible
@@ -215,10 +235,10 @@ Finalmente verificar en la pagina de Host de contenido que se pueda visualizar e
 
 # Crear una llave de activación por la CLI . (Demostrativo)
 
-Crear la **llave de activación rhel82** como se muestra a continuación:
+Crear la **llave de activación rhel84** como se muestra a continuación:
 
 ```
-[nova@satellite ~]$ hammer activation-key create --name rhel84 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.4' --organization 'OpenNova' --lifecycle-environment 'Library' --content-view 'Default Organization View' --unlimited-hosts --release-version '8'
+[nova@satellite ~]$ hammer activation-key create --name rhel84 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.4' --organization 'workshop' --lifecycle-environment 'Library' --content-view 'RHEL8_WORKSHOP' --unlimited-hosts --release-version '8'
 Activation key created.
 ```
 
@@ -442,7 +462,7 @@ repo id                                                      repo name
 Default_Organization_Custom_Java_IBM                         Java IBM
 rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
 rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-satellite-tools-6.7-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)
+satellite-tools-6.10-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
 ```
 
 Listar el paquete especifico de java ibm
@@ -450,7 +470,7 @@ Listar el paquete especifico de java ibm
 [root@client01 ~]# yum list java-1.8.0-ibm*
 Updating Subscription Management repositories.
 Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)                                                30 kB/s | 2.8 kB     00:00
-Red Hat Satellite Tools 6.7 for RHEL 8 x86_64 (RPMs)                                                    31 kB/s | 2.1 kB     00:00
+Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)                                                    31 kB/s | 2.1 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                   36 kB/s | 2.4 kB     00:00
 Java IBM                                                                                                26 kB/s | 2.1 kB     00:00
 Available Packages
@@ -680,7 +700,7 @@ Genere su reporte personal utilizando el reporte clonado: **Reporte_User_X**, do
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat902.png?raw=true"></p>
 
 <br> Como opcional:
-<br>Instale un servidor web en su equipo asignado y carge el reporte de su cliente
+<br>Instale un servidor web en su equipo asignado y cargue el reporte de su cliente
 <br>`# yum install httpd -y`
 <br>`# systemctl enable httpd`
 <br>`# systemctl start httpd`
@@ -693,6 +713,3 @@ Genere su reporte personal utilizando el reporte clonado: **Reporte_User_X**, do
 <br>Validar la pagina por un navegador
 
 - Agregar Reposiorio de tercero 
-
-
-<p><br><a href="sat">volver</a></p>
