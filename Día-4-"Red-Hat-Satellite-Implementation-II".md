@@ -623,6 +623,5 @@ Ahora regresamos a la vista de contenidos y los recursos empezaran a registrarse
        Tab de suscripciones: **Agregarle una Suscripcion disponible**<br>
        Tab de Juego de repositorios: **Habilitar los repositorios correspondientes**<br>
        Finalmente Registrar el cliente correspondiente utilizando la llave de activación creada: <br>
-       **subscription-manager register --org="Opennova" --activationkey="AK_USERX_BASE_PROD"**<br>
-       verificar que dispone de los repositorios configurados en la vista de contenido. Pruebe instalar el paquete **zsh**.
+       **subscription-manager register --org="Redhat" --activationkey="AK_USERX_BASE_PROD"**<br>
 <br>
