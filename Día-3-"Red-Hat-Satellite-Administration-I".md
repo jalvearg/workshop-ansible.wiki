@@ -212,7 +212,7 @@ Service Levels:
 <br>**Crear una Ubicación con los siguiente datos:**
 <br>Nombre: **A Definir**
 <br>Descripción: **'A Definir'**
-<br>**Asociar la Ubicación Panamá a la Organización Aplicaciones**
+<br>**Asociar la Ubicación creada a la Organización creada anteriormente**
 <br>
 
 <br>**Asociar la Ubicación a la Organización creada**
