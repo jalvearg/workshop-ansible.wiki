@@ -421,9 +421,6 @@ Para poder probar el repositorio personalizado debemos hacer un ajuste a la llav
 En la pagina de Llaves de activación darle click a la llave de nombre **rhel8**
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat825.png?raw=true"width="800" height="400"></p>
 
-Ir al tab Suscripciones e ingresar la información como se muestra en la siguiente imagen
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat826.png?raw=true"width="800" height="400"></p>
-
 Una vez realizado esto procedemos a re-registrar nuestro cliente y registrarlo con la nueva llave de activación. Antes de comenzar se deberá borrar el registro del cliente de **Hosts > Content Hosts**
 
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat826.png?raw=true"width="709" height="400"></p>
