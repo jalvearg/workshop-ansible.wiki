@@ -167,11 +167,10 @@ Para borrar el registro ejecutar la opción Delete Hosts como se muestra en la i
 
 A nivel de sistema operativo se debe ejecutar los siguientes comandos:
 ```
-[root@client01 ~]# subscription-manager unregister
-[root@client01 ~]# subscription-manager clean
-[root@client01 ~]# yum clean all
+[root@prueba01 ~]# subscription-manager unregister
+[root@prueba01 ~]# subscription-manager clean
+[root@prueba01 ~]# yum clean all
 ```
-
 
 # Crear una llave de activación por la GUI . (Demostrativo)
 **Content > Activation Keys**
@@ -187,9 +186,6 @@ En la pagina **Nueva llave de activación** ingresar la información como se mue
 En el tab de **Información** indicar la **versión** como se muestra en la imagen
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat713.png?raw=true"width="800" height="400"></p>
 
-En el tab de **Suscripciones** agregar la **suscripción** respectiva como se muestra en la imagen
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat714.png?raw=true"width="800" height="400"></p>
-
 En el tab de **Repository Sets** marcar los **3 repositorios** indicados y darle a **Override to Enabled**
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat715.png?raw=true"width="800" height="400"></p>
 
@@ -201,20 +197,20 @@ Verificar que la llave de activación se haya creado correctamente
 En el sistema operativo ejecutar lo siguiente:
 
 ```
-[root@client01 ~]# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
-[root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
-[root@client01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
+[root@prueba01 ~]# curl -O https://satellite.local/pub/katello-ca-consumer-latest.noarch.rpm
+[root@prueba01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
+[root@prueba01 ~]# subscription-manager register --org="Redhat" --activationkey="AK_RHEL8_WORKSHOP"
 ```
 
 Validar que se pueda tener los repositorios
 ```
-[root@client01 ~]# yum repolist
+[root@prueba01 ~]# yum repolist
 Updating Subscription Management repositories.
 repo id                                                      repo name
 rhel-8-for-x86_64-appstream-rpms                             Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
 rhel-8-for-x86_64-baseos-rpms                                Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
 satellite-tools-6.10-for-rhel-8-x86_64-rpms                   Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
-[root@client01 ~]# yum list all
+[root@prueba01 ~]# yum list all
 ```
 Finalmente verificar en la pagina de Host de contenido que se pueda visualizar el sistema suscrito y con información disponible
 
@@ -222,74 +218,73 @@ Finalmente verificar en la pagina de Host de contenido que se pueda visualizar e
 
 # Crear una llave de activación por la CLI . (Demostrativo)
 
-Crear la **llave de activación rhel84** como se muestra a continuación:
+Crear la **llave de activación rhel85** como se muestra a continuación:
 
 ```
-[nova@satellite ~]$ hammer activation-key create --name rhel84 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.4' --organization 'workshop' --lifecycle-environment 'Library' --content-view 'RHEL8_WORKSHOP' --unlimited-hosts --release-version '8'
+[nova@satellite ~]$ hammer activation-key create --name rhel85 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.5' --organization 'workshop' --lifecycle-environment 'Library' --content-view 'CV_RHEL8_5' --unlimited-hosts --release-version '8.5'
 Activation key created.
 ```
 
 Listar la llave de activación
 ```
-[nova@satellite ~]$ hammer activation-key list --organization 'OpenNova'
----|--------|----------------|-----------------------|--------------------------
-ID | NAME   | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
----|--------|----------------|-----------------------|--------------------------
-1  | rhel8  | 1 of Unlimited | Library               | Default Organization View
-4  | rhel84 | 0 of Unlimited | Library               | Default Organization View
----|--------|----------------|-----------------------|--------------------------
+[root@satellite ~]# hammer activation-key list --organization 'Redhat'
+---|-------------------|----------------|-----------------------|------------------
+ID | NOMBRE            | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW     
+---|-------------------|----------------|-----------------------|------------------
+2  | AK_RHEL8_WORKSHOP | 1 of Unlimited | RHEL8_WORKSHOP        | CV_RHEL8_WORKSHOP
+---|-------------------|----------------|-----------------------|------------------
+
 ```
 
 Verificar el id de la suscripción de Red Hat Enterprise Linux
 
 ```
-[nova@satellite ~]$ hammer subscription list
+[root@satellite ~]$ hammer subscription list
 ```
 
 Agregar la suscripción a la llave de activación
 ```
-[nova@satellite ~]$ hammer activation-key add-subscription --subscription-id 4 --organization 'OpenNova' --name rhel84
+[root@satellite ~]$ hammer activation-key add-subscription --subscription-id 4 --organization 'OpenNova' --name rhel84
 ```
 
 Habilitar el repositorio de herramientas satellite a la llave de activación
 ```
-[nova@satellite ~]$ hammer activation-key content-override --content-label satellite-tools-6.9-for-rhel-8-x86_64-rpms --value 1 --organization 'OpenNova' --name rhel84
+[root@satellite ~]$ hammer activation-key content-override --content-label satellite-tools-6.10-for-rhel-8-x86_64-rpms --value 1 --organization 'Redhat' --name rhel85
 ```
 
-Reutilizar el cliente asignado, **des-registrar y registrar** con la nueva llave de activación **rhel82**
+Reutilizar el cliente asignado, **des-registrar y registrar** con la nueva llave de activación **rhel85**
 ```
-[root@client01 ~]# subscription-manager unregister
-[root@client01 ~]# subscription-manager clean
-[root@client01 ~]# yum clean all
-[root@client01 ~]# subscription-manager register --org="OpenNova" --activationkey="rhel84"
-[root@client01 ~]# yum repolist
-[root@client01 ~]# yum list all
+[root@prueba01 ~]# subscription-manager unregister
+[root@prueba01 ~]# subscription-manager clean
+[root@prueba01 ~]# yum clean all
+[root@prueba01 ~]# subscription-manager register --org="Redhat" --activationkey="rhel85"
+[root@prueba01 ~]# yum repolist
+[root@prueba01 ~]# yum list all
 ```
 
 Borrar llave de activacion
 ```
-[nova@satellite ~]$ hammer activation-key delete --organization 'OpenNova' --name rhel84
+[root@satellite ~]$ hammer activation-key delete --organization 'Redhat' --name rhel85
 Activation key deleted.
 ```
 
 Verificar que la llave se haya borrado
 ```
-[nova@satellite ~]$ hammer activation-key list --organization 'OpenNova'
----|-------|----------------|-----------------------|--------------------------
-ID | NAME  | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
----|-------|----------------|-----------------------|--------------------------
-1  | rhel8 | 1 of Unlimited | Library               | Default Organization View
----|-------|----------------|-----------------------|--------------------------
+[root@satellite ~]$ hammer activation-key list --organization 'Redhat'
+---|-------------------|----------------|-----------------------|------------------
+ID | NOMBRE            | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW     
+---|-------------------|----------------|-----------------------|------------------
+2  | AK_RHEL8_WORKSHOP | 1 of Unlimited | RHEL8_WORKSHOP        | CV_RHEL8_WORKSHOP
+---|-------------------|----------------|-----------------------|------------------
+
 ```
 
 # Laboratorio de la Unidad: 
 <br>**1. Registrar el cliente asignado mediante procedimiento manual indicado en la demostración**
-<br> Instalar el paquete zsh por la herramienta grafica dentro del tab de Packages.
-<br> Instalar el Red Hat Security Advisore: RHSA-2021:3548 por la herramienta grafica dentro del tab Errata.
 <br> Una vez registrado y validado, proceder a des-registrarlo para registrarlo por una llave de activación.
 <br>
-<br>**2. Registrar el cliente asignado mediante procedimiento de llave de activación se deberá crear la llave de activación AK_RHEL8_USER_X como se muestra en la demostración, donde X es el numero de su usuario del 1 al 6**
-<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación AK_RHEL8_USER_X donde X es el numero de cliente del 1 al 6
+<br>**2. Registrar el cliente asignado mediante procedimiento de llave de activación se deberá crear la llave de activación AK_RHEL8_USER_X como se muestra en la demostración, donde X es el nombre de quien lo esté creando**
+<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación AK_RHEL8_USER_X.
 
 
 <h1>Entendimiento y gestión de paquetes de software</h1>
