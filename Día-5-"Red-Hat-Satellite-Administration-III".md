@@ -144,10 +144,10 @@ Agregamos el PV al VG rhel
 <br>`# vgextend rhel_satellite /dev/sdb1`
 
 Con el comando anterior extendemos la capacidad del VG y podemos agregar espacional a los volumenes, por ejemplo ampliamos en 10GB el volumen /var de 20GB a 30GB
-<br>`# lvresize -L +10G /dev/rhel/var`
+<br>`# lvresize -L +5G /dev/rhel_satellite/root`
 
 Aplicamos el cambio en el filesystem con
-<br>`# xfs_growfs /dev/rhel/var`
+<br>`# xfs_growfs /dev/rhel_satellite/root`
 
 Finalmente validamos el nuevo espacio con
 <br>`# df -h`
