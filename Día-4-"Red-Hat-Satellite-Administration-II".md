@@ -593,12 +593,6 @@ Cuando termine de publicar, con le damos click al boton promover
 Ahora le damos check a nuestro entorno para que la vista sea promovida en ella
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1009.png?raw=true"></p>
 
-Podemos ingresar a la seccion de Hosts > Todos los hosts y editar las propiedades del host
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1010.png?raw=true"></p>
-
-Editamos las propiedades para que este host pertenesca a nuestro entorno y vista customizada
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1011.png?raw=true"></p>
-
 Ahora regresamos a la vista de contenidos y los recursos empezaran a registrarse en el entorno a medida que sean registrados y puedas ser enviados a futuros reportes
 
 ## Laboratorio de la Unidad
