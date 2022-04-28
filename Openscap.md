@@ -27,11 +27,12 @@ Para que este disponible la ejecución remota es necesario que el host las clave
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/324c90b0e2362bcfe733c903673e438c0f9c489b/images/Captura%20de%20pantalla%20de%202022-04-28%2016-02-21.png"></p>
 
 
-**Hosts** > **SCAP Content**
+**Hosts**  **SCAP Content**
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/324c90b0e2362bcfe733c903673e438c0f9c489b/images/Captura%20de%20pantalla%20de%202022-04-28%2017-42-06.png"></p>
 
-**Importar Foreman SCAP Client Ansible Role y Variables**
-El rol Ansible Foreman SCAP Client es el que desplegará y configurará el cliente OpenSCAP en nuestro Satellite. Este rol Ansible está incluido en Satellite 6.6, sin embargo, no se importa por defecto ya que no todos los clientes lo utilizarán. 
+**Importar Foreman SCAP Client Ansible Role y Variables** 
+
+ El rol Ansible Foreman SCAP Client es el que desplegará y configurará el cliente OpenSCAP en nuestro Satellite. Este rol Ansible está incluido en Satellite 6.6, sin embargo, no se importa por defecto ya que no todos los clientes lo utilizarán. 
 Para importar este rol de Ansible, desde la interfaz web de Satellite, seleccione el elemento de menú Configure, y luego Roles. Haga clic en el botón Import from <Satellite or capsule hostname> como se muestra en la imagen:
 
 
