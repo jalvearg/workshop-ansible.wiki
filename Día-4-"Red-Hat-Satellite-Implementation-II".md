@@ -1,4 +1,4 @@
-<h1>Registrando Hosts de contenido</h1>
+<h1>Registrando</h1>
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat/sat100.png?raw=true"></p>
 <p>
 <strong>Meta:</strong>
