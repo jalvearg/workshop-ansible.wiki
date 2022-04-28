@@ -39,3 +39,6 @@ Para importar este rol de Ansible, desde la interfaz web de Satellite, seleccion
 
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/933b27686a233ce54a8b682c8d7bb43ec9ad9c16/images/Captura%20de%20pantalla%20de%202022-04-28%2016-03-49.png"></p>
 
+
+**Reportes**
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/2e2295ec5bc5f6c4ce57c1ce6dd74987ffaa6bac/images/Captura%20de%20pantalla%20de%202022-04-28%2018-20-59.png"></p>
