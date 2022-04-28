@@ -124,6 +124,7 @@ En caso de alertas de error, pueden omitirse ya que los backup y restores son pa
 Muchas veces, los discos del sistema se quedan sin espacio disponible, en estos casos podemos ampliarlos de forma dinamica en linea ya que usan el sistema LVM, para ellos necesitamos usar el comando fdisk con algun disco lire y particionarlo, en este ejemplo usamos el disco sdb
 
 <br>`# fdisk /dev/sdb`
+<br>`Orden (m para obtener ayuda): n`
 <br>`Partition type:`
 <br>`   p   primary (0 primary, 0 extended, 4 free)`
 <br>`   e   extended`
