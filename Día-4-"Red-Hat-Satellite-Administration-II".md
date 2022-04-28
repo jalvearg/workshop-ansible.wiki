@@ -237,12 +237,12 @@ ID | NOMBRE            | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
 Verificar el id de la suscripción de Red Hat Enterprise Linux
 
 ```
-[root@satellite ~]$ hammer subscription list
+[root@satellite ~]$ hammer subscription list --organization 'Redhat'
 ```
 
 Agregar la suscripción a la llave de activación
 ```
-[root@satellite ~]$ hammer activation-key add-subscription --subscription-id 4 --organization 'OpenNova' --name rhel84
+[root@satellite ~]$ hammer activation-key add-subscription --subscription-id 7 --organization 'Redhat' --name rhel85
 ```
 
 Habilitar el repositorio de herramientas satellite a la llave de activación
