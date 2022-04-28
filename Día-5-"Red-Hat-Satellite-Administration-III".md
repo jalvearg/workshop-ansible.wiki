@@ -1,6 +1,7 @@
 - Habilitacion y utilizacion OpenScap
 - Templates en Red Hat satellite, qué son? se pueden customizar?
-- Se pueden registrar servidores que no sean Red Hat en Satellite?
+- ¿Se pueden registrar servidores que no sean Red Hat en Satellite?
+Tomando el ejemplo de CentOS.................
 
 <h1>Tareas de Mantenimiento</h1>
 
