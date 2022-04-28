@@ -16,9 +16,7 @@
 <br>- Crear una llave de activación por la CLI . (Demostrativo)
 <br>- Laboratorio: Registrando host de contenido
 </p>
-<p>
-<strong>Laboratorios:</strong>
-</p>
+
 
 # Registrar un host de contenido de forma manual GUI. (Demostrativo)
 La siguiente demostración tiene como finalidad aprender a registrar un host de contenido de forma manual por la herramienta gráfica.
