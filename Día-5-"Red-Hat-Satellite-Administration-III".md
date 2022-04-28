@@ -237,10 +237,6 @@ Deberá ingresar el sus credenciales de su cuenta de Red Hat para subir el archi
 <br><h3><strong>Ejercicio propuesto 02:</strong></h3>
 Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, identifique el numero de caso, ejecute un sosreport y subalo a su caso desde el terminal de Linux, valide que el archivo sosreport este cargado y luego cierre el caso de soporte
 
-
-<p><br><a href="sat">volver</a></p>
-
-
 <h1>Realizar por lo menos una tarea automatizada con puppet y/o ansible</h1>
 
 <p>
@@ -513,9 +509,6 @@ Es importante respaldar la configuración de un sistema, por buena practica esta
 <strong>Solucion</strong>
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet10.png?raw=true"></p>
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet11.png?raw=true"></p>
-
-
-<p><br><a href="sat">volver</a></p>
 
 
 <h1>Actualización de un sistema cliente</h1>
