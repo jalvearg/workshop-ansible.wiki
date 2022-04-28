@@ -427,15 +427,15 @@ Una vez realizado esto procedemos a re-registrar nuestro cliente y registrarlo c
 
 En el sistema operativo cliente ejecutar los siguientes comandos
 ```
-[root@client01 ~]# subscription-manager unregister
-[root@client01 ~]# subscription-manager clean
-[root@client01 ~]# yum clean all
-[root@client01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
+[root@prueba01 ~]# subscription-manager unregister
+[root@prueba01 ~]# subscription-manager clean
+[root@prueba01 ~]# yum clean all
+[root@prueba01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
 ```
 
 Una vez registrado consultar los repositorios disponibles
 ```
-[root@client01 ~]# yum repolist
+[root@prueba01 ~]# yum repolist
 Updating Subscription Management repositories.
 repo id                                                      repo name
 Default_Organization_Custom_Java_IBM                         Java IBM
@@ -446,7 +446,7 @@ satellite-tools-6.10-for-rhel-8-x86_64-rpms                   Red Hat Satellite 
 
 Listar el paquete especifico de java ibm
 ```
-[root@client01 ~]# yum list java-1.8.0-ibm*
+[root@prueba01 ~]# yum list java-1.8.0-ibm*
 Updating Subscription Management repositories.
 Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)                                                30 kB/s | 2.8 kB     00:00
 Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)                                                    31 kB/s | 2.1 kB     00:00
@@ -458,9 +458,7 @@ java-1.8.0-ibm-headless.x86_64                        1:1.8.0.6.15-1.el8_2      
 ```
 
 Instalar el paquete con el siguiente comando
-```
-[root@client01 ~]# yum install -y java-1.8.0-ibm
-```
+
 Consultar el paquete instalado
 ```
 [root@client01 ~]# rpm -qa | grep java-
@@ -507,17 +505,17 @@ Visualizar el estado de la sincronizacion de los productos
 <br>**1. Crear una credencial de nombre "CustomX GPG KEY" como se indica en la demostración, utilizar el procedimiento como referencia**
 <br> La llave gpg la podrá descargar del recurso compartido.
 <br>
-<br>**2. Crear un Producto de nombre "CustomX Java" como se indica en la demostración, utilizar el procedimiento como referencia**
-<br> El nombre del repositorio del Producto se llamara "Java IBM" y podrá descargar los paquetes del recurso compartido
+<br>**2. Crear un Producto de nombre "CustomX" como se indica en la demostración, utilizar el procedimiento como referencia**
+<br> El nombre del repositorio del Producto se llamará **Por Definir**
 <br>
-<br>**3. Deberá actualializar la llave de activación AK_RHEL8_USER_X como se indica en la demostración, utilizar el procedimiento como referencia**
-<br> Deberá suscribir el producto CustomX Java a la llave de activación
+<br>**3. Deberá actualizar la llave de activación AK_RHEL8_USER_X como se indica en la demostración, utilizar el procedimiento como referencia.**
+<br> Deberá suscribir el producto CustomX a la llave de activación.
 <br>
 <br>**4. Re-registrar el cliente con la llave de activación AK_RHEL8_USER_X modificada como se indica en la demostración, utilizar el procedimiento como referencia**
 <br> Borrar el cliente asignado de la pagina de Host de contenido y luego aplicar los comandos subscription-manager para des-registrar u registrar el host de contenido con la nueva llave. Adicionalemente deberá instalar el paquete java-1.8.0-ibm, este deberá poder instalarse sin errores.
 <br>
 <br>**5. Crear un plan de sincronizacion llamado "CustomX Sync Plan" como se indica en la demostración, utilizar el procedimiento como referencia**
-<br> Asociar el producto "CustomX Java" y deberá ejecutarse todos los viernes a las 11:45 pm.
+<br> Asociar el producto "CustomX" y deberá ejecutarse todos los viernes a las 11:45 pm.
 
 
 <h1>Gestión de Vistas</h1>
@@ -540,10 +538,6 @@ Visualizar el estado de la sincronizacion de los productos
 <br><strong>- Crear un nuevo entorno</strong>
 <br><strong>- Crear y publicar una vista en el entorno</strong>
 </p>
-
-<strong>Requisitos:</strong>
-<br><strong>- Satellite</strong>
-
 
 <h3><br><strong>Crear un nuevo entorno</strong></h3>
 Para crear un nuevo entorno, nos dirigimos a la seccion Content > Lifecycle Environments  y le damos crear un nuevo entorno de ciclo de vida.
