@@ -32,11 +32,89 @@ Para respaldar el sistema, usamos el comando foreman-maintain backup, por temas 
 
 <br>`# foreman-maintain backup offline --skip-pulp-content /var/satellite-backup/`
 
-En caso hagamos un backup full y luego deseamos crear respaldos incrementales sobre ese backup full usamos
+```
+Starting backup: 2022-04-28 14:03:52 -0400
+Running preparation steps required to run the next scenarios
+================================================================================
+Make sure Foreman DB is up: 
+/ Checking connection to the Foreman DB                               [OK]      
+--------------------------------------------------------------------------------
+
+
+Running Backup
+================================================================================
+Confirm turning off services is allowed: 
+WARNING: This script will stop your services.
+
+Do you want to proceed?, [y(yes), q(quit)] yes
+                                                                      [OK]      
+--------------------------------------------------------------------------------
+Prepare backup Directory: 
+Creating backup folder /var/satellite-backup/satellite-backup-2022-04-28-14-03-52
+                                                                      [OK]
+--------------------------------------------------------------------------------
+Check if the directory exists and is writable:                        [OK]
+--------------------------------------------------------------------------------
+Generate metadata: 
+| Collecting list of plugins'ErbParser' ignorado                                
+'RubyParser' ignorado
+\ Saving metadata to metadata.yml                                     [OK]      
+--------------------------------------------------------------------------------
+Detect features available in the local proxy:                         [OK]
+--------------------------------------------------------------------------------
+disable active sync plans: 
+| Total 1 sync plans are now disabled.                                [OK]      
+--------------------------------------------------------------------------------
+Add maintenance_mode chain to iptables:                               [OK]
+--------------------------------------------------------------------------------
+Stop applicable services: 
+
+Stopping the following service(s):
+rh-redis5-redis, postgresql, pulpcore-api, pulpcore-content, pulpcore-api.socket, pulpcore-content.socket, pulpcore-worker@1.service, pulpcore-worker@2.service, pulpcore-worker@3.service, pulpcore-worker@4.service, tomcat, dynflow-sidekiq@orchestrator, foreman, httpd, puppetserver, foreman.socket, dynflow-sidekiq@worker-1, dynflow-sidekiq@worker-hosts-queue-1, foreman-proxy
+- stopping pulpcore-content.socket                                              
+Warning: postgresql.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+| All services stopped                                                [OK]      
+--------------------------------------------------------------------------------
+Backup config files: 
+/ Collecting config files to backup                                   [OK]      
+--------------------------------------------------------------------------------
+Backup Pulp data:                                                     [SKIPPED]
+--------------------------------------------------------------------------------
+Backup Candlepin DB offline: 
+| Collecting data from /var/opt/rh/rh-postgresql12/lib/pgsql/data/    [OK]      
+--------------------------------------------------------------------------------
+Backup Foreman DB offline: 
+Already done                                                          [OK]
+--------------------------------------------------------------------------------
+Backup Pulpcore DB offline: 
+Already done                                                          [OK]
+--------------------------------------------------------------------------------
+Start applicable services: 
+
+Starting the following service(s):
+rh-redis5-redis, postgresql, pulpcore-api, pulpcore-content, pulpcore-worker@1.service, pulpcore-worker@2.service, pulpcore-worker@3.service, pulpcore-worker@4.service, tomcat, dynflow-sidekiq@orchestrator, foreman, httpd, puppetserver, dynflow-sidekiq@worker-1, dynflow-sidekiq@worker-hosts-queue-1, foreman-proxy
+\ starting pulpcore-content                                                     
+Warning: postgresql.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+- All services started                                                [OK]      
+--------------------------------------------------------------------------------
+re-enable sync plans: 
+| Total 1 sync plans are now enabled.                                 [OK]      
+--------------------------------------------------------------------------------
+Remove maintenance_mode chain from iptables:                          [OK]
+--------------------------------------------------------------------------------
+Compress backup data to save space: 
+/ Compressing backup of Postgres DB                                   [OK]      
+--------------------------------------------------------------------------------
+
+Done with backup: 2022-04-28 14:09:44 -0400
+**** BACKUP Complete, contents can be found in: /var/satellite-backup/satellite-backup-2022-04-28-14-03-52 ****
+```
+
+En caso hagamos un backup full y luego deseamos crear respaldos incrementales sobre ese backup full usamos:
 
 <br>`# satellite-maintain backup offline --incremental /var/backup_directory/full_backup  /var/backup_directory`
 
-Podemos crear algunos usuarios o registros en la plataforma de Satellite y ejecutar un respaldo, luego borrar el registro o usuario y ejecutar un restore con
+Podemos crear algunos usuarios o registros en la plataforma de Satellite y ejecutar un respaldo, luego borrar el registro o usuario y ejecutar un restore con:
 <br>`# satellite-maintain restore -w restore-installer-reset,pulp-migrate /var/backup_directory/full_backup`
 
 En caso de alertas de error, pueden omitirse ya que los backup y restores son parciales por la directiva --skip-pulp-content, ignore esos errores y recuerde que en un ambiente de produccion el respaldo de pulp si esta presente.
@@ -62,7 +140,7 @@ Una vez particionado el disco, lo mapeamos como pv
 <br>`# pvcreate /dev/sdb1`
 
 Agregamos el PV al VG rhel
-<br>`# vgextend rhel /dev/sdb1`
+<br>`# vgextend rhel_satellite /dev/sdb1`
 
 Con el comando anterior extendemos la capacidad del VG y podemos agregar espacional a los volumenes, por ejemplo ampliamos en 10GB el volumen /var de 20GB a 30GB
 <br>`# lvresize -L +10G /dev/rhel/var`
