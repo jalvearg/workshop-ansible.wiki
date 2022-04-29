@@ -344,7 +344,7 @@ Editamos el cliente
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/14efb3521b615f5f06104f29a0a68a635309a390/images/sat_5.15.png"></p>
 
 Nos aseguramos que los parámetros de puppet del cliente estén configurados
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/14efb3521b615f5f06104f29a0a68a635309a390/images/sat_5.16.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/508590a6c43e190e768ee1c5e3410a4eac67d30d/images/sat_5.16.png"></p>
 
 En Clases de Puppet añadimos nuestro grupo de configuracion
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1510.png?raw=true"></p>
