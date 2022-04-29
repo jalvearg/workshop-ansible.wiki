@@ -1,8 +1,3 @@
-- Habilitacion y utilizacion OpenScap
-- Templates en Red Hat satellite, qué son? se pueden customizar?
-- ¿Se pueden registrar servidores que no sean Red Hat en Satellite?
-
-
 <h1>Tareas de Mantenimiento</h1>
 
 <p>
@@ -373,88 +368,15 @@ Ahora validamos los servicios de chrony con
 Satellite ademas de puppet cuenta con diferentes opción de integración con otra herramientas de ejecución de tareas, entre ellas ansible o incluso lo mas simple como comandos SSH, en el siguiente ejemplo ejecutamos la tarea remota de copia de un log importante
 
 En la sección de Todos los hosts, seleccionamos nuestro cliente de satellite
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1516.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/14efb3521b615f5f06104f29a0a68a635309a390/images/sat_5.12.png"></p>
 
 Programamos un trabajo remoto
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1517.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/fe744438e2f5298e78c89ccc3d78164c0d55a597/images/sat_5.17.png"></p>
 
 Definimos el trabajo remoto
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1518.png?raw=true"></p>
-
-Definimos las credenciales del usuario a ejecutar y sobre todo la opción de ejecutar ahora
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1519.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/fe744438e2f5298e78c89ccc3d78164c0d55a597/images/sat_5.18.png"></p>
 
 El programa debe finalizar con exito
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1520.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/681e312748636e2d6bd9daebef3971de47233ed5/images/sat_5.19.png"></p>
 
-Ingresamos al cliente satellite y validamos si se ejecuto la tarea
-
-<h3><strong>## Ejercicio propuesto 04</strong></h3>
-Es importante respaldar la configuración de un sistema, por buena practica estas confifuraciones se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones:
-<br>- El archivo de respaldo debe guardarse en la carpeta /tmp
-<br>- El archivo de respaldo debe tener el formato backup_config_DiaMesAño.tar.gz
-<br>- El respaldo debe realizarse de forma programada pero no inmediatamente sino 2 minutos después de la creación de la tarea
-
-<br>Tips de Linux
-<br>- el comando <strong>tar -czvf carpeta.tar.gz carpeta/</strong> permite crear el archivo comprimido
-<br>- el comando <strong>date '+%d%m%Y%H%M%S'</strong> entrega la fecha en formato DiaMesAñoHoraMinutoSegundo
-
-
-<strong>Solucion</strong>
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet10.png?raw=true"></p>
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet11.png?raw=true"></p>
-
-
-<h1>Actualización de un sistema cliente</h1>
-
-<p>
-<strong>Meta:</strong>
-<br>Conocer el flujo de actualización de un sistema cliente
-</p>
-<p>
-<strong>Objetivos:</strong>
-<br>- Registar un sistema RHEL cliente
-<br>- Aplicar actualizaciones del sistema RHEL cliente
-</p>
-<p>
-<strong>Secciones:</strong>
-<br>- Gestión de clientes de satellite
-</p>
-<p>
-<strong>Laboratorios:</strong>
-<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
-<br><strong>- Gestión de actualizaciones de un sistema cliente</strong>
-<br><strong>- Ejercicio propuesto 01</strong>
-<br><strong>- Ejercicio propuesto 02</strong>
-<br><strong>- Ejercicio propuesto 03</strong>
-</p>
-
-<strong>Requisitos:</strong>
-<br><strong>- Satellite</strong>
-<br><strong>- RHEL client</strong>
-
-<h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
-
-Validamos la cantidad de erratas descubiertas en el servidor, tome nota de estos datos
-<br>`# yum list-security`
-
-Si queremos validar el detalle de esas actualizaciones usamos
-<br>`# yum list-security info`
-
-Seleccionamos una actualizacion del tipo bugfix para corregirlas
-<br>`# yum update --advisory=RHBA-2020:3009`
-
-Vuelva a validar la cantidad de erratas descubiertas en el servidor y compare con el dato anterior
-<br>`# yum list-security`
-
-Este mismo procedimiento puede ser realizado con la interface gráfica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1601.png?raw=true"></p>
-
-En el TAB de Errata busque una actualización que considere critica para el sistema, tome nota del codigo
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1602.png?raw=true"></p>
-
-Seleccione la actualización y aplíquela
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1603.png?raw=true"></p>
-
-Espere que que termine de actualizarse, vuelva a examinar el servidor y busque si la actualizacion aun esta por aplicar
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1604.png?raw=true"></p>
+Ingresamos al cliente satellite y validamos si se ejecuto la tarea.
