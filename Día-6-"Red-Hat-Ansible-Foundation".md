@@ -151,22 +151,22 @@ Red Hat Ansible Automation Platform ayuda a las organizaciones a adoptar una cul
 +----------------------------------------------------------+
 Repo ID:   rhel-8-for-x86_64-baseos-rpms
 Repo Name: Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/baseos/os
+Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/baseos/os
 Enabled:   1
 
 Repo ID:   satellite-tools-6.9-for-rhel-8-x86_64-rpms
 Repo Name: Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/sat-tools/6.9/os
+Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/sat-tools/6.9/os
 Enabled:   1
 
 Repo ID:   ansible-2.9-for-rhel-8-x86_64-rpms
 Repo Name: Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/ansible/2.9/os
+Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/ansible/2.9/os
 Enabled:   0
 
 Repo ID:   rhel-8-for-x86_64-appstream-rpms
 Repo Name: Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
-Repo URL:  https://satellite.opennova.pe/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/appstream/os
+Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/appstream/os
 Enabled:   1
 ```
 
@@ -385,7 +385,7 @@ Upgraded:
 
 Complete!
 ```
-Repetir los pasos del **1 al 3** para los clientes: **nodeX2, nodeX3, nodeX4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+Repetir los pasos del **1 al 3** para los clientes: **node2, node3, node4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
 
 
 ## **Configurar espacio de trabajo y recursos en el nodo de control**
@@ -422,9 +422,9 @@ ansible ALL=(ALL)       NOPASSWD: ALL
 [ansible@tower ~]$ mkdir ansible
 [ansible@tower ~]$ cd ansible/
 
-[ansible@tower ~]$ wget ftp://classroom.opennova.pe/ansible/inventory-template
-[ansible@tower ~]$ wget ftp://classroom.opennova.pe/ansible/inventory.yml
-[ansible@tower ~]$ wget ftp://classroom.opennova.pe/ansible/ansible.cfg
+[ansible@tower ~]$ wget ftp://classroom.local/ansible/inventory-template
+[ansible@tower ~]$ wget ftp://classroom.local/ansible/inventory.yml
+[ansible@tower ~]$ wget ftp://classroom.local/ansible/ansible.cfg
 ```
 
 Nota: Una vez descargado el archivo inventory-template renonmbrarlo a inventory y reemplazar donde indique X con el numero de su usuario asignado del 1 al 6.
@@ -435,13 +435,13 @@ Nota: Una vez descargado el archivo inventory-template renonmbrarlo a inventory 
 
 5. Hacer un login inicial del usuario ansible desde el nodo de control hacia el usuario root de los nodos administrados, para que se haga un primer reconocimiento del archivos known_hosts en el nodo de control.
 ```
-[ansible@tower ~]$ ssh root@node91.opennova.pe
-root@node91.opennova.pe's password: <ingresar credencial>
+[ansible@tower ~]$ ssh root@node91.local
+root@node91.local's password: <ingresar credencial>
 [root@node91 ~]# exit
 logout
-Connection to node91.opennova.pe closed.
+Connection to node91.local closed.
 ```
-Repetir el paso 5 para los clientes: **nodeX2, nodeX3, nodeX4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+Repetir el paso 5 para los clientes: **node2, node3, node4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
 
 6. Revisar en la sesión el archivo inventory, inventory.yml y ansible.cfg para entender su función en el setup inicial. De la misma manera inspeccionar los archivos de configuración por defecto **/etc/ansible/ansible.cfg** y **/etc/ansible/hosts**
 
@@ -472,7 +472,7 @@ Ansible Configuration
 
 7. Adicional al inventario la siguiente información:
 
--  Agregar el grupo deploy el cual deberá contener los nodos: nodeX1, nodeX2, nodeX3, nodeX4. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+-  Agregar el grupo deploy el cual deberá contener los nodos: node1, node2, node3, node4. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
 
 <br> Opción 01
 ```
@@ -482,10 +482,10 @@ Ansible Configuration
 [ansible@tower ansible]$ vim inventory
 ...
 [deploy]
-node91.opennova.pe
-node92.opennova.pe
-node93.opennova.pe
-node94.opennova.pe
+node91.local
+node92.local
+node93.local
+node94.local
 ...
 ```
 <br> Opción 02
@@ -497,11 +497,11 @@ node94.opennova.pe
 [ansible@tower ansible]$ vim inventory
 ...
 [deploy]
-node9[1:4].opennova.pe
+node9[1:4].local
 ...
 ```
 
-- Agregar el grupo webservers el cual deberá contener los nodos: nodeX1, nodeX2. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+- Agregar el grupo webservers el cual deberá contener los nodos: node1, node2. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
 
 <br> Opción 01
 
@@ -512,8 +512,8 @@ node9[1:4].opennova.pe
 [ansible@tower ansible]$ vim inventory
 ...
 [webservers]
-node91.opennova.pe
-node92.opennova.pe
+node91.local
+node92.local
 ...
 ```
 <br> Opción 02
@@ -524,7 +524,7 @@ node92.opennova.pe
 [ansible@tower ansible]$ vim inventory
 ...
 [webservers]
-node9[1:2].opennova.pe
+node9[1:2].local
 ...
 ```
 
@@ -592,28 +592,28 @@ BECOME password[defaults to SSH password]: < ingresar contraseña>
 [ansible@tower ansible]$ ansible deploy -m ping
 SSH password:
 BECOME password[defaults to SSH password]:
-node93.opennova.pe | SUCCESS => {
+node93.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-node94.opennova.pe | SUCCESS => {
+node94.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-node92.opennova.pe | SUCCESS => {
+node92.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-node91.opennova.pe | SUCCESS => {
+node91.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -649,18 +649,18 @@ ansible ALL=(ALL)       NOPASSWD: ALL
 
 3. Copiar llaves ssh del usuario ansible del nodo de control hacia el usuario ansible del nodo administrado y validar que podamos logearnos sin contraseña.
 ```
-[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@node91.opennova.pe
+[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@node91.local
 /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ansible/.ssh/id_rsa.pub"
 /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
 /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-ansible@node91.opennova.pe's password:
+ansible@node91.local's password:
 
 Number of key(s) added: 1
 
-Now try logging into the machine, with:   "ssh 'ansible@node91.opennova.pe'"
+Now try logging into the machine, with:   "ssh 'ansible@node91.local'"
 and check to make sure that only the key(s) you wanted were added.
 
-[ansible@tower ~]$ ssh 'ansible@node91.opennova.pe'
+[ansible@tower ~]$ ssh 'ansible@node91.local'
 Last login: Wed Oct 27 15:50:39 2021
 [ansible@node91 ~]$ exit
 ```
@@ -720,7 +720,7 @@ become_ask_pass = True
 
 ## **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento vía nodo de control)**
 
-Nota: Antes de comenzar validar que el usuario ansible y el archivo /etc/sudoers.d/ansible no existan en los nodos administrados. En este caso como estamos trabajando con el nodox1.opennova.pe, validar que no existan estos recursos.
+Nota: Antes de comenzar validar que el usuario ansible y el archivo /etc/sudoers.d/ansible no existan en los nodos administrados. En este caso como estamos trabajando con el nodox1.local, validar que no existan estos recursos.
 ```
 [root@node91 ~]# userdel -r ansible
 [root@node91 ~]# rm -rf /etc/sudoers.d/ansible
@@ -833,7 +833,7 @@ ansible deploy -m authorized_key -a "user=ansible state=present key={{ lookup('f
 [ansible@tower ansible]$ bash setup-adhoc.sh
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node92.opennova.pe | CHANGED => {
+node92.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -848,7 +848,7 @@ node92.opennova.pe | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node94.opennova.pe | CHANGED => {
+node94.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -863,7 +863,7 @@ node94.opennova.pe | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node93.opennova.pe | CHANGED => {
+node93.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -878,7 +878,7 @@ node93.opennova.pe | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node91.opennova.pe | CHANGED => {
+node91.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -896,22 +896,22 @@ node91.opennova.pe | CHANGED => {
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node91.opennova.pe | CHANGED | rc=0 >>
+node91.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node92.opennova.pe | CHANGED | rc=0 >>
+node92.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node94.opennova.pe | CHANGED | rc=0 >>
+node94.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node93.opennova.pe | CHANGED | rc=0 >>
+node93.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node93.opennova.pe | CHANGED => {
+node93.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -929,7 +929,7 @@ node93.opennova.pe | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node94.opennova.pe | CHANGED => {
+node94.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -947,7 +947,7 @@ node94.opennova.pe | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node91.opennova.pe | CHANGED => {
+node91.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -965,7 +965,7 @@ node91.opennova.pe | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node92.opennova.pe | CHANGED => {
+node92.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -986,7 +986,7 @@ node92.opennova.pe | CHANGED => {
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node92.opennova.pe | CHANGED => {
+node92.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -994,7 +994,7 @@ node92.opennova.pe | CHANGED => {
     "comment": null,
     "exclusive": false,
     "follow": false,
-    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.opennova.pe",
+    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.local",
     "key_options": null,
     "keyfile": "/home/ansible/.ssh/authorized_keys",
     "manage_dir": true,
@@ -1003,7 +1003,7 @@ node92.opennova.pe | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node94.opennova.pe | CHANGED => {
+node94.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1011,7 +1011,7 @@ node94.opennova.pe | CHANGED => {
     "comment": null,
     "exclusive": false,
     "follow": false,
-    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.opennova.pe",
+    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.local",
     "key_options": null,
     "keyfile": "/home/ansible/.ssh/authorized_keys",
     "manage_dir": true,
@@ -1020,7 +1020,7 @@ node94.opennova.pe | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node93.opennova.pe | CHANGED => {
+node93.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1028,7 +1028,7 @@ node93.opennova.pe | CHANGED => {
     "comment": null,
     "exclusive": false,
     "follow": false,
-    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.opennova.pe",
+    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.local",
     "key_options": null,
     "keyfile": "/home/ansible/.ssh/authorized_keys",
     "manage_dir": true,
@@ -1037,7 +1037,7 @@ node93.opennova.pe | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node91.opennova.pe | CHANGED => {
+node91.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1045,7 +1045,7 @@ node91.opennova.pe | CHANGED => {
     "comment": null,
     "exclusive": false,
     "follow": false,
-    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.opennova.pe",
+    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCneAf/+wPKW09WT4Yfc9ot+oP2By4ovKjMg1G0bkE81wiehd+JNv/HwzwN5xxO1fPMhJ+yisYgCZm/kRHvX4xeuEfjCu3MriSviNpb5/HmVdi/7fhyLDLEjpkwQ8a32QscFp8e+kmDqeBzFSBX4ne4IhOYFNSQSYbqU9ST7MYCUQtRZkLRXx5eQ+EpmWnSTDbIx4RKjElNDgZj4p+ylP9sPQprcAIct1HsPWQvy7OuOS3OZAVQk0wwcQjZsgwjE2XN8R+QuKSTd/JgPMz0RHfIpcti2TWbqh/SlC6YrML4KEWS1wNks33vAadIx7aW9R2UWQviUHqkqfRmOsgpHPq3MbSB6ieMU1K2izjFeLvgAJTJ4eTp+armp7761Ht7w6CwIbubofJQ1SlqJ3vK4V6oz2oEyrXTspMmp8uOHnveIhoUZ26waDowQ00WFqhJ2RseBXzLT6MtSm0j5frDVTfQGwbYnjvpLr2Neraw7GW+uyYrr00kXXhQfS5AFvw55OM= ansible@tower.local",
     "key_options": null,
     "keyfile": "/home/ansible/.ssh/authorized_keys",
     "manage_dir": true,
@@ -1097,14 +1097,14 @@ Con esto ya tenemos el setup inicial de nuestro laboratorio configurado para eje
 # Laboratorio: Setup Inicial Ansible
 
 NOTA: 
-- Las tareas a ejecutarse en el nodo de control serán en la estación server0X.opennova.pe, donde X es el numero de usuario del 1 al 6 respectivamente. 
-- Las tareas a ejecutarse en los nodos administrados serán en las estaciones: nodeX1.opennova.pe, nodeX2.opennova.pe, nodeX3.opennova.pe, nodeX4.opennova.pe, donde X es el numero de usuario del 1 al 6 respectivamente. 
+- Las tareas a ejecutarse en el nodo de control serán en la estación server0X.local, donde X es el numero de usuario del 1 al 6 respectivamente. 
+- Las tareas a ejecutarse en los nodos administrados serán en las estaciones: node1.local, node2.local, node3.local, node4.local, donde X es el numero de usuario del 1 al 6 respectivamente. 
 - Si al probar la conectividad via el modulo ping de ansible hacia los nodos administrador le sale el siguiente mensaje:
 ```
 [ansible@tower ansible]$ ansible -m ping prod
 SSH password:
 BECOME password[defaults to SSH password]:
-node91.opennova.pe | FAILED! => {
+node91.local | FAILED! => {
     "msg": "Using a SSH password instead of a key is not possible because Host Key checking is enabled and sshpass does not support this.  Please add this host's fingerprint to your known_hosts file to manage this host."
 }
 ```
@@ -1120,16 +1120,16 @@ Debe establecer la conexión ssh inicial desde el nodo de control hacia los nodo
 - Asignar la contraseña redhat.
 - Crear un directorio de trabajo de nombre ansible.
 - Configurar el editor vim para que pueda interpretar correctamente ansible. (Sino tiene vim instalado puede instalarlo)
-- En el directorio de trabajo ansible descargar de ftp://classroom.opennova.pe los archivos: inventory-template, ansible.cfg.
+- En el directorio de trabajo ansible descargar de ftp://classroom.local los archivos: inventory-template, ansible.cfg.
 5. Al inventario agregarle los siguientes grupos:
-- Agregar el grupo webservers el cual debe contener los nodos: nodeX1.opennova.pe  y nodeX2.opennova.pe. (Revisar la nota inicial).
-- Agregar el grupo deploy en cual debe contener los nodos: nodeX1.opennova.pe, nodeX2.opennova.pe, nodeX3.opennova.pe, nodeX4.opennova.pe.(Revisar la nota inicial).
+- Agregar el grupo webservers el cual debe contener los nodos: node1.local  y node2.local. (Revisar la nota inicial).
+- Agregar el grupo deploy en cual debe contener los nodos: node1.local, node2.local, node3.local, node4.local.(Revisar la nota inicial).
 - Agregar el grupo anidado infra el cual debe contener los grupos: webservers y deploy.
-- Modificar el inventario de tal manera que todos los objetos ya pre configurados correspondan a su ambiente de laboratorio. Cambiar nodeX1.opennova.pe, nodeX2.opennova.pe, nodeX3.opennova.pe, nodeX4.opennova.pe por sus respectivos recursos asignados. (Revisar la nota inicial).
-- Mover el recurso desagrupado nodeX4.opennova.pe dentro del grupo qa. (Revisar la nota inicial).
+- Modificar el inventario de tal manera que todos los objetos ya pre configurados correspondan a su ambiente de laboratorio. Cambiar node1.local, node2.local, node3.local, node4.local por sus respectivos recursos asignados. (Revisar la nota inicial).
+- Mover el recurso desagrupado node4.local dentro del grupo qa. (Revisar la nota inicial).
 - Actualizar las direcciones ip del nodo4 y del nodo de control de su entorno, con los datos proporcionados en el taller. 
 6. Listar los host que pertenecen a los grupos: prod, dev, qa, webservers, deploy, servers, infra, all y ungrouped y verificar que estan de acorde al inventario.
-7. Para el nodoX1.opennova.pe realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**.
+7. Para el nodoX1.local realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**.
 8. Para los nodos del grupo deploy realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento vía nodo de control)**. 
 9. Al final de este punto usted deberá tener su ambiente de ansible configurado de tal modo que el usuario de conexión hacia todos los nodos sea ansible sin solicitud de contraseña y el usuario de escalamiento de privilegios sea root sin solicitud de contaseña.
 Al ejecutar estos comando en sus nodos de control correspondientes, todos los nodos administrados deberían responder sin solicitar contraseña.
@@ -1140,10 +1140,3 @@ Al ejecutar estos comando en sus nodos de control correspondientes, todos los no
 ```
 [root@tower ~]# ansible deploy -m shell -a "df -h"
 ```
-
-
-
-
-
-
-
