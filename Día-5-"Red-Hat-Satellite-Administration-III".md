@@ -196,10 +196,8 @@ Espere que que termine de actualizarse, vuelva a examinar el servidor y busque s
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
-<br><strong>- Ejercicio propuesto 01</strong>
+<br><strong>- Instalar sosreport</strong>
 <br><strong>- Tool de soporte de Red Hat</strong>
-<br><strong>- Ejercicio propuesto 02</strong>
 </p>
 
 <strong>Requisitos:</strong>
@@ -218,11 +216,8 @@ Cuando aperturamos un caso de soporte, el sistema de Red Hat nos genera un codig
 
 <br>`# sosreport`
 <br>`Press ENTER to continue, or CTRL-C to quit.`
-<br>`Please enter the case id that you are generating this report for []: <strong>20091983</strong>`
-<br>`Your sosreport has been generated and saved in: <strong>/var/tmp/sosreport-client01-20091983-2020-08-29-ezrwzxn.tar.xz</strong>`
-
-<br><h3><strong>Ejercicio propuesto 01:</strong></h3>
-Usted aperturo un nuevo caso de soporte desde la pagina de Red Hat, siendo asignado para usted el Cogido 20202020NumeroDeAlumno, desde su cliente satellite, cree un sosreport para adjuntarlo en el caso
+<br>`Please enter the case id that you are generating this report for []: <strong>XXXXXXX</strong>`
+<br>`Your sosreport has been generated and saved in: <strong>/var/tmp/sosreport-prueba01-XXXXXXX-2022-04-28-ezrwzxn.tar.xz</strong>`
 
 <h3><br><strong>## Tool de soporte</strong></h3>
 
@@ -232,10 +227,7 @@ En caso desee subir el archivo sosreport directamente desde el sistema suscrito,
 Luego ejecute el comando donde se indica el nro de caso de soporte despues de -c y el archivo sosreport despues de -f
 <br>`# redhat-support-tool addattachment -c 0000000 -f  /var/tmp/sosreport-00000.tar.xz`
 
-Deberá ingresar el sus credenciales de su cuenta de Red Hat para subir el archivo, el instructor hará una demostración
-
-<br><h3><strong>Ejercicio propuesto 02:</strong></h3>
-Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, identifique el numero de caso, ejecute un sosreport y subalo a su caso desde el terminal de Linux, valide que el archivo sosreport este cargado y luego cierre el caso de soporte
+Se debe ingresar credenciales de cuenta de Red Hat para subir el archivo.
 
 <h1>Realizar por lo menos una tarea automatizada con puppet y/o ansible</h1>
 
@@ -254,7 +246,6 @@ Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, ident
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Registrar un sistema RHEL a la plataforma Satellite</strong>
 <br><strong>- Instalar un paquete vía Satellite</strong>
 <br><strong>- Registrar clases de puppet</strong>
 <br><strong>- Registrar clientes de puppet</strong>
@@ -266,29 +257,6 @@ Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, ident
 <br><strong>- Satellite</strong>
 <br><strong>- RHEL client</strong>
 
-<h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
-
-Desde la linea de comandos descargamos los requisitos para registrar el sistema cliente
-<br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.local/pub/katello-ca-consumer-latest.noarch.rpm`
-<br>`# yum localinstall katello-ca-consumer-latest.noarch.rpm`
-
-Registramos el sistema usando el Activation Key `rhel8` que ya fue creador por el administrador
-<br>`# subscription-manager register --org="Redhat" --activationkey="rhel85"`
-<br>`# subscription-manager attach --auto`
-
-Debera validar que tenga al menos 3 repostorios: Base, AppStream y Tools de Satellite con el comando
-<br>`# yum repolist`
-
-En caso de no tener los repositorios activados, hacerlo manualmente con:
-<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
-<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
-<br>`# subscription-manager repos --enable=satellite-tools-6.7-for-rhel-8-x86_64-rpms`
-
-Instalamos los agentes de katello
-<br>`# yum -y install katello-host-tools`
-<br>`# yum -y install katello-host-tools-tracer`
-<br>`# yum -y install katello-agent`
-
 <h3><br><strong>## Instalar un paquete vía Satellite</strong></h3>
 
 La plataforma de satellite permite instalar un paquete a los clientes registrados, intentemos instalar el paquete CHRONY al cliente satellite, antes de iniciar la instalación ingrese al terminal del cliente satellite y valide que no tenga el rpm de chrony instalado
@@ -297,16 +265,16 @@ La plataforma de satellite permite instalar un paquete a los clientes registrado
 <br>`package chrony is not installed`
 
 Ingresamos al cliente en la sección de Hosts > Hosts de contenido y seleccionamos el cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1512.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/767227dfa46b19680476b0e95c4346347be18f90/images/sat_5.1.png"></p>
 
 En la sección de Paquetes le damos a Acciones
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1513.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/91e1ccb2ff6406235ae1b869903d927a02d1c3bd/images/sat_5.5.png"></p>
 
 Ejecutamos la accion de instalar el paquete chrony
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1514.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/d958fa20424637ec53f488a5be83e98be79840b3/images/sat_5.6.png"></p>
 
 Esperamos que la tarea termine de ejecutar con exito
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1515.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/5c3146959133fa9af8416ebdebf4a1e3bc6b706f/images/sat_5.7.png"></p>
 
 Volvemos a ejecutar el comando de verificación en el cliente
 <br>`# rpm -q chrony`
@@ -321,7 +289,7 @@ Satellite nos ayuda a instalar el paquete y para la configuracion de los sistema
 
 <h3><br><strong>## Registrar clases de puppet(Solo el instructor)</strong></h3>
 
-Las clases de puppet a través de los módulos de puppet facilitan la configuración de servicios a través del uso de parámetros, estos modulos pueden ser cargados por la linea de comandos o por entorno gráfico, a continuación el instructor cargara el modulo de puppet CHRONY para los siguientes laboratorios
+Las clases de puppet a través de los módulos de puppet facilitan la configuración de servicios a través del uso de parámetros, estos módulos pueden ser cargados por la linea de comandos o por entorno gráfico, a continuación el instructor cargara el modulo de puppet CHRONY para los siguientes laboratorios
 
 Para buscar modulos relacionados con el servicio chrony
 <br>`# puppet module search chrony`
