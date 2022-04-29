@@ -146,28 +146,7 @@ Red Hat Ansible Automation Platform ayuda a las organizaciones a adoptar una cul
 
 ```
 [root@tower ~]# subscription-manager repos --list
-+----------------------------------------------------------+
-    Available Repositories in /etc/yum.repos.d/redhat.repo
-+----------------------------------------------------------+
-Repo ID:   rhel-8-for-x86_64-baseos-rpms
-Repo Name: Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/baseos/os
-Enabled:   1
 
-Repo ID:   satellite-tools-6.9-for-rhel-8-x86_64-rpms
-Repo Name: Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)
-Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/sat-tools/6.9/os
-Enabled:   1
-
-Repo ID:   ansible-2.9-for-rhel-8-x86_64-rpms
-Repo Name: Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)
-Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/layered/rhel8/x86_64/ansible/2.9/os
-Enabled:   0
-
-Repo ID:   rhel-8-for-x86_64-appstream-rpms
-Repo Name: Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
-Repo URL:  https://satellite.local/pulp/repos/OpenNova/Library/content/dist/rhel8/$releasever/x86_64/appstream/os
-Enabled:   1
 ```
 
 2. Habilitar en el nodo de control el repositorio **ansible-2.9-for-rhel-8-x86_64-rpms**
@@ -336,7 +315,7 @@ Adicionalmente instalar las herramientas de trabajo con las que este familiariza
 ## **Instalar Requerimientos en el Managed Node**
 1. Instalar Python en el nodo administrado
 ```
-[root@node91 ~]# yum install platform-python -y
+[root@prueba01 ~]# yum install platform-python -y
 Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                                                  7.9 MB/s | 2.0 MB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                                 26 kB/s | 2.4 kB     00:00
@@ -435,11 +414,11 @@ Nota: Una vez descargado el archivo inventory-template renonmbrarlo a inventory 
 
 5. Hacer un login inicial del usuario ansible desde el nodo de control hacia el usuario root de los nodos administrados, para que se haga un primer reconocimiento del archivos known_hosts en el nodo de control.
 ```
-[ansible@tower ~]$ ssh root@node91.local
-root@node91.local's password: <ingresar credencial>
-[root@node91 ~]# exit
+[ansible@tower ~]$ ssh root@prueba01.local
+root@prueba01.local's password: <ingresar credencial>
+[root@prueba01 ~]# exit
 logout
-Connection to node91.local closed.
+Connection to prueba01.local closed.
 ```
 Repetir el paso 5 para los clientes: **node2, node3, node4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
 
@@ -482,7 +461,7 @@ Ansible Configuration
 [ansible@tower ansible]$ vim inventory
 ...
 [deploy]
-node91.local
+prueba01.local
 node92.local
 node93.local
 node94.local
@@ -512,7 +491,7 @@ node9[1:4].local
 [ansible@tower ansible]$ vim inventory
 ...
 [webservers]
-node91.local
+prueba01.local
 node92.local
 ...
 ```
@@ -613,7 +592,7 @@ node92.local | SUCCESS => {
     "changed": false,
     "ping": "pong"
 }
-node91.local | SUCCESS => {
+prueba01.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -632,37 +611,37 @@ BECOME password[defaults to SSH password]:
 ## **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**
 1. Crear usuario ansible en el nodo administrado
 ```
-[root@node91 ~]# useradd ansible
-[root@node91 ~]# id ansible
+[root@prueba01 ~]# useradd ansible
+[root@prueba01 ~]# id ansible
 uid=1000(ansible) gid=1000(ansible) groups=1000(ansible)
 
-[root@node91 ~]# echo "redhat" | passwd --stdin ansible
+[root@prueba01 ~]# echo "redhat" | passwd --stdin ansible
 ```
 
 2. Configurarle permisos sudo al usuario ansible en el nodo administrador
 ```
-[root@node91 ~]# echo "ansible ALL=(ALL)       NOPASSWD: ALL" > /etc/sudoers.d/ansible
+[root@prueba01 ~]# echo "ansible ALL=(ALL)       NOPASSWD: ALL" > /etc/sudoers.d/ansible
 
-[root@node91 ~]# cat /etc/sudoers.d/ansible
+[root@prueba01 ~]# cat /etc/sudoers.d/ansible
 ansible ALL=(ALL)       NOPASSWD: ALL
 ```
 
 3. Copiar llaves ssh del usuario ansible del nodo de control hacia el usuario ansible del nodo administrado y validar que podamos logearnos sin contraseña.
 ```
-[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@node91.local
+[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@prueba01.local
 /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ansible/.ssh/id_rsa.pub"
 /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
 /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-ansible@node91.local's password:
+ansible@prueba01.local's password:
 
 Number of key(s) added: 1
 
-Now try logging into the machine, with:   "ssh 'ansible@node91.local'"
+Now try logging into the machine, with:   "ssh 'ansible@prueba01.local'"
 and check to make sure that only the key(s) you wanted were added.
 
-[ansible@tower ~]$ ssh 'ansible@node91.local'
+[ansible@tower ~]$ ssh 'ansible@prueba01.local'
 Last login: Wed Oct 27 15:50:39 2021
-[ansible@node91 ~]$ exit
+[ansible@prueba01 ~]$ exit
 ```
 
 Para validar la operación de prueba del procedimiento manual, modificar la configuración del /home/ansible/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
@@ -722,8 +701,8 @@ become_ask_pass = True
 
 Nota: Antes de comenzar validar que el usuario ansible y el archivo /etc/sudoers.d/ansible no existan en los nodos administrados. En este caso como estamos trabajando con el nodox1.local, validar que no existan estos recursos.
 ```
-[root@node91 ~]# userdel -r ansible
-[root@node91 ~]# rm -rf /etc/sudoers.d/ansible
+[root@prueba01 ~]# userdel -r ansible
+[root@prueba01 ~]# rm -rf /etc/sudoers.d/ansible
 ```
 
 1. En el nodo de control validar que el usuario ansible tenga el par de llaves ssh generadas. Este procedimiento lo debe ejecutar en su server0X, donde X es numero de su usuario asignado del 1 al 6.
@@ -878,7 +857,7 @@ node93.local | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node91.local | CHANGED => {
+prueba01.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -896,7 +875,7 @@ node91.local | CHANGED => {
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node91.local | CHANGED | rc=0 >>
+prueba01.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
 node92.local | CHANGED | rc=0 >>
@@ -947,7 +926,7 @@ node94.local | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node91.local | CHANGED => {
+prueba01.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1037,7 +1016,7 @@ node93.local | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node91.local | CHANGED => {
+prueba01.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1104,7 +1083,7 @@ NOTA:
 [ansible@tower ansible]$ ansible -m ping prod
 SSH password:
 BECOME password[defaults to SSH password]:
-node91.local | FAILED! => {
+prueba01.local | FAILED! => {
     "msg": "Using a SSH password instead of a key is not possible because Host Key checking is enabled and sshpass does not support this.  Please add this host's fingerprint to your known_hosts file to manage this host."
 }
 ```
