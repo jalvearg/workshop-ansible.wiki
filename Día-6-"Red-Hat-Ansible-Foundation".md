@@ -13,10 +13,10 @@
 Manual de procedimientos del workshop de la solución Red Hat Ansible versión 2.9 sobre plataforma Red Hat Enterprise Linux 8.5
 
 <h2>Tabla de contenidos</h2>
-<br><a href="ans01">- Qué es Ansible</a>
-<br><a href="ans02">- Qué es un playbook y como funciona un playbook</a>
-<br><a href="ans103">- Que es Ansible Tower</a>
-<br><a href="ans104">- Operaciones avanzadas con Ansible Tower</a>
+<br>- Qué es Ansible
+<br>- Qué es un playbook y como funciona un playbook
+<br>- Que es Ansible Tower
+<br>- Operaciones avanzadas con Ansible Tower
 
 
 
