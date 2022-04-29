@@ -2,7 +2,7 @@
 </p>
 <h1 align="center">Red Hat Ansible</h1>
 <p align="center">
-<br>Workshop elaborado para el cliente Claro Puerto Rico
+<br>Workshop elaborado para el cliente TIGO - Honduras
   <br><a href="https://www.redhat.com"><strong>Red Hat</strong></a>
   <br>
   <br>
@@ -10,7 +10,7 @@
 
 <h2>Alcance</h2>
 
-Manual de procedimientos del workshop de la solución Red Hat Ansible versión 2.9 sobre plataforma Red Hat Enterprise Linux 8.4
+Manual de procedimientos del workshop de la solución Red Hat Ansible versión 2.9 sobre plataforma Red Hat Enterprise Linux 8.5
 
 <h2>Tabla de contenidos</h2>
 <br><a href="ans01">- Qué es Ansible</a>
