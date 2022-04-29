@@ -297,14 +297,14 @@ Para buscar modulos relacionados con el servicio chrony
 Una vez identificado el modulo lo instalamos con
 <br>`# puppet module install puppet-chrony`
 
-Se importa las clases del modulo en el ambiente producción
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1501.png?raw=true"></p>
+Se importa las clases del modulo en el ambiente 
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/941e513e17eef7bbce7ca2f9b61fccd5a37c840a/images/sat_5.8.png"></p>
 
 Se habilita la customización de parámetros de la clase chrony y la infraestructura que lista para que pueda enviar la configuración en el siguiente laboratorio
 
 <h3><br><strong>## Registrar clientes de puppet</strong></h3>
 
-Para la ejecución de las tareas de puppet primero se debe registrar el cliente de puppet en el servidor cliente de satellite, para ello primero validamos que el cliente tenga el repositorio de `satellite-tools-6.7-for-rhel-8-x86_64-rpms` con 
+Para la ejecución de las tareas de puppet primero se debe registrar el cliente de puppet en el servidor cliente de satellite, para ello primero validamos que el cliente tenga el repositorio de `satellite-tools-6.10-for-rhel-8-x86_64-rpms` con 
 <br>`# yum repolist`
 
 Luego instalamos el cliente con
@@ -313,17 +313,21 @@ Luego instalamos el cliente con
 Ahora modificamos el archivo de configuración `/etc/puppetlabs/puppet/puppet.conf` para que incluya la linea
 <br>`server=satellite.local`
 
+Iniciamos el servicio y habilitamos puppet
+<br>`systemctl start puppet`
+<br>`systemctl enable puppet`
+
 Validamos la configuración del cliente
 <br>`# puppet agent --test --noop`
 
 Se creo una petición de certificado digital pero esta pendiente de aprobación, para ello vamos a la sección de Infraestructura > Capsulas inteligentes y seleccionamos el servidor satellite
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1502.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/f6c0dc0731bbc5a11e24fe51c72d103e2781b213/images/sat_5.9.png"></p>
 
 En la sección de CA Puppet se vera una alerta de certificado, ingresamos
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1503.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/4b96010e3f980de04db57797c81f17deee6bf938/images/sat_5.10.png"></p>
 
 Buscamos nuestro cliente de satellite y le damos registrar
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1504.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/78d1b69c805a91cce9a109b6955e8e0c9768057e/images/sat_5.11.png"></p>
 
 Validamos de nuevo el cliente y verificamos que no aparezcan errores (ejecutar 2 veces)
 <br>`# puppet agent --test --noop`
@@ -333,19 +337,19 @@ Notamos que el cliente esta registrado en el ambiente Produccion y no hay operac
 <h3><br><strong>## Configuración de parámetros de CHRONY con puppet</strong></h3>
 
 Con el cliente listo y la clase de puppet habilitada por el instructor podemos crear nuestro grupo de configuración personalizado para enviar parámetros de configuración del servidor NTP/CHRONY, el objetivo de crear un grupo de configuración es segmentar la cantidad de servidores que requieren esa configuración especifica, el primer paso es ir a la sección Configurar > Grupos de configuración y creamos un grupo nuevo
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1505.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/0ae894691a7c7a62ee4af32b3a827d0a02b04ca0/images/sat_5.12.png"></p>
 
 Nombramos el grupo con un nombre que nos identifique e incluimos la clase CHRONY a nuestro grupo nuevo
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1506.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/0ae894691a7c7a62ee4af32b3a827d0a02b04ca0/images/sat_5.13.png"></p>
 
 En la sección de Hosts > Todos los hosts, seleccionamos nuestro cliente satellite
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1507.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/0ae894691a7c7a62ee4af32b3a827d0a02b04ca0/images/sat_5.14.png"></p>
 
 Editamos el cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1508.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/0ae894691a7c7a62ee4af32b3a827d0a02b04ca0/images/sat_5.15.png"></p>
 
 Nos aseguramos que los parámetros de puppet del cliente estén configurados
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1509.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/0ae894691a7c7a62ee4af32b3a827d0a02b04ca0/images/sat_5.16.png"></p>
 
 En Clases de Puppet añadimos nuestro grupo de configuracion
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1510.png?raw=true"></p>
@@ -362,84 +366,6 @@ Como vera el comando puppet valida que no esta el servicio activo y que no tiene
 Ahora validamos los servicios de chrony con
 <br>`# systemctl status chronyd`
 <br>`# cat /etc/chrony.conf | grep server`
-
-<h3><strong>## Ejercicio propuesto 01</strong></h3>
-Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Nro de Alumno</strong>-TUNED el cual implementara el perfil de afinamiento del sistema orientado a servicios de redes
-<br>- El paquete tuned ya viene implementado en los RHEL8
-<br>- El comando para listar los perfiles disponibles es <strong>tuned-adm list</strong> y el comando para validar el perfil actual es  <strong>tuned-adm active</strong>
-<br>- El instructor ya habilito la clase tuned para que pueda ejecutar la configuración</strong>
-
-<br>- <strong>Solucion </strong>
-
-Con el cliente listo y la clase de puppet habilitada por el instructor podemos crear nuestro grupo de configuración personalizadoTESTX-TUNED para enviar parámetros de configuración del perfil de tuned, el objetivo de crear un grupo de configuración es segmentar la cantidad de servidores que requieren esa configuración especifica, el primer paso es ir a la sección Configurar > Grupos de configuración y creamos un grupo nuevo
-
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet01.png?raw=true"></p>
-
-Creamos el grupo TUNED y asignamos la clase de tunes
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet02.png?raw=true"></p>
-
-Regresamos a la secciond e HOSTS > Todos los Host y seleccionamos nuestro cliente de prueba
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet03.png?raw=true"></p>
-
-Editamos las propiedades del cliente de prueba
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet04.png?raw=true"></p>
-
-En clases de puppet, añadimos el grupo de configuracion nuevo con opciones de tunes
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet05.png?raw=true"></p>
-
-Ahora podemos editar el perfil del sistema cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet06.png?raw=true"></p>
-
-Para verificar el perfil actual de tuned usamos
-<br>`# tuned-adm active`
-
-Para verificar los perfiles de tuned disponible usamos
-<br>`# tuned-adm list`
-
-Realice algunas modificaciones al perfil de tuned y ejecutelo inmediatamente con el comando
-<br>`# puppet agent --test `
-
-
-<h3><strong>## Ejercicio propuesto 02</strong></h3>
-El auditor de la empresa considera que el login via SSH con el usuario ROOT es inseguro sugiere deshabilitar esa caracteristica en los servidores, utilizando lo aprendido realice las siguientes operaciones en secuencia:
-
-<br>- Cree un usuario personal en su sistema cliente
-<br>- Cree un nuevo grupo de configuración llamado <strong>Nro de Alumno</strong>-SSH
-<br>- Habilite la política de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexión con root
-<br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
-<br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
-<br>- El instructor ya habilito la clase sshd_config para que pueda modificar la configuración del archivo /etc/ssh/sshd_config 
-
-
-<strong>Solucion</strong>
-Creamos el usuario remote
-<br>`# useradd remote`
-
-Cambiamos la clave de remote
-<br>`# passwd remote`
-
-Creamos un nuevo grupo de configuracion 
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet01.png?raw=true"></p>
-
-Nombramos el grupo de configuracion y añadimos la clase de ssh
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet07.png?raw=true"></p>
-
-Volvemos a seleccionar nuestro cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet02.png?raw=true"></p>
-
-Editamos el cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet03.png?raw=true"></p>
-
-Agregamos el grupo de configuracion al cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet08.png?raw=true"></p>
-
-Modificamos el parametro de acceso remoto como root de yes a no
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/puppet09.png?raw=true"></p>
-
-Aplicamos los cambios en el sistema cliente
-<br>`# puppet agent --test `
-
-Intentemos crear una nueva session SSH con el usuario root, en caso de no poder crearla el ejercicio es correcto, podemos regresar a la configuracion anterior con el usuario remote
 
 
 <h3><br><strong>## Otras opciones para programación de tareas</strong></h3>
