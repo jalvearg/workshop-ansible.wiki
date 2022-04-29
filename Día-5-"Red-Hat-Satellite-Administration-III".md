@@ -168,7 +168,7 @@ Vuelva a validar la cantidad de erratas descubiertas en el servidor y compare co
 <br>`# yum list-security`
 
 Este mismo procedimiento puede ser realizado con la interface gráfica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1601.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/4e0adec2bb2091231ac694d1e4b863cf1ea5ce16/images/sat_5.1.png"></p>
 
 En el TAB de Errata busque una actualización que considere critica para el sistema, tome nota del codigo
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1602.png?raw=true"></p>
@@ -269,11 +269,11 @@ Si tiene una cuenta de Red Hat, cree un caso de soporte del tipo consulta, ident
 <h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
 
 Desde la linea de comandos descargamos los requisitos para registrar el sistema cliente
-<br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm`
+<br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.local/pub/katello-ca-consumer-latest.noarch.rpm`
 <br>`# yum localinstall katello-ca-consumer-latest.noarch.rpm`
 
 Registramos el sistema usando el Activation Key `rhel8` que ya fue creador por el administrador
-<br>`# subscription-manager register --org="OpenNova" --activationkey="rhel8"`
+<br>`# subscription-manager register --org="Redhat" --activationkey="rhel85"`
 <br>`# subscription-manager attach --auto`
 
 Debera validar que tenga al menos 3 repostorios: Base, AppStream y Tools de Satellite con el comando
@@ -343,7 +343,7 @@ Luego instalamos el cliente con
 <br>`# yum install -y puppet`
 
 Ahora modificamos el archivo de configuración `/etc/puppetlabs/puppet/puppet.conf` para que incluya la linea
-<br>`server=satellite.opennova.pe`
+<br>`server=satellite.local`
 
 Validamos la configuración del cliente
 <br>`# puppet agent --test --noop`
@@ -540,29 +540,6 @@ Es importante respaldar la configuración de un sistema, por buena practica esta
 <br><strong>- RHEL client</strong>
 
 <h3><br><strong>## Registrar un sistema RHEL a la plataforma Satellite</strong></h3>
-
-Desde la linea de comandos descargamos los requisitos para registrar el sistema cliente
-<br>`# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm`
-<br>`# yum localinstall katello-ca-consumer-latest.noarch.rpm`
-
-Registramos el sistema usando el Activation Key `rhel8` que ya fue creador por el administrador
-<br>`# subscription-manager register --org="OpenNova" --activationkey="rhel8" --force`
-<br>`# subscription-manager attach --auto`
-
-Debera validar que tenga al menos 3 repostorios: Base, AppStream y Tools de Satellite con el comando
-<br>`# yum repolist`
-
-En caso de no tener los repositorios activados, hacerlo manualmente con:
-<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-appstream-rpms`
-<br>`# subscription-manager repos --enable=rhel-8-for-x86_64-baseos-rpms`
-<br>`# subscription-manager repos --enable=satellite-tools-6.7-for-rhel-8-x86_64-rpms`
-
-Instalamos los agentes de katello
-<br>`# yum -y install katello-host-tools`
-<br>`# yum -y install katello-host-tools-tracer`
-<br>`# yum -y install katello-agent`
-
-<h3><br><strong>## Gestión de actualizaciones de un sistema cliente</strong></h3>
 
 Validamos la cantidad de erratas descubiertas en el servidor, tome nota de estos datos
 <br>`# yum list-security`
