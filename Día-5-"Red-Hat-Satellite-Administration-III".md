@@ -374,7 +374,7 @@ Programamos un trabajo remoto
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/fe744438e2f5298e78c89ccc3d78164c0d55a597/images/sat_5.17.png"></p>
 
 Definimos el trabajo remoto
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/fe744438e2f5298e78c89ccc3d78164c0d55a597/images/sat_5.18.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/681e312748636e2d6bd9daebef3971de47233ed5/images/sat_5.18.png"></p>
 
 El programa debe finalizar con exito
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/681e312748636e2d6bd9daebef3971de47233ed5/images/sat_5.19.png"></p>
