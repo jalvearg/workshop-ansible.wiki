@@ -167,17 +167,17 @@ Seleccionamos una actualizacion del tipo bugfix para corregirlas
 Vuelva a validar la cantidad de erratas descubiertas en el servidor y compare con el dato anterior
 <br>`# yum list-security`
 
-Este mismo procedimiento puede ser realizado con la interface gráfica, logueese en la plataforma y en Hosts de contenido busque su sistema cliente
+Este mismo procedimiento puede ser realizado con la interfaz gráfica, login en la plataforma y en Hosts de contenido busque su sistema cliente
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/4e0adec2bb2091231ac694d1e4b863cf1ea5ce16/images/sat_5.1.png"></p>
 
 En el TAB de Errata busque una actualización que considere critica para el sistema, tome nota del codigo
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1602.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/4687ce1c8cfb5c0a8cff8d9dad3ba205ac570542/images/sat_5.2.png"></p>
 
 Seleccione la actualización y aplíquela
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1603.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/13050c53f695b9be9fa66e433658fd9ec2b46deb/images/sat_5.3.png"></p>
 
 Espere que que termine de actualizarse, vuelva a examinar el servidor y busque si la actualizacion aun esta por aplicar
-<p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/images/sat1604.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/767227dfa46b19680476b0e95c4346347be18f90/images/sat_5.4.png"></p>
 
 <h1>Ejemplo de casos de soporte y acceso a la documentación oficial</h1>
 
