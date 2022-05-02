@@ -1223,16 +1223,6 @@ Una colección puede contener varias funciones (Roles) y módulos específicos q
         permanent: yes
         immediate: yes
         state: enabled
-
-- name: "Test httpd access from workstation"
-  hosts: control_node
-  become: no
-  tasks:
-    - name: "Connect to prod webserver"
-      uri:
-        url: http://prueba01.local/index.html
-        return_content: yes
-        status_code: 200
 ```
 
 Revisar si no existe algún error de sintaxis con el siguiente comando:
