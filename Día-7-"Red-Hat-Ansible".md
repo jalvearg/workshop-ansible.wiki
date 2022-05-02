@@ -343,61 +343,50 @@ Puertos para la comunicación de satélite a Red Hat CDN
 # Instalación de Red Hat Ansible Tower. (Demostración)
 **Verificando conectividad y resolución DNS**
 ```
-[root@server08 ~]# ping -c1 localhost
+[root@tower ~]# ping -c1 localhost
 ```
 ```
-[root@server08 ~]# ping -c1 $(hostname -f)
+[root@tower ~]# ping -c1 $(hostname -f)
 ```
 ```
-[root@server08 ~]# ping -c1 $(hostname -s)
+[root@tower ~]# ping -c1 $(hostname -s)
 ```
-```
-[root@server08 ~]# nslookup server08.opennova.pe
-Server:         192.168.10.178
-Address:        192.168.10.120#53
 
-Name:   server08.opennova.pe
-Address: 192.168.10.178
-```
-```
-[root@server08 ~]# nslookup 192.168.10.178
-178.10.168.192.in-addr.arpa      name = server08.opennova.pe
-```
 
 Es buena idea indicar el el archivo /etc/hosts
 <br>**\<IP\> \<FQDN Ansiblee\> \<Short name Ansible\>**
 ```
-192.168.10.178 server08.opennova.pe server08
+192.168.0.250 ansibletower.local tower
 ```
 **Habilitación de conexiones de un cliente a un servidor satélite**
 ```
-[root@server08 ~]# firewall-cmd \
+[root@tower ~]# firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
 --add-port="22/tcp" --add-port="5432/tcp"
 ```
 ```
-[root@server08 ~]# firewall-cmd --runtime-to-permanent
+[root@tower ~]# firewall-cmd --runtime-to-permanent
 ```
 ```
-[root@server08 ~]# firewall-cmd --list-all
+[root@tower ~]# firewall-cmd --list-all
 ```
 <br>**Instalacion**
 
 Registrar el servidor a un sistema que permita el acceso a repositorios de paquetes como Satellite
 ```
-[root@server08 ~]# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
-[root@server08 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm
-[root@server08 ~]# subscription-manager register --org="OpenNova" --activationkey="RHEL8"
-[root@server08 ~]# subscription-manager attach --auto
-[root@server08 ~]# subscription-manager repos --enable=ansible-2.9-for-rhel-8-x86_64-rpms
+[root@tower ~]# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.local/pub/katello-ca-consumer-latest.noarch.rpm
+[root@tower ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm
+[root@tower ~]# subscription-manager register --org="Redhat" --activationkey="workshop_rhel85"
+[root@tower ~]# subscription-manager attach --auto
+[root@tower ~]# subscription-manager repos --enable=ansible-2.9-for-rhel-8-x86_64-rpms
 ```
 **Borrar metadata yum**
 ```
-[root@server08 ~]# yum clean all
+[root@tower ~]# yum clean all
 ```
 **Verificar repositorios configurados**
 ``` 
-[root@server08 ~]# yum repolist enabled
+[root@tower ~]# yum repolist enabled
 ```
 
 Validamos que el sistema tenga al menos los siguientes repositorios
@@ -412,56 +401,56 @@ rhel-8-for-x86_64-baseos-rpms
 **Realizar una lista de paquetes necesarios para la administración de la maquina virtual.**
 
 ```
-[root@server08 ~]# yum install ansible git
+[root@tower ~]# yum install ansible git
 ```
 
 
 **Actualizar el sistema en conjunto y reiniciar**
 
 ```
-[root@server08 ~]# yum update
+[root@tower ~]# yum update
 ```
 
 ```
-[root@server08 ~]# reboot
+[root@tower ~]# reboot
 ```
 
 **Instalar Red Hat Ansible Tower**
 
-Descargamos desde el ftp del salon el instalador de Ansible Tower y descomprimirlo
+Descargamos desde redhat network el instalador de Ansible Tower y descomprimirlo
 
-<br>`[root@server08 ~]# wget ftp://classroom.opennova.pe/ansible-automation-platform-setup-bundle-1.2.5-1.tar.gz`
-<br>`[root@server08 ~]# tar -xzvf ansible-automation-platform-setup-bundle-1.2.5-1.tar.gz`
-<br>`[root@server08 ~]# cd ansible-automation-platform-setup-bundle-1.2.5-1`
+<br>`[root@tower ~]# wget https://releases.ansible.com/ansible-tower/setup/ansible-tower-setup-latest.tar.gz`
+<br>`[root@tower ~]# tar -xzvf ansible-tower-setup-latest.tar.gz`
+<br>`[root@tower ~]# cd ansible-tower-setup-VERSION/`
 
-Modificar el archivo inventory para que pueda uztomizar las claves de admin y de awx a redhat
+Modificar el archivo inventory para que pueda cuztomizar las claves de admin y de awx a redhat
 
-<br>`[root@server08 ~]# vi inventory`
+<br>`[root@tower ~]# vi inventory`
 
 
 Ejecutar el instalador con
 
-<br>`[root@server08 ~]# ./setup.sh`
+<br>`[root@tower ~]# ./setup.sh`
 
-**Nota: Para evitar problemas de perdida de conectividad hacia la terminar virtual se recomienda ejecutar elprocedimiento de instalación por screen**
+**Nota: Para evitar problemas de perdida de conectividad hacia la terminal virtual se recomienda ejecutar el procedimiento de instalación por screen**
 <br>**Instalar screen**
 ```
 [root@satellite ~]# yum install -y screen
 ```
 **Generar un alias de conexión screen**
 ```
-[root@satellite ~]# screen -S jaime 
+[root@satellite ~]# screen -S jmunoz
 ```
 **Listar conexión screen, identificar el id ejemplo: 3081**
 ```
 [root@satellite ~]# screen -ls
 There is a screen on:
-        3081.jaime      (Attached)
+        3081.jmunoz      (Attached)
 1 Socket in /var/run/screen/S-root.
 ```
 **En caso de des-conexión abrir otro terminal y ejecutar el comando indicado para restablecer la conexión, recordar poner el id que se genere en su terminal**
 ```
-[root@server08 ~]# screen -r 3081
+[root@tower ~]# screen -r 3081
 ```
 
 **Abrir puertos de firewall**
@@ -469,22 +458,14 @@ There is a screen on:
 Abrir los puertos del firewall correspondiente al acceso HTTP, HTTPS y SSH, opcionalmente el puerto 5432 es necesario solo si se trabaja con bases de datos externas
 
 ```
-[root@server08 ~]# firewall-cmd \
+[root@tower ~]# firewall-cmd \
 --add-port="80/tcp" --add-port="443/tcp" \
 --add-port="22/tcp" --add-port="5432/tcp"
 ```
 
-En este punto indicar a su instructor que active la plataforma de Ansible Tower con una suscripcion de prueba, luego ingresar con un navegador web para validar su instalacion
+En este punto se debe hace el cargado de la licencia de Ansible Tower por la web desde la URL o IP del servidor
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/ans/ans02.png?raw=true"></p>
 
-
-
-# Laboratorio: Instalando Red Hat Ansible Tower
-
-<br>**1. Instalar Red Hat Ansible Tower utilizando el procedimiento INSTALACIÓN**
-<br>- Utilizar el procedimiento indicado en la explicación.
-<br>- Solicite a su instructor la activacion de su instalacion.
-<br>- Una vez finalizada la instalación logearse con el usuario: admin password: redhat
 
 
 
@@ -557,8 +538,8 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 Podemos inyectar variables a los playbooks desde ansible tower, para ello tenemos la facilidad del uso de formularios, asi la ejecucion se hace mas dinamica, para ello primero creamos un playbook que cree un archivo de configuracion en el servidor ansible
 
 ```
-[root@server08 ~]# cd /var/lib/awx/projects/test08/
-[root@server08 test08]# vi apache_content.yaml
+[root@tower ~]# cd /var/lib/awx/projects/prueba01/
+[root@tower prueba01]# vi apache_content.yaml
 ---
 - name: Index content
   hosts: all
@@ -577,7 +558,7 @@ Ejecutamos la tarea y vemos que el index del servidor web se actualizo
 
 En este punto podemos modificar el playbook para que su contenido sea dinamico a traves de variable, en este ejemplo vamos preparar el playbook para recibir las variables nombre y apellido
 ```
-[root@server08 test08]# vi apache_content.yaml
+[root@tower prueba01]# vi apache_content.yaml
 ---
 - name: Index content
   hosts: all
@@ -607,7 +588,7 @@ Verificamos el webserver
 
 Podemos modificar el playbook para que cuente con mas variables que seran enviadas por el formulario pero con variables predefinidas con lista de opciones
 ```
-[root@server08 test08]# vi apache_content.yaml
+[root@tower prueba01]# vi apache_content.yaml
 ---
 - name: Index content
   hosts: all
