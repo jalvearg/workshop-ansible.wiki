@@ -1,5 +1,5 @@
 7. Crear un rol llamado apache y configurarlo con los siguientes archivos:
-<br> Crear el directorio roles dentro del espacio de trabajo /home/ansible/ansible
+<br> Crear el directorio roles dentro del espacio de trabajo /home/user/
 ```
 [ansible@tower ansible]$ pwd
 /home/ansible/ansible
@@ -98,7 +98,7 @@ Dentro del directorio templates agregar la siguiente información dentro del arc
 Testing webserver on {{ ansible_facts.fqdn }} with ip address {{ ansible_facts.default_ipv4.address }}
 ```
 
-Dentro del direcotio vars agregar la siguiente informacion dentro del archivo main.yml
+Dentro del directorio vars agregar la siguiente información dentro del archivo main.yml
 ```
 web_pkg: httpd
 web_svc: httpd
@@ -107,11 +107,11 @@ fw_svc: firewalld
 fw_svc_name: http
 ```
 
-Crear un playbook de nombre main_role_apache.yaml dentro del espacio de trabajo /home/ansible/ansible con la siguiente información:
+Crear un playbook de nombre main_role_apache.yaml dentro del espacio de trabajo /home/USER/ con la siguiente información:
 ```
 ---
 - name: Install Apache from roles
-  hosts: prod
+  hosts: prueba
   roles:
     - role: apache
 ```
