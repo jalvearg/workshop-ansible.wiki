@@ -397,6 +397,7 @@ ansible ALL=(ALL)       NOPASSWD: ALL
 4. Configurar editor vim y crear espacio de trabajo
 ```
 [ansible@tower ~]$ echo "autocmd filetype yaml setlocal ai ts=2 sw=2 et" > ~/.vimrc
+```
 
 5. Hacer un login inicial del usuario ansible desde el nodo de control hacia el usuario root de los nodos administrados, para que se haga un primer reconocimiento del archivos known_hosts en el nodo de control.
 ```
