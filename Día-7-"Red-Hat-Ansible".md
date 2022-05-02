@@ -551,12 +551,10 @@ Podemos inyectar variables a los playbooks desde ansible tower, para ello tenemo
 ```
 
 Ahora creamos una nueva plantilla de trabajo llamada Apache Content el cual apuntara a nuestro playbook
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible045.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/a0b6dae870d7aa877f829fa3e4b7c1486ce2cb1d/images/ans01.jpeg"></p>
 
-Ejecutamos la tarea y vemos que el index del servidor web se actualizo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible046.png?raw=true"></p>
 
-En este punto podemos modificar el playbook para que su contenido sea dinamico a traves de variable, en este ejemplo vamos preparar el playbook para recibir las variables nombre y apellido
+En este punto podemos modificar el playbook para que su contenido sea dinamico a traves de variable, en este ejemplo vamos a preparar el playbook para recibir las variables nombre y apellido
 ```
 [root@tower prueba01]# vi apache_content.yaml
 ---
@@ -571,19 +569,13 @@ En este punto podemos modificar el playbook para que su contenido sea dinamico a
 ```
 
 Luego regresamos a la plantilla de trabajo y añadimos un formulario
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible047.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/a0b6dae870d7aa877f829fa3e4b7c1486ce2cb1d/images/ans02.jpeg"></p>
 
 Agregamos la variable nombre
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible048.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/dbd40e4f93850bc7e282ed75d678997a29051dda/images/ans03.jpeg"></p>
 
 Agregamos la variable apellido
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible049.png?raw=true"></p>
-
-Ejecutamos la plantilla y esperemos que nos pregunte las variables a traves del formulario
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible050.png?raw=true"></p>
-
-Verificamos el webserver
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible051.png?raw=true"></p>
+<p align="left"><img src=""></p>
 
 
 Podemos modificar el playbook para que cuente con mas variables que seran enviadas por el formulario pero con variables predefinidas con lista de opciones
@@ -601,13 +593,7 @@ Podemos modificar el playbook para que cuente con mas variables que seran enviad
 ```
 
 Modificamos el formulario para incluir la variable ambiente
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible052.png?raw=true"></p>
-
-Ejecutamos de nuevo ingresando los datos
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible053.png?raw=true"></p>
-
-Verificamos el servidor web
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible054.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/dbd40e4f93850bc7e282ed75d678997a29051dda/images/ans04.jpeg"></p>
 
 
 # Laboratorio 03
