@@ -1054,39 +1054,6 @@ workshop-client1.local | FAILED! => {
 }
 ```
 
-Debe establecer la conexión ssh inicial desde el nodo de control hacia los nodos administrador como indica el **punto 5**. de la seccion **Configurar espacio de trabajo y recursos en el nodo de control**
-
-**Requerimientos:**
-1. Instalar y/o Actualizar Python en el nodo de control.
-2. Instalar ansible en el nodo de control asignado.
-3. Instalar y/o Actualizar Python en los nodos administrados.
-4. En el nodo de control realizar lo siguiente:
-- Crear el usuario ansible.
-- Asignar la contraseña redhat.
-- Crear un directorio de trabajo de nombre ansible.
-- Configurar el editor vim para que pueda interpretar correctamente ansible. (Sino tiene vim instalado puede instalarlo)
-- En el directorio de trabajo ansible descargar de http://satellite.local/pub/ los archivos: inventory-template, ansible.cfg.
-5. Al inventario agregarle los siguientes grupos:
-- Agregar el grupo webservers el cual debe contener los nodos: workshop-client1.local  y workshop-client2.local. (Revisar la nota inicial).
-- Agregar el grupo deploy en cual debe contener los nodos: workshop-client1.local, workshop-client2.local, workshop-client3.local, workshop-client4.local.(Revisar la nota inicial).
-- Agregar el grupo anidado infra el cual debe contener los grupos: webservers y deploy.
-- Modificar el inventario de tal manera que todos los objetos ya pre configurados correspondan a su ambiente de laboratorio. Cambiar workshop-client1.local, workshop-client2.local, workshop-client3.local, workshop-client4.local por sus respectivos recursos asignados. (Revisar la nota inicial).
-- Mover el recurso desagrupado workshop-client4.local dentro del grupo qa. (Revisar la nota inicial).
-- Actualizar las direcciones ip del nodo4 y del nodo de control de su entorno, con los datos proporcionados en el taller. 
-6. Listar los host que pertenecen a los grupos: prod, dev, qa, webservers, deploy, servers, infra, all y ungrouped y verificar que estan de acorde al inventario.
-7. Para el workshop-client1.local realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**.
-8. Para los nodos del grupo deploy realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento vía nodo de control)**. 
-9. Al final de este punto usted deberá tener su ambiente de ansible configurado de tal modo que el usuario de conexión hacia todos los nodos sea ansible sin solicitud de contraseña y el usuario de escalamiento de privilegios sea root sin solicitud de contaseña.
-Al ejecutar estos comando en sus nodos de control correspondientes, todos los nodos administrados deberían responder sin solicitar contraseña.
-```
-[ansible@tower ansible]$ ansible deploy -m ping 
-```
-
-```
-[root@tower ~]# ansible deploy -m shell -a "df -h"
-```
-
-
 <h1>Ansible Playbooks</h1>
 <p align="left"><img src="https://github.com/gpulido-redhat/tecnologiasredhat/blob/master/ans/ans100.png?raw=true"width="800" height="400"></p>
 <p>
