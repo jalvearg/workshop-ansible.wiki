@@ -160,7 +160,7 @@ repo id                                                   repo name
 ansible-2.9-for-rhel-8-x86_64-rpms                        Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)
 rhel-8-for-x86_64-appstream-rpms                          Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)
 rhel-8-for-x86_64-baseos-rpms                             Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
-satellite-tools-6.9-for-rhel-8-x86_64-rpms                Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)
+satellite-tools-6.10-for-rhel-8-x86_64-rpms                Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)
 ```
 
 3. Instalar Python en el nodo de control
@@ -170,7 +170,7 @@ Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                                                  7.9 MB/s | 2.0 MB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                                 26 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)                                                              43 kB/s | 2.8 kB     00:00
-Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)                                                                  25 kB/s | 2.1 kB     00:00
+Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)                                                                  25 kB/s | 2.1 kB     00:00
 Package platform-python-3.6.8-37.el8.x86_64 is already installed.
 Dependencies resolved.
 =====================================================================================================================================================
@@ -222,7 +222,7 @@ Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                               28 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                             29 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)                                          37 kB/s | 2.8 kB     00:00
-Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)                                              29 kB/s | 2.1 kB     00:00
+Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)                                              29 kB/s | 2.1 kB     00:00
 Dependencies resolved.
 =================================================================================================================================
  Package                         Architecture      Version                   Repository                                     Size
@@ -315,12 +315,12 @@ Adicionalmente instalar las herramientas de trabajo con las que este familiariza
 ## **Instalar Requerimientos en el Managed Node**
 1. Instalar Python en el nodo administrado
 ```
-[root@prueba01 ~]# yum install platform-python -y
+[root@workshop-client1 ~]# yum install platform-python -y
 Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                                                  7.9 MB/s | 2.0 MB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                                 26 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - AppStream (RPMs)                                                              43 kB/s | 2.8 kB     00:00
-Red Hat Satellite Tools 6.9 for RHEL 8 x86_64 (RPMs)                                                                  25 kB/s | 2.1 kB     00:00
+Red Hat Satellite Tools 6.10 for RHEL 8 x86_64 (RPMs)                                                                  25 kB/s | 2.1 kB     00:00
 Package platform-python-3.6.8-37.el8.x86_64 is already installed.
 Dependencies resolved.
 =====================================================================================================================================================
@@ -364,7 +364,7 @@ Upgraded:
 
 Complete!
 ```
-Repetir los pasos del **1 al 3** para los clientes: **node2, node3, node4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+Repetir los pasos del **1 al 3** para los clientes: **workshop-client2, workshop-client3, workshop-client4**.
 
 
 ## **Configurar espacio de trabajo y recursos en el nodo de control**
@@ -398,43 +398,23 @@ ansible ALL=(ALL)       NOPASSWD: ALL
 ```
 [ansible@tower ~]$ echo "autocmd filetype yaml setlocal ai ts=2 sw=2 et" > ~/.vimrc
 
-[ansible@tower ~]$ mkdir ansible
-[ansible@tower ~]$ cd ansible/
-
-[ansible@tower ~]$ wget ftp://classroom.local/ansible/inventory-template
-[ansible@tower ~]$ wget ftp://classroom.local/ansible/inventory.yml
-[ansible@tower ~]$ wget ftp://classroom.local/ansible/ansible.cfg
-```
-
-Nota: Una vez descargado el archivo inventory-template renonmbrarlo a inventory y reemplazar donde indique X con el numero de su usuario asignado del 1 al 6.
-
-```
-[ansible@tower ansible]$ mv inventory-template inventory
-```
-
 5. Hacer un login inicial del usuario ansible desde el nodo de control hacia el usuario root de los nodos administrados, para que se haga un primer reconocimiento del archivos known_hosts en el nodo de control.
 ```
-[ansible@tower ~]$ ssh root@prueba01.local
-root@prueba01.local's password: <ingresar credencial>
-[root@prueba01 ~]# exit
+[ansible@tower ~]$ ssh root@workshop-client1.local
+root@workshop-client1.local's password: <ingresar credencial>
+[root@workshop-client1 ~]# exit
 logout
-Connection to prueba01.local closed.
+Connection to workshop-client1.local closed.
 ```
-Repetir el paso 5 para los clientes: **node2, node3, node4**. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+Repetir el paso 5 para los clientes: **workshop-client2, workshop-client3, workshop-client4**. 
 
-6. Revisar en la sesión el archivo inventory, inventory.yml y ansible.cfg para entender su función en el setup inicial. De la misma manera inspeccionar los archivos de configuración por defecto **/etc/ansible/ansible.cfg** y **/etc/ansible/hosts**
+6. Revisar en la sesión el archivo inventory y ansible.cfg para entender su función en el setup inicial. **/etc/ansible/ansible.cfg** y **/etc/ansible/hosts**
 
 ```
 [ansible@tower ~]$ cat /etc/ansible/ansible.cfg
 [ansible@tower ~]$ cat /etc/ansible/hosts
 ```
 
-Luego inspeccionar los archivos inventory y ansible.cfg en el espacio de trabajo del usuario ansible.
-
-```
-[ansible@tower ~]$ cat /home/ansible/ansible/inventory
-[ansible@tower ~]$ cat /home/ansible/ansible/ansible.cfg
-```
 
 Para entender algunas directivas de configuración de ansible.cfg revisar la siguiente tabla:
 
@@ -449,70 +429,55 @@ Ansible Configuration
 |become_user | El usuario al que cambiar en el host administrado (normalmente root, que es el predeterminado).|
 |become_ask_pass | Ya sea para solicitar una contraseña para su become_method. El valor predeterminado es false.|
 
-7. Adicional al inventario la siguiente información:
+7. Adicionar al inventario la siguiente información:
 
--  Agregar el grupo deploy el cual deberá contener los nodos: node1, node2, node3, node4. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+-  Agregar un grupo deploy el cual deberá contener los nodos: workshop-client1, workshop-client2, workshop-client3, workshop-client4. 
 
 <br> Opción 01
 ```
-[ansible@tower ansible]$ pwd
-/home/ansible/ansible
-
 [ansible@tower ansible]$ vim inventory
 ...
 [deploy]
-prueba01.local
-node92.local
-node93.local
-node94.local
+workshop-client1.local
+workshop-client2.local
+workshop-client3.local
+workshop-client4.local
 ...
 ```
 <br> Opción 02
 
 ```
-[ansible@tower ansible]$ pwd
-/home/ansible/ansible
-
 [ansible@tower ansible]$ vim inventory
 ...
 [deploy]
-node9[1:4].local
+workshop-client[1:4].local
 ...
 ```
 
-- Agregar el grupo webservers el cual deberá contener los nodos: node1, node2. Donde **X** es el **numero del usuario** asignado del 1 al 6. 
+- Agregar el grupo webservers el cual deberá contener los nodos: workshop-client1, workshop-client2. 
 
 <br> Opción 01
 
 ```
-[ansible@tower ansible]$ pwd
-/home/ansible/ansible
-
 [ansible@tower ansible]$ vim inventory
 ...
 [webservers]
-prueba01.local
-node92.local
+workshop-client1.local
+workshop-client2.local
 ...
 ```
 <br> Opción 02
 ```
-[ansible@tower ansible]$ pwd
-/home/ansible/ansible
-
 [ansible@tower ansible]$ vim inventory
 ...
 [webservers]
-node9[1:2].local
+workshop-client[1:2].local
 ...
 ```
 
 - Agregar el grupo anidado o nested group infra el cual deberá contener los grupos: webservers y servers.
 
 ```
-[ansible@tower ansible]$ pwd
-/home/ansible/ansible
-
 [ansible@tower ansible]$ vim inventory
 ...
 [infra:children]
@@ -571,28 +536,28 @@ BECOME password[defaults to SSH password]: < ingresar contraseña>
 [ansible@tower ansible]$ ansible deploy -m ping
 SSH password:
 BECOME password[defaults to SSH password]:
-node93.local | SUCCESS => {
+workshop-client3.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-node94.local | SUCCESS => {
+workshop-client4.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-node92.local | SUCCESS => {
+workshop-client2.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
     "changed": false,
     "ping": "pong"
 }
-prueba01.local | SUCCESS => {
+workshop-client1.local | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -611,40 +576,40 @@ BECOME password[defaults to SSH password]:
 ## **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**
 1. Crear usuario ansible en el nodo administrado
 ```
-[root@prueba01 ~]# useradd ansible
-[root@prueba01 ~]# id ansible
+[root@workshop-client1 ~]# useradd ansible
+[root@workshop-client1 ~]# id ansible
 uid=1000(ansible) gid=1000(ansible) groups=1000(ansible)
 
-[root@prueba01 ~]# echo "redhat" | passwd --stdin ansible
+[root@workshop-client1 ~]# echo "redhat" | passwd --stdin ansible
 ```
 
 2. Configurarle permisos sudo al usuario ansible en el nodo administrador
 ```
-[root@prueba01 ~]# echo "ansible ALL=(ALL)       NOPASSWD: ALL" > /etc/sudoers.d/ansible
+[root@workshop-client1 ~]# echo "ansible ALL=(ALL)       NOPASSWD: ALL" > /etc/sudoers.d/ansible
 
-[root@prueba01 ~]# cat /etc/sudoers.d/ansible
+[root@workshop-client1 ~]# cat /etc/sudoers.d/ansible
 ansible ALL=(ALL)       NOPASSWD: ALL
 ```
 
 3. Copiar llaves ssh del usuario ansible del nodo de control hacia el usuario ansible del nodo administrado y validar que podamos logearnos sin contraseña.
 ```
-[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@prueba01.local
+[ansible@tower ~]$ ssh-copy-id -i /home/ansible/.ssh/id_rsa.pub ansible@workshop-client1.local
 /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ansible/.ssh/id_rsa.pub"
 /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
 /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-ansible@prueba01.local's password:
+ansible@workshop-client1.local's password:
 
 Number of key(s) added: 1
 
-Now try logging into the machine, with:   "ssh 'ansible@prueba01.local'"
+Now try logging into the machine, with:   "ssh 'ansible@workshop-client1.local'"
 and check to make sure that only the key(s) you wanted were added.
 
-[ansible@tower ~]$ ssh 'ansible@prueba01.local'
+[ansible@tower ~]$ ssh 'ansible@workshop-client1.local'
 Last login: Wed Oct 27 15:50:39 2021
-[ansible@prueba01 ~]$ exit
+[ansible@workshop-client1 ~]$ exit
 ```
 
-Para validar la operación de prueba del procedimiento manual, modificar la configuración del /home/ansible/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
+Para validar la operación de prueba del procedimiento manual, modificar la configuración del /etc/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
 <br> Cambiar de:
 ```
 [ansible@tower ansible]$ cat ansible.cfg
@@ -675,12 +640,12 @@ become_user = root
 become_ask_pass = False
 ```
 
-Posteriormente tratar de ejecutar el comando remoto **df -h** con el **modulo shell** en el **grupo prod** y validar que ahora **no solicite credenciales**.
+Posteriormente tratar de ejecutar el comando remoto **df -h** con el **modulo shell** en el **grupo infra** y validar que ahora **no solicite credenciales**.
 ```
-[ansible@tower ansible]$ ansible prod -m shell -a "df -h"
+[ansible@tower ansible]$ ansible infra -m shell -a "df -h"
 ```
 
-Una vez validado que el nodo de control puede ejecutar comandos remotos utilizando el usuario ansible como usuario de conexión sin contraseña y elevarse a root sin contraseña devolver la configuración de /home/ansible/ansible/ansible.cfg a su estado original para proceder a configurar todos los nodos del grupo deploy
+Una vez validado que el nodo de control puede ejecutar comandos remotos utilizando el usuario ansible como usuario de conexión sin contraseña y elevarse a root sin contraseña devolver la configuración de /etc/ansible/ansible.cfg a su estado original para proceder a configurar todos los nodos del grupo deploy.
 
 <br> Validar que la configuración quede como:
 ```
@@ -699,13 +664,13 @@ become_ask_pass = True
 
 ## **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento vía nodo de control)**
 
-Nota: Antes de comenzar validar que el usuario ansible y el archivo /etc/sudoers.d/ansible no existan en los nodos administrados. En este caso como estamos trabajando con el nodox1.local, validar que no existan estos recursos.
+Nota: Antes de comenzar validar que el usuario ansible y el archivo /etc/sudoers.d/ansible no existan en los nodos administrados. En este caso como estamos trabajando con el workshop-client1.local, validar que no existan estos recursos.
 ```
-[root@prueba01 ~]# userdel -r ansible
-[root@prueba01 ~]# rm -rf /etc/sudoers.d/ansible
+[root@workshop-client1 ~]# userdel -r ansible
+[root@workshop-client1 ~]# rm -rf /etc/sudoers.d/ansible
 ```
 
-1. En el nodo de control validar que el usuario ansible tenga el par de llaves ssh generadas. Este procedimiento lo debe ejecutar en su server0X, donde X es numero de su usuario asignado del 1 al 6.
+1. En el nodo de control validar que el usuario ansible tenga el par de llaves ssh generadas.
 ```
 [ansible@tower ~]$ ls -l /home/ansible/.ssh/
 total 12
@@ -714,7 +679,7 @@ total 12
 -rw-r--r--. 1 ansible ansible  776 Oct 25 20:55 known_hosts
 ```
 
-2. Inspeccionar y discutir la operación de los siguientes comando add-hoc, como prueba inicial utilizar el grupo prod como referencia de ejecución. Para este procedimiento inspeccionar los módulos user, shell, copy, authorized_key.
+2. Inspeccionar y discutir la operación de los siguientes comando add-hoc, como prueba inicial utilizar el grupo  como referencia de ejecución. Para este procedimiento inspeccionar los módulos user, shell, copy, authorized_key.
 ```
 [ansible@tower ansible]$ ansible-doc user
 [ansible@tower ansible]$ ansible prod -m user -a "name=ansible uid=1000 shell=/bin/bash state=present"
@@ -737,7 +702,7 @@ SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
 ```
 
-Para validar la operación de prueba, modificar la configuración del /home/ansible/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
+Para validar la operación de prueba, modificar la configuración del /etc/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
 <br> Cambiar de:
 ```
 [ansible@tower ansible]$ cat ansible.cfg
@@ -773,7 +738,7 @@ Posteriormente tratar de ejecutar el comando remoto **df -h** con el **modulo sh
 [ansible@tower ansible]$ ansible prod -m shell -a "df -h"
 ```
 
-Una vez validado que el nodo de control puede ejecutar comandos remotos utilizando el usuario ansible como usuario de conexión sin contraseña y elevarse a root sin contraseña devolver la configuración de /home/ansible/ansible/ansible.cfg a su estado original para proceder a configurar todos los nodos del grupo deploy
+Una vez validado que el nodo de control puede ejecutar comandos remotos utilizando el usuario ansible como usuario de conexión sin contraseña y elevarse a root sin contraseña devolver la configuración de /etc/ansible/ansible.cfg a su estado original para proceder a configurar todos los nodos del grupo deploy
 
 <br> Validar que la configuración quede como:
 ```
@@ -812,7 +777,7 @@ ansible deploy -m authorized_key -a "user=ansible state=present key={{ lookup('f
 [ansible@tower ansible]$ bash setup-adhoc.sh
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node92.local | CHANGED => {
+workshop-client2.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -827,7 +792,7 @@ node92.local | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node94.local | CHANGED => {
+workshop-client4.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -842,7 +807,7 @@ node94.local | CHANGED => {
     "system": false,
     "uid": 1000
 }
-node93.local | CHANGED => {
+workshop-client3.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -857,7 +822,7 @@ node93.local | CHANGED => {
     "system": false,
     "uid": 1000
 }
-prueba01.local | CHANGED => {
+workshop-client1.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -875,22 +840,22 @@ prueba01.local | CHANGED => {
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-prueba01.local | CHANGED | rc=0 >>
+workshop-client1.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node92.local | CHANGED | rc=0 >>
+workshop-client2.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node94.local | CHANGED | rc=0 >>
+workshop-client4.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
-node93.local | CHANGED | rc=0 >>
+workshop-client3.local | CHANGED | rc=0 >>
 Changing password for user ansible.
 passwd: all authentication tokens updated successfully.
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node93.local | CHANGED => {
+workshop-client3.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -908,7 +873,7 @@ node93.local | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node94.local | CHANGED => {
+workshop-client4.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -926,7 +891,7 @@ node94.local | CHANGED => {
     "state": "file",
     "uid": 0
 }
-prueba01.local | CHANGED => {
+workshop-client1.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -944,7 +909,7 @@ prueba01.local | CHANGED => {
     "state": "file",
     "uid": 0
 }
-node92.local | CHANGED => {
+workshop-client2.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -965,7 +930,7 @@ node92.local | CHANGED => {
 
 SSH password: <ingresar_contraseña>
 BECOME password[defaults to SSH password]: <ingresar_contraseña>
-node92.local | CHANGED => {
+workshop-client2.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -982,7 +947,7 @@ node92.local | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node94.local | CHANGED => {
+workshop-client4.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -999,7 +964,7 @@ node94.local | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-node93.local | CHANGED => {
+workshop-client3.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1016,7 +981,7 @@ node93.local | CHANGED => {
     "user": "ansible",
     "validate_certs": true
 }
-prueba01.local | CHANGED => {
+workshop-client1.local | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/libexec/platform-python"
     },
@@ -1035,7 +1000,7 @@ prueba01.local | CHANGED => {
 }
 ```
 
-5. Para validar la operación, modificar la configuración del /home/ansible/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
+5. Para validar la operación, modificar la configuración del /etc/ansible/ansible.cfg del espacio de trabajo del usuario ansible como sigue:
 <br> Cambiar de:
 ```
 [ansible@tower ansible]$ cat ansible.cfg
@@ -1076,14 +1041,14 @@ Con esto ya tenemos el setup inicial de nuestro laboratorio configurado para eje
 # Laboratorio: Setup Inicial Ansible
 
 NOTA: 
-- Las tareas a ejecutarse en el nodo de control serán en la estación server0X.local, donde X es el numero de usuario del 1 al 6 respectivamente. 
-- Las tareas a ejecutarse en los nodos administrados serán en las estaciones: node1.local, node2.local, node3.local, node4.local, donde X es el numero de usuario del 1 al 6 respectivamente. 
+- Las tareas a ejecutarse en el nodo de control serán en la estación ansibletower.local.
+- Las tareas a ejecutarse en los nodos administrados serán en las estaciones: workshop-client1.local, workshop-client2.local, workshop-client3.local, workshop-client4.local.
 - Si al probar la conectividad via el modulo ping de ansible hacia los nodos administrador le sale el siguiente mensaje:
 ```
 [ansible@tower ansible]$ ansible -m ping prod
 SSH password:
 BECOME password[defaults to SSH password]:
-prueba01.local | FAILED! => {
+workshop-client1.local | FAILED! => {
     "msg": "Using a SSH password instead of a key is not possible because Host Key checking is enabled and sshpass does not support this.  Please add this host's fingerprint to your known_hosts file to manage this host."
 }
 ```
@@ -1099,16 +1064,16 @@ Debe establecer la conexión ssh inicial desde el nodo de control hacia los nodo
 - Asignar la contraseña redhat.
 - Crear un directorio de trabajo de nombre ansible.
 - Configurar el editor vim para que pueda interpretar correctamente ansible. (Sino tiene vim instalado puede instalarlo)
-- En el directorio de trabajo ansible descargar de ftp://classroom.local los archivos: inventory-template, ansible.cfg.
+- En el directorio de trabajo ansible descargar de http://satellite.local/pub/ los archivos: inventory-template, ansible.cfg.
 5. Al inventario agregarle los siguientes grupos:
-- Agregar el grupo webservers el cual debe contener los nodos: node1.local  y node2.local. (Revisar la nota inicial).
-- Agregar el grupo deploy en cual debe contener los nodos: node1.local, node2.local, node3.local, node4.local.(Revisar la nota inicial).
+- Agregar el grupo webservers el cual debe contener los nodos: workshop-client1.local  y workshop-client2.local. (Revisar la nota inicial).
+- Agregar el grupo deploy en cual debe contener los nodos: workshop-client1.local, workshop-client2.local, workshop-client3.local, workshop-client4.local.(Revisar la nota inicial).
 - Agregar el grupo anidado infra el cual debe contener los grupos: webservers y deploy.
-- Modificar el inventario de tal manera que todos los objetos ya pre configurados correspondan a su ambiente de laboratorio. Cambiar node1.local, node2.local, node3.local, node4.local por sus respectivos recursos asignados. (Revisar la nota inicial).
-- Mover el recurso desagrupado node4.local dentro del grupo qa. (Revisar la nota inicial).
+- Modificar el inventario de tal manera que todos los objetos ya pre configurados correspondan a su ambiente de laboratorio. Cambiar workshop-client1.local, workshop-client2.local, workshop-client3.local, workshop-client4.local por sus respectivos recursos asignados. (Revisar la nota inicial).
+- Mover el recurso desagrupado workshop-client4.local dentro del grupo qa. (Revisar la nota inicial).
 - Actualizar las direcciones ip del nodo4 y del nodo de control de su entorno, con los datos proporcionados en el taller. 
 6. Listar los host que pertenecen a los grupos: prod, dev, qa, webservers, deploy, servers, infra, all y ungrouped y verificar que estan de acorde al inventario.
-7. Para el nodoX1.local realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**.
+7. Para el workshop-client1.local realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento manual clientes)**.
 8. Para los nodos del grupo deploy realizar el procedimiento de **Configurar nodos administrados para trabajar con usuario ansible vía llaves ssh(Procedimiento vía nodo de control)**. 
 9. Al final de este punto usted deberá tener su ambiente de ansible configurado de tal modo que el usuario de conexión hacia todos los nodos sea ansible sin solicitud de contraseña y el usuario de escalamiento de privilegios sea root sin solicitud de contaseña.
 Al ejecutar estos comando en sus nodos de control correspondientes, todos los nodos administrados deberían responder sin solicitar contraseña.
