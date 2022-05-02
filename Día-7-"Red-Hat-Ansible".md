@@ -569,13 +569,12 @@ En este punto podemos modificar el playbook para que su contenido sea dinamico a
 ```
 
 Luego regresamos a la plantilla de trabajo y añadimos un formulario
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/a0b6dae870d7aa877f829fa3e4b7c1486ce2cb1d/images/ans02.jpeg"></p>
 
 Agregamos la variable nombre
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/dbd40e4f93850bc7e282ed75d678997a29051dda/images/ans03.jpeg"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/a0b6dae870d7aa877f829fa3e4b7c1486ce2cb1d/images/ans02.jpeg"></p>
 
 Agregamos la variable apellido
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/dbd40e4f93850bc7e282ed75d678997a29051dda/images/ans03.jpeg"></p>
 
 
 Podemos modificar el playbook para que cuente con mas variables que seran enviadas por el formulario pero con variables predefinidas con lista de opciones
@@ -598,13 +597,13 @@ Modificamos el formulario para incluir la variable ambiente
 
 # Laboratorio 03
 <br>Cree una nueva plantilla de trabajo que modifique un web server, debera modificar la pagina index.html con el contenido
-<br>La plantilla debera tener el check de "Preguntar al ejecutar" en el campo INVENTARIO donde debera escoger entre los inventarios PROD, DESA y QA de ejercicios anteriores
-<br>EL webserver debera ser identificado por navegador si el servidor fue entregado para los ambientes de PROD, DESA o QA a traves de variables ingresadas por formulario y el nombre del alumno, se recomienda que el nombre sea una variable de texto y el ambiente de una lista de opciones
-<br>Desplegar el contenido a los 4 nodos gestionados disponibles
-<br>Validar la correcta ejecucion de su trabajo a traves de la consulta web a sus servidores clientes
+<br>La plantilla debera tener el check de "Preguntar al ejecutar" en el campo INVENTARIO donde debera escoger entre los inventarios.
+<br>EL webserver debera ser identificado por navegador si el servidor fue entregado a traves de variables ingresadas por formulario y el nombre del alumno, se recomienda que el nombre sea una variable de texto y el ambiente de una lista de opciones
+<br>Desplegar el contenido al host administrado
+<br>Validar la correcta ejecución de su trabajo a través de la consulta web a sus servidores clientes
 
 # Laboratorio 04
-<br>Cree una plantilla de trabajo que permita crear el grupo testers, devops y cualquie otro grupo en los servidores de QA a traves de un formulario donde la variable de entrada sea el grupo deseado.
+<br>Cree una plantilla de trabajo que permita crear el grupo testers, devops y cualquier otro grupo a traves de un formulario donde la variable de entrada sea el grupo deseado.
 
 Utilice el siguiente playbook
 **create_group.yaml**
@@ -669,30 +668,27 @@ A medida que se ejecuta el flujo de trabajo, los trabajos se generan a partir de
 
 
 Cree el nuevo flujo de trabajo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible055.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/68a2d223c61c45e2a5a2e60c19cee27efa6c6fe8/images/ans05.jpeg"></p>
 
-Ingrese los datos de la plantilla
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible056.png?raw=true"></p>
-
-Al momento de guardar la plantilla, se abrira un asistente grafico, mire como el instructor crea la plantilla con el editor grafico, donde podra ver que hay trabajos secuenciales como crear usuario y crear grupo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible057.png?raw=true"></p>
+Al momento de guardar la plantilla, se abrirá un asistente gráfico, modificar con el editor gráfico, donde podrá ver que hay trabajos secuenciales como crear usuario y crear grupo
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/68a2d223c61c45e2a5a2e60c19cee27efa6c6fe8/images/ans06.jpeg"></p>
 
 Tambien hay trabajos paralelos como la instalacion del webserver y el ftpserver
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible058.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/977fe39e53869886a674cdb70ff5ff76410ed73d/images/ans07.jpeg"></p>
 
 Solo cuando ambas tareas finalicen se continua con el flujo principal
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible059.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/e4741f72664a64c8ca9be5eb71079728dd99f83c/images/ans08.jpeg"></p>
 
-Cada una de las tareas independientes del flujo de trabajo tienen variables, estan deben consolidarse en un gran formulario con todas las variables
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible060.png?raw=true"></p>
+Cada una de las tareas independientes del flujo de trabajo tienen variables, estas deben consolidarse en un gran formulario con todas las variables
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/865ceaabc34b9facab454bbf90e42169d68de808/images/ans09.jpeg"></p>
 
-Antes de ejecutar el workslow, validemos que no se encuentre instalado el apache, ftp ni existen los usuarios y grupos en el inventorio seleccionado y que todos las tareas individuales del worksflow apunten al mismo inventario
+Antes de ejecutar el workslow, validemos que no se encuentre instalado el apache, ftp ni existen los usuarios y grupos en el inventorio seleccionado y que todos las tareas individuales del workflow apunten al mismo inventario
 
-Podra observar que el flujo de trabajo se completa de forma exitosa, haciendo mas facil la concentenacion de tareas
+Podrá observar que el flujo de trabajo se completa de forma exitosa, haciendo mas fácil la concentración de tareas
 
 
 # Laboratorio 05
-<br>Al igual que su instructor, cree un plantilla de flujo de trabajo compleja, se recomienda clonar sus plantillas individuales y modificar el inventario a servidores de produccion.
+<br>Al igual que su instructor, cree un plantilla de flujo de trabajo compleja, se recomienda clonar sus plantillas individuales y modificar el inventario a servidor correspondiente al usuario.
 <br>Realice el siguiente flujo de tareas: inicie con la creacion de un usuario, luego de un grupo, luego en paralelo la instalacion de apache con su webcontent custonizado y la instalacion del ftp, cuando terminen el ftp y el web recien asigne el usuario al grupo
 <br>Realice todas las operacion con variables ingresadas con formularios y en los servidores de PROD
 <br>Antes de iniciar el workslow desintale el servicio httpd y vsftp e intente con usuarios y grupos que no existan en los servidores de PROD
