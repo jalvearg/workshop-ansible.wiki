@@ -92,7 +92,7 @@ Una colección puede contener varias funciones (Roles) y módulos específicos q
 <br> Inicialmente para este playbook vamos a copiar la llave ssh del usuario ansible hacia el propio usuario ansible ya que vamos a utilizar un play de validación de apache una vez instalado y es necesario para que no nos de error.
 
 ```
-[ansible@server09 ansible]$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@server09.opennova.pe
+[ansible@tower ansible]$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@tower.local
 ```
 
 <br> Crear el playbook de nombre **install_webserver.yaml** dentro del directorio de trabajo /home/ansible/ansible que contenga la siguiente informacion:
@@ -142,44 +142,44 @@ Una colección puede contener varias funciones (Roles) y módulos específicos q
   tasks:
     - name: "Connect to prod webserver"
       uri:
-        url: http://node91.opennova.pe/index.html
+        url: http://prueba01.local/index.html
         return_content: yes
         status_code: 200
 ```
 
 Revisar si no existe algún error de sintaxis con el siguiente comando:
 ```
-[ansible@server09 ansible]$ ansible-playbook --syntax-check install_webserver.yaml
+[ansible@tower ansible]$ ansible-playbook --syntax-check install_webserver.yaml
 
 playbook: install_webserver.yaml
 ```
 
 Ejecutar una prueba de corrida del playbook install_webserver.yaml
 ```
-[ansible@server09 ansible]$ ansible-playbook --check install_webserver.yaml
+[ansible@tower ansible]$ ansible-playbook --check install_webserver.yaml
 
 PLAY [Install HTTPD Server Playbook] ****************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install httpd package on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Create a custom index.html] *******************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup httpd service on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Open port 80/tcp on firewalld] ****************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 PLAY [Test httpd access from workstation] ***********************************************************************************************************
 
@@ -191,57 +191,57 @@ skipping: [control_node]
 
 PLAY RECAP ******************************************************************************************************************************************
 control_node               : ok=1    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
-node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Finalmente ejecutar el playbook con el comando **ansible-playbook install_webserver.yaml -v**
 ```
-[ansible@server09 ansible]$ ansible-playbook install_webserver.yaml -v
+[ansible@tower ansible]$ ansible-playbook install_webserver.yaml -v
 Using /home/ansible/ansible/ansible.cfg as config file
 
 PLAY [Uninstall HTTPD Server Playbook] **************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Remove index.html from HTTPD Server] **********************************************************************************************************
-ok: [node91.opennova.pe] => {"changed": false, "path": "/var/www/html/index.html", "state": "absent"}
+ok: [prueba01.local] => {"changed": false, "path": "/var/www/html/index.html", "state": "absent"}
 
 TASK [Uninstall httpd package on prod servers] ******************************************************************************************************
-ok: [node91.opennova.pe] => {"changed": false, "msg": "Nothing to do", "rc": 0, "results": []}
+ok: [prueba01.local] => {"changed": false, "msg": "Nothing to do", "rc": 0, "results": []}
 
 TASK [Close port 80/tcp on firewalld] ***************************************************************************************************************
-ok: [node91.opennova.pe] => {"changed": false, "msg": "Permanent and Non-Permanent(immediate) operation"}
+ok: [prueba01.local] => {"changed": false, "msg": "Permanent and Non-Permanent(immediate) operation"}
 
 PLAY RECAP ******************************************************************************************************************************************
-node91.opennova.pe         : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 
-[ansible@server09 ansible]$
-[ansible@server09 ansible]$ ansible-playbook install_webserver.yaml -v
+[ansible@tower ansible]$
+[ansible@tower ansible]$ ansible-playbook install_webserver.yaml -v
 Using /home/ansible/ansible/ansible.cfg as config file
 
 PLAY [Install HTTPD Server Playbook] ****************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install httpd package on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe] => {"changed": true, "msg": "", "rc": 0, "results": ["Installed: mod_http2-1.15.7-3.module+el8.4.0+8625+d397f3da.x86_64", "Installed: httpd-2.4.37-39.module+el8.4.0+9658+b87b2deb.x86_64"]}
+changed: [prueba01.local] => {"changed": true, "msg": "", "rc": 0, "results": ["Installed: mod_http2-1.15.7-3.module+el8.4.0+8625+d397f3da.x86_64", "Installed: httpd-2.4.37-39.module+el8.4.0+9658+b87b2deb.x86_64"]}
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe] => {"changed": false, "msg": "Nothing to do", "rc": 0, "results": []}
+ok: [prueba01.local] => {"changed": false, "msg": "Nothing to do", "rc": 0, "results": []}
 
 TASK [Create a custom index.html] *******************************************************************************************************************
-changed: [node91.opennova.pe] => {"changed": true, "checksum": "5efd47647d19c5a7468391d339ef6bda4adc7612", "dest": "/var/www/html/index.html", "gid": 0, "group": "root", "md5sum": "a8f25fe770d5c51fc2d3018cdebc072b", "mode": "0644", "owner": "root", "secontext": "system_u:object_r:httpd_sys_content_t:s0", "size": 44, "src": "/home/ansible/.ansible/tmp/ansible-tmp-1635795670.2088788-24362-193577383267849/source", "state": "file", "uid": 0}
+changed: [prueba01.local] => {"changed": true, "checksum": "5efd47647d19c5a7468391d339ef6bda4adc7612", "dest": "/var/www/html/index.html", "gid": 0, "group": "root", "md5sum": "a8f25fe770d5c51fc2d3018cdebc072b", "mode": "0644", "owner": "root", "secontext": "system_u:object_r:httpd_sys_content_t:s0", "size": 44, "src": "/home/ansible/.ansible/tmp/ansible-tmp-1635795670.2088788-24362-193577383267849/source", "state": "file", "uid": 0}
 
 TASK [Startup httpd service on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe] => {"changed": true, "enabled": true, "name": "httpd", "state": "started", "status": {"ActiveEnterTimestampMonotonic": "0", "ActiveExitTimestampMonotonic": "0", "ActiveState": "inactive", "After": "systemd-tmpfiles-setup.service -.mount system.slice nss-lookup.target network.target httpd-init.service systemd-journald.socket sysinit.target remote-fs.target tmp.mount var-tmp.mount basic.target var.mount", "AllowIsolate": "no", "AllowedCPUs": "", "AllowedMemoryNodes": "", "AmbientCapabilities": "", "AssertResult": "no", "AssertTimestampMonotonic": "0", "Before": "shutdown.target", "BlockIOAccounting": "no", "BlockIOWeight": "[not set]", "CPUAccounting": "no", "CPUAffinity": "", "CPUAffinityFromNUMA": "no", "CPUQuotaPerSecUSec": "infinity", "CPUQuotaPeriodUSec": "infinity", "CPUSchedulingPolicy": "0", "CPUSchedulingPriority": "0", "CPUSchedulingResetOnFork": "no", "CPUShares": "[not set]", "CPUUsageNSec": "[not set]", "CPUWeight": "[not set]", "CacheDirectoryMode": "0755", "CanFreeze": "yes", "CanIsolate": "no", "CanReload": "yes", "CanStart": "yes", "CanStop": "yes", "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon", "CollectMode": "inactive", "ConditionResult": "no", "ConditionTimestampMonotonic": "0", "ConfigurationDirectoryMode": "0755", "Conflicts": "shutdown.target", "ControlPID": "0", "DefaultDependencies": "yes", "DefaultMemoryLow": "0", "DefaultMemoryMin": "0", "Delegate": "no", "Description": "The Apache HTTP Server", "DevicePolicy": "auto", "Documentation": "man:httpd.service(8)", "DynamicUser": "no", "EffectiveCPUs": "", "EffectiveMemoryNodes": "", "Environment": "LANG=C", "ExecMainCode": "0", "ExecMainExitTimestampMonotonic": "0", "ExecMainPID": "0", "ExecMainStartTimestampMonotonic": "0", "ExecMainStatus": "0", "ExecReload": "{ path=/usr/sbin/httpd ; argv[]=/usr/sbin/httpd $OPTIONS -k graceful ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStart": "{ path=/usr/sbin/httpd ; argv[]=/usr/sbin/httpd $OPTIONS -DFOREGROUND ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "FailureAction": "none", "FileDescriptorStoreMax": "0", "FragmentPath": "/usr/lib/systemd/system/httpd.service", "FreezerState": "running", "GID": "[not set]", "GuessMainPID": "yes", "IOAccounting": "no", "IOSchedulingClass": "0", "IOSchedulingPriority": "0", "IOWeight": "[not set]", "IPAccounting": "no", "IPEgressBytes": "18446744073709551615", "IPEgressPackets": "18446744073709551615", "IPIngressBytes": "18446744073709551615", "IPIngressPackets": "18446744073709551615", "Id": "httpd.service", "IgnoreOnIsolate": "no", "IgnoreSIGPIPE": "yes", "InactiveEnterTimestampMonotonic": "0", "InactiveExitTimestampMonotonic": "0", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "JobTimeoutUSec": "infinity", "KeyringMode": "private", "KillMode": "mixed", "KillSignal": "28", "LimitAS": "infinity", "LimitASSoft": "infinity", "LimitCORE": "infinity", "LimitCORESoft": "infinity", "LimitCPU": "infinity", "LimitCPUSoft": "infinity", "LimitDATA": "infinity", "LimitDATASoft": "infinity", "LimitFSIZE": "infinity", "LimitFSIZESoft": "infinity", "LimitLOCKS": "infinity", "LimitLOCKSSoft": "infinity", "LimitMEMLOCK": "65536", "LimitMEMLOCKSoft": "65536", "LimitMSGQUEUE": "819200", "LimitMSGQUEUESoft": "819200", "LimitNICE": "0", "LimitNICESoft": "0", "LimitNOFILE": "262144", "LimitNOFILESoft": "1024", "LimitNPROC": "7114", "LimitNPROCSoft": "7114", "LimitRSS": "infinity", "LimitRSSSoft": "infinity", "LimitRTPRIO": "0", "LimitRTPRIOSoft": "0", "LimitRTTIME": "infinity", "LimitRTTIMESoft": "infinity", "LimitSIGPENDING": "7114", "LimitSIGPENDINGSoft": "7114", "LimitSTACK": "infinity", "LimitSTACKSoft": "8388608", "LoadState": "loaded", "LockPersonality": "no", "LogLevelMax": "-1", "LogRateLimitBurst": "0", "LogRateLimitIntervalUSec": "0", "LogsDirectoryMode": "0755", "MainPID": "0", "MemoryAccounting": "yes", "MemoryCurrent": "[not set]", "MemoryDenyWriteExecute": "no", "MemoryHigh": "infinity", "MemoryLimit": "infinity", "MemoryLow": "0", "MemoryMax": "infinity", "MemoryMin": "0", "MemorySwapMax": "infinity", "MountAPIVFS": "no", "MountFlags": "", "NFileDescriptorStore": "0", "NRestarts": "0", "NUMAMask": "", "NUMAPolicy": "n/a", "Names": "httpd.service", "NeedDaemonReload": "no", "Nice": "0", "NoNewPrivileges": "no", "NonBlocking": "no", "NotifyAccess": "main", "OOMScoreAdjust": "0", "OnFailureJobMode": "replace", "PermissionsStartOnly": "no", "Perpetual": "no", "PrivateDevices": "no", "PrivateMounts": "no", "PrivateNetwork": "no", "PrivateTmp": "yes", "PrivateUsers": "no", "ProtectControlGroups": "no", "ProtectHome": "no", "ProtectKernelModules": "no", "ProtectKernelTunables": "no", "ProtectSystem": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "RemainAfterExit": "no", "RemoveIPC": "no", "Requires": "system.slice -.mount var-tmp.mount sysinit.target var.mount", "RequiresMountsFor": "/var/tmp", "Restart": "no", "RestartUSec": "100ms", "RestrictNamespaces": "no", "RestrictRealtime": "no", "RestrictSUIDSGID": "no", "Result": "success", "RootDirectoryStartOnly": "no", "RuntimeDirectoryMode": "0755", "RuntimeDirectoryPreserve": "no", "RuntimeMaxUSec": "infinity", "SameProcessGroup": "no", "SecureBits": "0", "SendSIGHUP": "no", "SendSIGKILL": "yes", "Slice": "system.slice", "StandardError": "inherit", "StandardInput": "null", "StandardInputData": "", "StandardOutput": "journal", "StartLimitAction": "none", "StartLimitBurst": "5", "StartLimitIntervalUSec": "10s", "StartupBlockIOWeight": "[not set]", "StartupCPUShares": "[not set]", "StartupCPUWeight": "[not set]", "StartupIOWeight": "[not set]", "StateChangeTimestampMonotonic": "0", "StateDirectoryMode": "0755", "StatusErrno": "0", "StopWhenUnneeded": "no", "SubState": "dead", "SuccessAction": "none", "SyslogFacility": "3", "SyslogLevel": "6", "SyslogLevelPrefix": "yes", "SyslogPriority": "30", "SystemCallErrorNumber": "0", "TTYReset": "no", "TTYVHangup": "no", "TTYVTDisallocate": "no", "TasksAccounting": "yes", "TasksCurrent": "[not set]", "TasksMax": "11383", "TimeoutStartUSec": "1min 30s", "TimeoutStopUSec": "1min 30s", "TimerSlackNSec": "50000", "Transient": "no", "Type": "notify", "UID": "[not set]", "UMask": "0022", "UnitFilePreset": "disabled", "UnitFileState": "disabled", "UtmpMode": "init", "Wants": "httpd-init.service", "WatchdogTimestampMonotonic": "0", "WatchdogUSec": "0"}}
+changed: [prueba01.local] => {"changed": true, "enabled": true, "name": "httpd", "state": "started", "status": {"ActiveEnterTimestampMonotonic": "0", "ActiveExitTimestampMonotonic": "0", "ActiveState": "inactive", "After": "systemd-tmpfiles-setup.service -.mount system.slice nss-lookup.target network.target httpd-init.service systemd-journald.socket sysinit.target remote-fs.target tmp.mount var-tmp.mount basic.target var.mount", "AllowIsolate": "no", "AllowedCPUs": "", "AllowedMemoryNodes": "", "AmbientCapabilities": "", "AssertResult": "no", "AssertTimestampMonotonic": "0", "Before": "shutdown.target", "BlockIOAccounting": "no", "BlockIOWeight": "[not set]", "CPUAccounting": "no", "CPUAffinity": "", "CPUAffinityFromNUMA": "no", "CPUQuotaPerSecUSec": "infinity", "CPUQuotaPeriodUSec": "infinity", "CPUSchedulingPolicy": "0", "CPUSchedulingPriority": "0", "CPUSchedulingResetOnFork": "no", "CPUShares": "[not set]", "CPUUsageNSec": "[not set]", "CPUWeight": "[not set]", "CacheDirectoryMode": "0755", "CanFreeze": "yes", "CanIsolate": "no", "CanReload": "yes", "CanStart": "yes", "CanStop": "yes", "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon", "CollectMode": "inactive", "ConditionResult": "no", "ConditionTimestampMonotonic": "0", "ConfigurationDirectoryMode": "0755", "Conflicts": "shutdown.target", "ControlPID": "0", "DefaultDependencies": "yes", "DefaultMemoryLow": "0", "DefaultMemoryMin": "0", "Delegate": "no", "Description": "The Apache HTTP Server", "DevicePolicy": "auto", "Documentation": "man:httpd.service(8)", "DynamicUser": "no", "EffectiveCPUs": "", "EffectiveMemoryNodes": "", "Environment": "LANG=C", "ExecMainCode": "0", "ExecMainExitTimestampMonotonic": "0", "ExecMainPID": "0", "ExecMainStartTimestampMonotonic": "0", "ExecMainStatus": "0", "ExecReload": "{ path=/usr/sbin/httpd ; argv[]=/usr/sbin/httpd $OPTIONS -k graceful ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStart": "{ path=/usr/sbin/httpd ; argv[]=/usr/sbin/httpd $OPTIONS -DFOREGROUND ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "FailureAction": "none", "FileDescriptorStoreMax": "0", "FragmentPath": "/usr/lib/systemd/system/httpd.service", "FreezerState": "running", "GID": "[not set]", "GuessMainPID": "yes", "IOAccounting": "no", "IOSchedulingClass": "0", "IOSchedulingPriority": "0", "IOWeight": "[not set]", "IPAccounting": "no", "IPEgressBytes": "18446744073709551615", "IPEgressPackets": "18446744073709551615", "IPIngressBytes": "18446744073709551615", "IPIngressPackets": "18446744073709551615", "Id": "httpd.service", "IgnoreOnIsolate": "no", "IgnoreSIGPIPE": "yes", "InactiveEnterTimestampMonotonic": "0", "InactiveExitTimestampMonotonic": "0", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "JobTimeoutUSec": "infinity", "KeyringMode": "private", "KillMode": "mixed", "KillSignal": "28", "LimitAS": "infinity", "LimitASSoft": "infinity", "LimitCORE": "infinity", "LimitCORESoft": "infinity", "LimitCPU": "infinity", "LimitCPUSoft": "infinity", "LimitDATA": "infinity", "LimitDATASoft": "infinity", "LimitFSIZE": "infinity", "LimitFSIZESoft": "infinity", "LimitLOCKS": "infinity", "LimitLOCKSSoft": "infinity", "LimitMEMLOCK": "65536", "LimitMEMLOCKSoft": "65536", "LimitMSGQUEUE": "819200", "LimitMSGQUEUESoft": "819200", "LimitNICE": "0", "LimitNICESoft": "0", "LimitNOFILE": "262144", "LimitNOFILESoft": "1024", "LimitNPROC": "7114", "LimitNPROCSoft": "7114", "LimitRSS": "infinity", "LimitRSSSoft": "infinity", "LimitRTPRIO": "0", "LimitRTPRIOSoft": "0", "LimitRTTIME": "infinity", "LimitRTTIMESoft": "infinity", "LimitSIGPENDING": "7114", "LimitSIGPENDINGSoft": "7114", "LimitSTACK": "infinity", "LimitSTACKSoft": "8388608", "LoadState": "loaded", "LockPersonality": "no", "LogLevelMax": "-1", "LogRateLimitBurst": "0", "LogRateLimitIntervalUSec": "0", "LogsDirectoryMode": "0755", "MainPID": "0", "MemoryAccounting": "yes", "MemoryCurrent": "[not set]", "MemoryDenyWriteExecute": "no", "MemoryHigh": "infinity", "MemoryLimit": "infinity", "MemoryLow": "0", "MemoryMax": "infinity", "MemoryMin": "0", "MemorySwapMax": "infinity", "MountAPIVFS": "no", "MountFlags": "", "NFileDescriptorStore": "0", "NRestarts": "0", "NUMAMask": "", "NUMAPolicy": "n/a", "Names": "httpd.service", "NeedDaemonReload": "no", "Nice": "0", "NoNewPrivileges": "no", "NonBlocking": "no", "NotifyAccess": "main", "OOMScoreAdjust": "0", "OnFailureJobMode": "replace", "PermissionsStartOnly": "no", "Perpetual": "no", "PrivateDevices": "no", "PrivateMounts": "no", "PrivateNetwork": "no", "PrivateTmp": "yes", "PrivateUsers": "no", "ProtectControlGroups": "no", "ProtectHome": "no", "ProtectKernelModules": "no", "ProtectKernelTunables": "no", "ProtectSystem": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "RemainAfterExit": "no", "RemoveIPC": "no", "Requires": "system.slice -.mount var-tmp.mount sysinit.target var.mount", "RequiresMountsFor": "/var/tmp", "Restart": "no", "RestartUSec": "100ms", "RestrictNamespaces": "no", "RestrictRealtime": "no", "RestrictSUIDSGID": "no", "Result": "success", "RootDirectoryStartOnly": "no", "RuntimeDirectoryMode": "0755", "RuntimeDirectoryPreserve": "no", "RuntimeMaxUSec": "infinity", "SameProcessGroup": "no", "SecureBits": "0", "SendSIGHUP": "no", "SendSIGKILL": "yes", "Slice": "system.slice", "StandardError": "inherit", "StandardInput": "null", "StandardInputData": "", "StandardOutput": "journal", "StartLimitAction": "none", "StartLimitBurst": "5", "StartLimitIntervalUSec": "10s", "StartupBlockIOWeight": "[not set]", "StartupCPUShares": "[not set]", "StartupCPUWeight": "[not set]", "StartupIOWeight": "[not set]", "StateChangeTimestampMonotonic": "0", "StateDirectoryMode": "0755", "StatusErrno": "0", "StopWhenUnneeded": "no", "SubState": "dead", "SuccessAction": "none", "SyslogFacility": "3", "SyslogLevel": "6", "SyslogLevelPrefix": "yes", "SyslogPriority": "30", "SystemCallErrorNumber": "0", "TTYReset": "no", "TTYVHangup": "no", "TTYVTDisallocate": "no", "TasksAccounting": "yes", "TasksCurrent": "[not set]", "TasksMax": "11383", "TimeoutStartUSec": "1min 30s", "TimeoutStopUSec": "1min 30s", "TimerSlackNSec": "50000", "Transient": "no", "Type": "notify", "UID": "[not set]", "UMask": "0022", "UnitFilePreset": "disabled", "UnitFileState": "disabled", "UtmpMode": "init", "Wants": "httpd-init.service", "WatchdogTimestampMonotonic": "0", "WatchdogUSec": "0"}}
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe] => {"changed": false, "enabled": true, "name": "firewalld", "state": "started", "status": {"ActiveEnterTimestamp": "Mon 2021-10-25 20:23:00 -05", "ActiveEnterTimestampMonotonic": "5325751", "ActiveExitTimestampMonotonic": "0", "ActiveState": "active", "After": "dbus.service dbus.socket polkit.service sysinit.target system.slice basic.target", "AllowIsolate": "no", "AllowedCPUs": "", "AllowedMemoryNodes": "", "AmbientCapabilities": "", "AssertResult": "yes", "AssertTimestamp": "Mon 2021-10-25 20:22:59 -05", "AssertTimestampMonotonic": "4906104", "Before": "shutdown.target multi-user.target network-pre.target", "BlockIOAccounting": "no", "BlockIOWeight": "[not set]", "BusName": "org.fedoraproject.FirewallD1", "CPUAccounting": "no", "CPUAffinity": "", "CPUAffinityFromNUMA": "no", "CPUQuotaPerSecUSec": "infinity", "CPUQuotaPeriodUSec": "infinity", "CPUSchedulingPolicy": "0", "CPUSchedulingPriority": "0", "CPUSchedulingResetOnFork": "no", "CPUShares": "[not set]", "CPUUsageNSec": "[not set]", "CPUWeight": "[not set]", "CacheDirectoryMode": "0755", "CanFreeze": "yes", "CanIsolate": "no", "CanReload": "yes", "CanStart": "yes", "CanStop": "yes", "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon", "CollectMode": "inactive", "ConditionResult": "yes", "ConditionTimestamp": "Mon 2021-10-25 20:22:59 -05", "ConditionTimestampMonotonic": "4906103", "ConfigurationDirectoryMode": "0755", "Conflicts": "shutdown.target ip6tables.service ipset.service iptables.service nftables.service ebtables.service", "ControlGroup": "/system.slice/firewalld.service", "ControlPID": "0", "DefaultDependencies": "yes", "DefaultMemoryLow": "0", "DefaultMemoryMin": "0", "Delegate": "no", "Description": "firewalld - dynamic firewall daemon", "DevicePolicy": "auto", "Documentation": "man:firewalld(1)", "DynamicUser": "no", "EffectiveCPUs": "", "EffectiveMemoryNodes": "", "EnvironmentFiles": "/etc/sysconfig/firewalld (ignore_errors=yes)", "ExecMainCode": "0", "ExecMainExitTimestampMonotonic": "0", "ExecMainPID": "1058", "ExecMainStartTimestamp": "Mon 2021-10-25 20:22:59 -05", "ExecMainStartTimestampMonotonic": "4907908", "ExecMainStatus": "0", "ExecReload": "{ path=/bin/kill ; argv[]=/bin/kill -HUP $MAINPID ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStart": "{ path=/usr/sbin/firewalld ; argv[]=/usr/sbin/firewalld --nofork --nopid $FIREWALLD_ARGS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "FailureAction": "none", "FileDescriptorStoreMax": "0", "FragmentPath": "/usr/lib/systemd/system/firewalld.service", "FreezerState": "running", "GID": "[not set]", "GuessMainPID": "yes", "IOAccounting": "no", "IOSchedulingClass": "0", "IOSchedulingPriority": "0", "IOWeight": "[not set]", "IPAccounting": "no", "IPEgressBytes": "18446744073709551615", "IPEgressPackets": "18446744073709551615", "IPIngressBytes": "18446744073709551615", "IPIngressPackets": "18446744073709551615", "Id": "firewalld.service", "IgnoreOnIsolate": "no", "IgnoreSIGPIPE": "yes", "InactiveEnterTimestampMonotonic": "0", "InactiveExitTimestamp": "Mon 2021-10-25 20:22:59 -05", "InactiveExitTimestampMonotonic": "4907945", "InvocationID": "35faf3c33cdb476fac171da6ee82837d", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "JobTimeoutUSec": "infinity", "KeyringMode": "private", "KillMode": "mixed", "KillSignal": "15", "LimitAS": "infinity", "LimitASSoft": "infinity", "LimitCORE": "infinity", "LimitCORESoft": "infinity", "LimitCPU": "infinity", "LimitCPUSoft": "infinity", "LimitDATA": "infinity", "LimitDATASoft": "infinity", "LimitFSIZE": "infinity", "LimitFSIZESoft": "infinity", "LimitLOCKS": "infinity", "LimitLOCKSSoft": "infinity", "LimitMEMLOCK": "65536", "LimitMEMLOCKSoft": "65536", "LimitMSGQUEUE": "819200", "LimitMSGQUEUESoft": "819200", "LimitNICE": "0", "LimitNICESoft": "0", "LimitNOFILE": "262144", "LimitNOFILESoft": "1024", "LimitNPROC": "7114", "LimitNPROCSoft": "7114", "LimitRSS": "infinity", "LimitRSSSoft": "infinity", "LimitRTPRIO": "0", "LimitRTPRIOSoft": "0", "LimitRTTIME": "infinity", "LimitRTTIMESoft": "infinity", "LimitSIGPENDING": "7114", "LimitSIGPENDINGSoft": "7114", "LimitSTACK": "infinity", "LimitSTACKSoft": "8388608", "LoadState": "loaded", "LockPersonality": "no", "LogLevelMax": "-1", "LogRateLimitBurst": "0", "LogRateLimitIntervalUSec": "0", "LogsDirectoryMode": "0755", "MainPID": "1058", "MemoryAccounting": "yes", "MemoryCurrent": "34750464", "MemoryDenyWriteExecute": "no", "MemoryHigh": "infinity", "MemoryLimit": "infinity", "MemoryLow": "0", "MemoryMax": "infinity", "MemoryMin": "0", "MemorySwapMax": "infinity", "MountAPIVFS": "no", "MountFlags": "", "NFileDescriptorStore": "0", "NRestarts": "0", "NUMAMask": "", "NUMAPolicy": "n/a", "Names": "firewalld.service", "NeedDaemonReload": "no", "Nice": "0", "NoNewPrivileges": "no", "NonBlocking": "no", "NotifyAccess": "none", "OOMScoreAdjust": "0", "OnFailureJobMode": "replace", "PermissionsStartOnly": "no", "Perpetual": "no", "PrivateDevices": "no", "PrivateMounts": "no", "PrivateNetwork": "no", "PrivateTmp": "no", "PrivateUsers": "no", "ProtectControlGroups": "no", "ProtectHome": "no", "ProtectKernelModules": "no", "ProtectKernelTunables": "no", "ProtectSystem": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "RemainAfterExit": "no", "RemoveIPC": "no", "Requires": "system.slice dbus.socket sysinit.target", "Restart": "no", "RestartUSec": "100ms", "RestrictNamespaces": "no", "RestrictRealtime": "no", "RestrictSUIDSGID": "no", "Result": "success", "RootDirectoryStartOnly": "no", "RuntimeDirectoryMode": "0755", "RuntimeDirectoryPreserve": "no", "RuntimeMaxUSec": "infinity", "SameProcessGroup": "no", "SecureBits": "0", "SendSIGHUP": "no", "SendSIGKILL": "yes", "Slice": "system.slice", "StandardError": "null", "StandardInput": "null", "StandardInputData": "", "StandardOutput": "null", "StartLimitAction": "none", "StartLimitBurst": "5", "StartLimitIntervalUSec": "10s", "StartupBlockIOWeight": "[not set]", "StartupCPUShares": "[not set]", "StartupCPUWeight": "[not set]", "StartupIOWeight": "[not set]", "StateChangeTimestamp": "Mon 2021-10-25 20:23:00 -05", "StateChangeTimestampMonotonic": "5325751", "StateDirectoryMode": "0755", "StatusErrno": "0", "StopWhenUnneeded": "no", "SubState": "running", "SuccessAction": "none", "SyslogFacility": "3", "SyslogLevel": "6", "SyslogLevelPrefix": "yes", "SyslogPriority": "30", "SystemCallErrorNumber": "0", "TTYReset": "no", "TTYVHangup": "no", "TTYVTDisallocate": "no", "TasksAccounting": "yes", "TasksCurrent": "2", "TasksMax": "11383", "TimeoutStartUSec": "1min 30s", "TimeoutStopUSec": "1min 30s", "TimerSlackNSec": "50000", "Transient": "no", "Type": "dbus", "UID": "[not set]", "UMask": "0022", "UnitFilePreset": "enabled", "UnitFileState": "enabled", "UtmpMode": "init", "WantedBy": "multi-user.target", "Wants": "network-pre.target", "WatchdogTimestamp": "Mon 2021-10-25 20:23:00 -05", "WatchdogTimestampMonotonic": "5325749", "WatchdogUSec": "0"}}
+ok: [prueba01.local] => {"changed": false, "enabled": true, "name": "firewalld", "state": "started", "status": {"ActiveEnterTimestamp": "Mon 2021-10-25 20:23:00 -05", "ActiveEnterTimestampMonotonic": "5325751", "ActiveExitTimestampMonotonic": "0", "ActiveState": "active", "After": "dbus.service dbus.socket polkit.service sysinit.target system.slice basic.target", "AllowIsolate": "no", "AllowedCPUs": "", "AllowedMemoryNodes": "", "AmbientCapabilities": "", "AssertResult": "yes", "AssertTimestamp": "Mon 2021-10-25 20:22:59 -05", "AssertTimestampMonotonic": "4906104", "Before": "shutdown.target multi-user.target network-pre.target", "BlockIOAccounting": "no", "BlockIOWeight": "[not set]", "BusName": "org.fedoraproject.FirewallD1", "CPUAccounting": "no", "CPUAffinity": "", "CPUAffinityFromNUMA": "no", "CPUQuotaPerSecUSec": "infinity", "CPUQuotaPeriodUSec": "infinity", "CPUSchedulingPolicy": "0", "CPUSchedulingPriority": "0", "CPUSchedulingResetOnFork": "no", "CPUShares": "[not set]", "CPUUsageNSec": "[not set]", "CPUWeight": "[not set]", "CacheDirectoryMode": "0755", "CanFreeze": "yes", "CanIsolate": "no", "CanReload": "yes", "CanStart": "yes", "CanStop": "yes", "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon", "CollectMode": "inactive", "ConditionResult": "yes", "ConditionTimestamp": "Mon 2021-10-25 20:22:59 -05", "ConditionTimestampMonotonic": "4906103", "ConfigurationDirectoryMode": "0755", "Conflicts": "shutdown.target ip6tables.service ipset.service iptables.service nftables.service ebtables.service", "ControlGroup": "/system.slice/firewalld.service", "ControlPID": "0", "DefaultDependencies": "yes", "DefaultMemoryLow": "0", "DefaultMemoryMin": "0", "Delegate": "no", "Description": "firewalld - dynamic firewall daemon", "DevicePolicy": "auto", "Documentation": "man:firewalld(1)", "DynamicUser": "no", "EffectiveCPUs": "", "EffectiveMemoryNodes": "", "EnvironmentFiles": "/etc/sysconfig/firewalld (ignore_errors=yes)", "ExecMainCode": "0", "ExecMainExitTimestampMonotonic": "0", "ExecMainPID": "1058", "ExecMainStartTimestamp": "Mon 2021-10-25 20:22:59 -05", "ExecMainStartTimestampMonotonic": "4907908", "ExecMainStatus": "0", "ExecReload": "{ path=/bin/kill ; argv[]=/bin/kill -HUP $MAINPID ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "ExecStart": "{ path=/usr/sbin/firewalld ; argv[]=/usr/sbin/firewalld --nofork --nopid $FIREWALLD_ARGS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }", "FailureAction": "none", "FileDescriptorStoreMax": "0", "FragmentPath": "/usr/lib/systemd/system/firewalld.service", "FreezerState": "running", "GID": "[not set]", "GuessMainPID": "yes", "IOAccounting": "no", "IOSchedulingClass": "0", "IOSchedulingPriority": "0", "IOWeight": "[not set]", "IPAccounting": "no", "IPEgressBytes": "18446744073709551615", "IPEgressPackets": "18446744073709551615", "IPIngressBytes": "18446744073709551615", "IPIngressPackets": "18446744073709551615", "Id": "firewalld.service", "IgnoreOnIsolate": "no", "IgnoreSIGPIPE": "yes", "InactiveEnterTimestampMonotonic": "0", "InactiveExitTimestamp": "Mon 2021-10-25 20:22:59 -05", "InactiveExitTimestampMonotonic": "4907945", "InvocationID": "35faf3c33cdb476fac171da6ee82837d", "JobRunningTimeoutUSec": "infinity", "JobTimeoutAction": "none", "JobTimeoutUSec": "infinity", "KeyringMode": "private", "KillMode": "mixed", "KillSignal": "15", "LimitAS": "infinity", "LimitASSoft": "infinity", "LimitCORE": "infinity", "LimitCORESoft": "infinity", "LimitCPU": "infinity", "LimitCPUSoft": "infinity", "LimitDATA": "infinity", "LimitDATASoft": "infinity", "LimitFSIZE": "infinity", "LimitFSIZESoft": "infinity", "LimitLOCKS": "infinity", "LimitLOCKSSoft": "infinity", "LimitMEMLOCK": "65536", "LimitMEMLOCKSoft": "65536", "LimitMSGQUEUE": "819200", "LimitMSGQUEUESoft": "819200", "LimitNICE": "0", "LimitNICESoft": "0", "LimitNOFILE": "262144", "LimitNOFILESoft": "1024", "LimitNPROC": "7114", "LimitNPROCSoft": "7114", "LimitRSS": "infinity", "LimitRSSSoft": "infinity", "LimitRTPRIO": "0", "LimitRTPRIOSoft": "0", "LimitRTTIME": "infinity", "LimitRTTIMESoft": "infinity", "LimitSIGPENDING": "7114", "LimitSIGPENDINGSoft": "7114", "LimitSTACK": "infinity", "LimitSTACKSoft": "8388608", "LoadState": "loaded", "LockPersonality": "no", "LogLevelMax": "-1", "LogRateLimitBurst": "0", "LogRateLimitIntervalUSec": "0", "LogsDirectoryMode": "0755", "MainPID": "1058", "MemoryAccounting": "yes", "MemoryCurrent": "34750464", "MemoryDenyWriteExecute": "no", "MemoryHigh": "infinity", "MemoryLimit": "infinity", "MemoryLow": "0", "MemoryMax": "infinity", "MemoryMin": "0", "MemorySwapMax": "infinity", "MountAPIVFS": "no", "MountFlags": "", "NFileDescriptorStore": "0", "NRestarts": "0", "NUMAMask": "", "NUMAPolicy": "n/a", "Names": "firewalld.service", "NeedDaemonReload": "no", "Nice": "0", "NoNewPrivileges": "no", "NonBlocking": "no", "NotifyAccess": "none", "OOMScoreAdjust": "0", "OnFailureJobMode": "replace", "PermissionsStartOnly": "no", "Perpetual": "no", "PrivateDevices": "no", "PrivateMounts": "no", "PrivateNetwork": "no", "PrivateTmp": "no", "PrivateUsers": "no", "ProtectControlGroups": "no", "ProtectHome": "no", "ProtectKernelModules": "no", "ProtectKernelTunables": "no", "ProtectSystem": "no", "RefuseManualStart": "no", "RefuseManualStop": "no", "RemainAfterExit": "no", "RemoveIPC": "no", "Requires": "system.slice dbus.socket sysinit.target", "Restart": "no", "RestartUSec": "100ms", "RestrictNamespaces": "no", "RestrictRealtime": "no", "RestrictSUIDSGID": "no", "Result": "success", "RootDirectoryStartOnly": "no", "RuntimeDirectoryMode": "0755", "RuntimeDirectoryPreserve": "no", "RuntimeMaxUSec": "infinity", "SameProcessGroup": "no", "SecureBits": "0", "SendSIGHUP": "no", "SendSIGKILL": "yes", "Slice": "system.slice", "StandardError": "null", "StandardInput": "null", "StandardInputData": "", "StandardOutput": "null", "StartLimitAction": "none", "StartLimitBurst": "5", "StartLimitIntervalUSec": "10s", "StartupBlockIOWeight": "[not set]", "StartupCPUShares": "[not set]", "StartupCPUWeight": "[not set]", "StartupIOWeight": "[not set]", "StateChangeTimestamp": "Mon 2021-10-25 20:23:00 -05", "StateChangeTimestampMonotonic": "5325751", "StateDirectoryMode": "0755", "StatusErrno": "0", "StopWhenUnneeded": "no", "SubState": "running", "SuccessAction": "none", "SyslogFacility": "3", "SyslogLevel": "6", "SyslogLevelPrefix": "yes", "SyslogPriority": "30", "SystemCallErrorNumber": "0", "TTYReset": "no", "TTYVHangup": "no", "TTYVTDisallocate": "no", "TasksAccounting": "yes", "TasksCurrent": "2", "TasksMax": "11383", "TimeoutStartUSec": "1min 30s", "TimeoutStopUSec": "1min 30s", "TimerSlackNSec": "50000", "Transient": "no", "Type": "dbus", "UID": "[not set]", "UMask": "0022", "UnitFilePreset": "enabled", "UnitFileState": "enabled", "UtmpMode": "init", "WantedBy": "multi-user.target", "Wants": "network-pre.target", "WatchdogTimestamp": "Mon 2021-10-25 20:23:00 -05", "WatchdogTimestampMonotonic": "5325749", "WatchdogUSec": "0"}}
 
 TASK [Open port 80/tcp on firewalld] ****************************************************************************************************************
-changed: [node91.opennova.pe] => {"changed": true, "msg": "Permanent and Non-Permanent(immediate) operation, Changed service http to enabled"}
+changed: [prueba01.local] => {"changed": true, "msg": "Permanent and Non-Permanent(immediate) operation, Changed service http to enabled"}
 
 PLAY [Test httpd access from workstation] ***********************************************************************************************************
 
@@ -249,11 +249,11 @@ TASK [Gathering Facts] *********************************************************
 ok: [control_node]
 
 TASK [Connect to prod webserver] ********************************************************************************************************************
-ok: [control_node] => {"accept_ranges": "bytes", "changed": false, "connection": "close", "content": "My first webserver deployed with ansible 2.9", "content_length": "44", "content_type": "text/html; charset=UTF-8", "cookies": {}, "cookies_string": "", "date": "Mon, 01 Nov 2021 19:41:14 GMT", "elapsed": 0, "etag": "\"2c-5cfbf5be32cfa\"", "last_modified": "Mon, 01 Nov 2021 19:41:10 GMT", "msg": "OK (44 bytes)", "redirected": false, "server": "Apache/2.4.37 (Red Hat Enterprise Linux)", "status": 200, "url": "http://node91.opennova.pe/index.html"}
+ok: [control_node] => {"accept_ranges": "bytes", "changed": false, "connection": "close", "content": "My first webserver deployed with ansible 2.9", "content_length": "44", "content_type": "text/html; charset=UTF-8", "cookies": {}, "cookies_string": "", "date": "Mon, 01 Nov 2021 19:41:14 GMT", "elapsed": 0, "etag": "\"2c-5cfbf5be32cfa\"", "last_modified": "Mon, 01 Nov 2021 19:41:10 GMT", "msg": "OK (44 bytes)", "redirected": false, "server": "Apache/2.4.37 (Red Hat Enterprise Linux)", "status": 200, "url": "http://prueba01.local/index.html"}
 
 PLAY RECAP ******************************************************************************************************************************************
 control_node               : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 2. Crear un playbook para desinstalar HTTPD Server, revisar las directivas y discutirlas.
@@ -282,29 +282,29 @@ node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    s
 
 <br> Ejecutarlo y validar que el webserver desplegado en prod no esta habilitado.
 ```
-[ansible@server09 ansible]$ ansible-playbook uninstall_webserver.yaml
+[ansible@tower ansible]$ ansible-playbook uninstall_webserver.yaml
 
 PLAY [Uninstall HTTPD Server Playbook] **************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Remove index.html from HTTPD Server] **********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Uninstall httpd package on prod servers] ******************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Close port 80/tcp on firewalld] ***************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 PLAY RECAP ******************************************************************************************************************************************
-node91.opennova.pe         : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Al ejecutar el comando curl no nos debe dar respuesta
 ```
-[ansible@server09 ansible]$ curl -si http://node91.opennova.pe
+[ansible@tower ansible]$ curl -si http://prueba01.local
 ```
 
 3. Crear un playbook para instalación de HTTPD Server que utilice variables dentro del playbook, revisar las directivas y discutirlas.
@@ -365,43 +365,43 @@ Al ejecutar el comando curl no nos debe dar respuesta
   tasks:
     - name: "Connect to prod webserver"
       uri:
-        url: http://node91.opennova.pe/index.html
+        url: http://prueba01.local/index.html
         return_content: yes
         status_code: 200
 ```
 Revisar si no existe algún error de sintaxis con el siguiente comando:
 ```
-[ansible@server09 ansible]$ ansible-playbook --syntax-check install_webserver_vars.yaml
+[ansible@tower ansible]$ ansible-playbook --syntax-check install_webserver_vars.yaml
 
 playbook: install_webserver_vars.yaml
 ```
 
 Ejecutar una prueba de corrida del playbook install_webserver_vars.yaml
 ```
-[ansible@server09 ansible]$ ansible-playbook --check install_webserver_vars.yaml
+[ansible@tower ansible]$ ansible-playbook --check install_webserver_vars.yaml
 
 PLAY [Install HTTPD Server Playbook] ****************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install httpd package on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Create a custom index.html] *******************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup httpd service on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Open port 80/tcp on firewalld] ****************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 PLAY [Test httpd access from workstation] ***********************************************************************************************************
 
@@ -413,35 +413,35 @@ skipping: [control_node]
 
 PLAY RECAP ******************************************************************************************************************************************
 control_node               : ok=1    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
-node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Ejecutar el playbook con el comando **ansible-playbook install_webserver_vars.yaml**
 ```
-[ansible@server09 ansible]$ ansible-playbook install_webserver_vars.yaml
+[ansible@tower ansible]$ ansible-playbook install_webserver_vars.yaml
 
 PLAY [Install HTTPD Server Playbook] ****************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install httpd package on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Create a custom index.html] *******************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup httpd service on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Open port 80/tcp on firewalld] ****************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 PLAY [Test httpd access from workstation] ***********************************************************************************************************
 
@@ -453,12 +453,12 @@ ok: [control_node]
 
 PLAY RECAP ******************************************************************************************************************************************
 control_node               : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Validar con el comando curl que tengamos acceso al servidor web desplegado sobre produccion
 ```
-[ansible@server09 ansible]$ curl -si http://node91.opennova.pe
+[ansible@tower ansible]$ curl -si http://prueba01.local
 HTTP/1.1 200 OK
 Date: Mon, 01 Nov 2021 20:31:48 GMT
 Server: Apache/2.4.37 (Red Hat Enterprise Linux)
@@ -523,14 +523,14 @@ My first webserver deployed with ansible 2.9
   tasks:
     - name: "Connect to prod webserver"
       uri:
-        url: http://node91.opennova.pe/index.html
+        url: http://prueba01.local/index.html
         return_content: yes
         status_code: 200
 ```
 
 Crear el directorio vars con el archivos webvars.yml dentro del directorio de trabajo * /home/ansible/ansible/vars/webvars.yml
 ```
-[ansible@server09 ansible]$ mkdir -p /home/ansible/ansible/vars/
+[ansible@tower ansible]$ mkdir -p /home/ansible/ansible/vars/
 ```
 Dentro de este directorio crear el archivo **webvars.yml** que contenga la siguiente informacion:
 ```
@@ -545,37 +545,37 @@ py_pkg: python3-PyMySQL
 
 Revisar si no existe algún error de sintaxis con el siguiente comando:
 ```
-[ansible@server09 ansible]$ ansible-playbook --syntax-check install_webserver_vars_file.yml
+[ansible@tower ansible]$ ansible-playbook --syntax-check install_webserver_vars_file.yml
 
 playbook: install_webserver_vars_file.yml
 ```
 
 Ejecutar una prueba de corrida del playbook install_webserver_vars_file.yaml
 ```
-[ansible@server09 ansible]$ ansible-playbook install_webserver_vars_file.yml
+[ansible@tower ansible]$ ansible-playbook install_webserver_vars_file.yml
 
 PLAY [Install HTTPD Server Playbook] ****************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install httpd package on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Create a custom index.html] *******************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup httpd service on prod servers] ********************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node91.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Open port 80/tcp on firewalld] ****************************************************************************************************************
-changed: [node91.opennova.pe]
+changed: [prueba01.local]
 
 PLAY [Test httpd access from workstation] ***********************************************************************************************************
 
@@ -587,12 +587,12 @@ ok: [control_node]
 
 PLAY RECAP ******************************************************************************************************************************************
 control_node               : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node91.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Validar con el comando curl que tengamos acceso al servidor web desplegado sobre produccion
 ```
-[ansible@server09 ansible]$ curl -si http://node91.opennova.pe
+[ansible@tower ansible]$ curl -si http://prueba01.local
 HTTP/1.1 200 OK
 Date: Mon, 01 Nov 2021 20:31:48 GMT
 Server: Apache/2.4.37 (Red Hat Enterprise Linux)
@@ -610,15 +610,15 @@ My first webserver deployed with ansible 2.9
 <br> Crear el playbook de nombre **install_ftpserver.yaml** dentro del directorio de trabajo /home/ansible/ansible/ftp que contenga la siguiente información:
 
 ```
-[ansible@server09 ansible]$ mkdir /home/ansible/ansible/ftp
-[ansible@server09 ansible]$ cd /home/ansible/ansible/ftp/
+[ansible@tower ansible]$ mkdir /home/ansible/ansible/ftp
+[ansible@tower ansible]$ cd /home/ansible/ansible/ftp/
 ```
 
 Crear el archivo con install_ftpserver.yaml dentro de /home/ansible/ansible/ftp/ con la siguiente información:
 ```
 ---
 - name: "Deploy FTP Server"
-  hosts: dev,qa
+  hosts: prod
   become: true
   become_method: sudo
   become_user: root
@@ -674,50 +674,41 @@ Crear el archivo con install_ftpserver.yaml dentro de /home/ansible/ansible/ftp/
 
 Ejecutar el playbook install_ftpserver.yaml
 
-```[ansible@server09 ftp]$ ansible-playbook -i ~/ansible/inventory install_ftpserver.yaml
+```[ansible@tower ftp]$ ansible-playbook -i ~/ansible/inventory install_ftpserver.yaml
 
 PLAY [Deploy FTP Server] ****************************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node93.opennova.pe]
-ok: [node92.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Install FTP server] ***************************************************************************************************************************
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Startup and Enable FTP server] ****************************************************************************************************************
-changed: [node93.opennova.pe]
-changed: [node92.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Install firewalld package on prod servers] ****************************************************************************************************
-ok: [node92.opennova.pe]
-ok: [node93.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Startup firewalld service on prod servers] ****************************************************************************************************
-ok: [node93.opennova.pe]
-ok: [node92.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Open ftp service port 21/tcp on firewalld] ****************************************************************************************************
-changed: [node93.opennova.pe]
-changed: [node92.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Configure anonymous access for vsftpd] ********************************************************************************************************
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
+changed: [prueba01.local]
 
 RUNNING HANDLER [restart vsftpd] ********************************************************************************************************************
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
+changed: [prueba01.local]
 
 PLAY RECAP ******************************************************************************************************************************************
-node92.opennova.pe         : ok=8    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node93.opennova.pe         : ok=8    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=
+prueba01.local         : ok=8    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 En el nodo de control instalar el cliente ftp para probar la conexión ftp hacia los nodos de los ambientes dev y qa.
 ```
-[ansible@server09 ftp]$ sudo yum install -y ftp
+[ansible@tower ftp]$ sudo yum install -y ftp
 Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                                                   34 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                                 29 kB/s | 2.4 kB     00:00
@@ -760,29 +751,16 @@ Complete!
 
 Probar conexión a los nodos de los ambientes de dev y qa.
 ```
-[ansible@server09 ftp]$ ftp node92.opennova.pe
-Connected to node92.opennova.pe (192.168.10.92).
+[ansible@tower ftp]$ ftp prueba01.local
+Connected to prueba01.local (192.168.10.92).
 220 (vsFTPd 3.0.3)
-Name (node92.opennova.pe:ansible): anonymous
+Name (prueba01.local:ansible): anonymous
 331 Please specify the password.
 Password:
 230 Login successful.
 Remote system type is UNIX.
 Using binary mode to transfer files.
 ftp> quit
-```
-```
-[ansible@server09 ftp]$ ftp node93.opennova.pe
-Connected to node93.opennova.pe (192.168.10.93).
-220 (vsFTPd 3.0.3)
-Name (node93.opennova.pe:ansible): anonymous
-331 Please specify the password.
-Password:
-230 Login successful.
-Remote system type is UNIX.
-Using binary mode to transfer files.
-ftp> quit
-221 Goodbye.
 ```
 
 6. Crear un playbook para desinstalar VSFTPD Server, revisar las directivas y discutirlas.
@@ -791,7 +769,7 @@ ftp> quit
 ```
 ---
 - name: "Uninstall VSFTPD Server Playbook"
-  hosts: dev,qa
+  hosts: prod
   become: true
   become_method: sudo
   become_user: root
@@ -810,36 +788,33 @@ ftp> quit
 
 Para desinstalar el servicio vsftpd ejecutar el siguiente comando:
 ```
-[ansible@server09 ftp]$ pwd
+[ansible@tower ftp]$ pwd
 /home/ansible/ansible/ftp
 
-[ansible@server09 ftp]$ ansible-playbook -i ~/ansible/inventory uninstall_ftpserver.yaml
+[ansible@tower ftp]$ ansible-playbook -i ~/ansible/inventory uninstall_ftpserver.yaml
 
 PLAY [Uninstall VSFTPD Server Playbook] **************************************************************************************************************
 
 TASK [Gathering Facts] *******************************************************************************************************************************
-ok: [node93.opennova.pe]
-ok: [node92.opennova.pe]
+ok: [prueba01.local]
 
 TASK [Uninstall vsftpd package on prod servers] ******************************************************************************************************
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
+changed: [prueba01.local]
 
 TASK [Close port 21/tcp on firewalld] ****************************************************************************************************************
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
+changed: [prueba01.local]
 
 PLAY RECAP *******************************************************************************************************************************************
-node92.opennova.pe         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node93.opennova.pe         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+node93.local         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Validar que no se pueda conectar al servicio ftp en los nodos de los grupos de dev y qa.
 ```
-[ansible@server09 ftp]$ ftp node93.opennova.pe
+[ansible@tower ftp]$ ftp node93.local
 ftp: connect: No route to host
 ftp> quit
-[ansible@server09 ftp]$ ftp node92.opennova.pe
+[ansible@tower ftp]$ ftp prueba01.local
 ftp: connect: No route to host
 ftp>
 ```
@@ -847,17 +822,17 @@ ftp>
 7. Crear un rol llamado apache y configurarlo con los siguientes archivos:
 <br> Crear el directorio roles dentro del espacio de trabajo /home/ansible/ansible
 ```
-[ansible@server09 ansible]$ pwd
+[ansible@tower ansible]$ pwd
 /home/ansible/ansible
-[ansible@server09 ansible]$ mkdir roles
-[ansible@server09 ansible]$ cd roles/
+[ansible@tower ansible]$ mkdir roles
+[ansible@tower ansible]$ cd roles/
 ```
 
 Agregar la directiva roles_path dentro del archivo ansible.cfg del espacio de trabajo
 ```
-[ansible@server09 ansible]$ pwd
+[ansible@tower ansible]$ pwd
 /home/ansible/ansible
-[ansible@server09 ansible]$ cat ansible.cfg
+[ansible@tower ansible]$ cat ansible.cfg
 [defaults]
 inventory = ./inventory
 remote_user = ansible
@@ -874,12 +849,12 @@ become_ask_pass = False
 Crear un rol de nombre apache dentro del espacio de trabajo /home/ansible/ansible/roles
 
 ```
-[ansible@server09 ansible]$ cd roles/
+[ansible@tower ansible]$ cd roles/
 
-[ansible@server09 roles]$ ansible-galaxy init apache
+[ansible@tower roles]$ ansible-galaxy init apache
 - Role apache was created successfully
 
-[ansible@server09 roles]$ tree apache/
+[ansible@tower roles]$ tree apache/
 apache/
 ├── defaults
 │   └── main.yml
@@ -939,7 +914,7 @@ Dentro del directorio tasks agregar la siguiente información dentro del archivo
    state: enabled
 ```
 
-Dentro del directorio templates agregar la siguiente informacion dentro del archivo index.j2:
+Dentro del directorio templates agregar la siguiente información dentro del archivo index.j2:
 ```
 Testing webserver on {{ ansible_facts.fqdn }} with ip address {{ ansible_facts.default_ipv4.address }}
 ```
@@ -953,49 +928,49 @@ fw_svc: firewalld
 fw_svc_name: http
 ```
 
-Crear un playbook de nombre main_role_apache.yaml dentro del espacio de trabajo /home/ansible/ansible con la siguiente informacion:
+Crear un playbook de nombre main_role_apache.yaml dentro del espacio de trabajo /home/ansible/ansible con la siguiente información:
 ```
 ---
 - name: Install Apache from roles
-  hosts: webservers
+  hosts: prod
   roles:
     - role: apache
 ```
 
 Ejecutar el playbook main_role_apache.yaml desde el espacio de trabajo /home/ansible/ansible
 ```
-[ansible@server09 ansible]$ ansible-playbook main_role_apache.yaml
+[ansible@tower ansible]$ ansible-playbook main_role_apache.yaml
 
 PLAY [Install Apache from roles] ********************************************************************************************************************
 
 TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node94.opennova.pe]
+ok: [prueba01.local]
 
 TASK [apache : Install httpd package on prod servers] ***********************************************************************************************
-changed: [node94.opennova.pe]
+changed: [prueba01.local]
 
 TASK [apache : Install firewalld package on prod servers] *******************************************************************************************
-ok: [node94.opennova.pe]
+ok: [prueba01.local]
 
 TASK [apache : Create a custom index.html from jinja2 template] *************************************************************************************
-changed: [node94.opennova.pe]
+changed: [prueba01.local]
 
 TASK [apache : Startup httpd service on prod servers] ***********************************************************************************************
-changed: [node94.opennova.pe]
+changed: [prueba01.local]
 
 TASK [apache : Startup firewalld service on prod servers] *******************************************************************************************
-ok: [node94.opennova.pe]
+ok: [prueba01.local]
 
 TASK [apache : Open port 80/tcp on firewalld] *******************************************************************************************************
-changed: [node94.opennova.pe]
+changed: [prueba01.local]
 
 PLAY RECAP ******************************************************************************************************************************************
-node94.opennova.pe         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+prueba01.local         : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Validar que el servicio web este accesible en el nodoX4 correspondiente y contenta el mensaje indicado en el template index.j2
 ```
-[ansible@server09 ansible]$ curl -si http://node94.opennova.pe
+[ansible@tower ansible]$ curl -si http://prueba01.local
 HTTP/1.1 200 OK
 Date: Tue, 02 Nov 2021 00:04:28 GMT
 Server: Apache/2.4.37 (Red Hat Enterprise Linux)
@@ -1005,12 +980,12 @@ Accept-Ranges: bytes
 Content-Length: 94
 Content-Type: text/html; charset=UTF-8
 
-Testing webserver on node94.opennova.pe.10.168.192.in-addr.arpa with ip address 192.168.10.94
+Testing webserver on prueba01.local.10.168.192.in-addr.arpa with ip address 192.168.10.94
 ```
 
 8. Instalar roles del paquete rhel-system-roles los cuales habilitara algunos roles:
 ```
-[ansible@server09 ansible]$ sudo yum install rhel-system-roles
+[ansible@tower ansible]$ sudo yum install rhel-system-roles
 Updating Subscription Management repositories.
 Red Hat Ansible Engine 2.9 for RHEL 8 x86_64 (RPMs)                                                                   25 kB/s | 2.4 kB     00:00
 Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)                                                                 27 kB/s | 2.4 kB     00:00
@@ -1052,7 +1027,7 @@ Complete!
 ```
 Validar que tengamos los roles accesibles
 ```
-[ansible@server09 ansible]$ ansible-galaxy list
+[ansible@tower ansible]$ ansible-galaxy list
 # /home/ansible/ansible/roles
 - apache, (unknown version)
 # /usr/share/ansible/roles
@@ -1093,373 +1068,4 @@ Validar que tengamos los roles accesibles
 # /etc/ansible/roles
 ```
 
-Crear un playbook de nombre timesync.yaml que este en el espacio de trabajo /home/ansible/ansible/ que contenga la siguiente informacion:
-```
----
-- name: Use a RHEL system role
-  hosts: servers
-  vars:
-    timesync_ntp_servers:
-      - hostname: idm.opennova.pe
-        iburst: yes
-    timesync_ntp_provider: chrony
-    timezone: UTC
-  roles:
-    - rhel-system-roles.timesync
-  tasks:
-    - name: "TIMEZONE CONFIGURATION"
-      timezone:
-        name: "{{ timezone }}"
-      notify: restart crond
-  handlers:
-    - name: restart crond
-      service:
-        name: crond
-        state: restarted
-```
 
-Ejecutar el playbook timesync.yaml y analizar la salida
-```
-[ansible@server09 ansible]$ ansible-playbook timesync.yaml
-
-PLAY [Use a RHEL system role] ***********************************************************************************************************************
-
-TASK [Gathering Facts] ******************************************************************************************************************************
-ok: [node94.opennova.pe]
-ok: [node93.opennova.pe]
-ok: [node92.opennova.pe]
-ok: [node91.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Check if only NTP is needed] *************************************************************************************
-ok: [node91.opennova.pe]
-ok: [node92.opennova.pe]
-ok: [node93.opennova.pe]
-ok: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Check if single PTP is needed] ***********************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Check if both NTP and PTP are needed] ****************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Determine current NTP provider] **********************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Select NTP provider] *********************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Install chrony] **************************************************************************************************
-changed: [node91.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node93.opennova.pe]
-changed: [node92.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Install ntp] *****************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Install linuxptp] ************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Run phc_ctl on PTP interface] ************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Check if PTP interface supports HW timestamping] *****************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Get chrony version] **********************************************************************************************
-ok: [node91.opennova.pe]
-ok: [node93.opennova.pe]
-ok: [node94.opennova.pe]
-ok: [node92.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Get ntp version] *************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate chrony.conf file] ***************************************************************************************
-changed: [node91.opennova.pe]
-changed: [node93.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate chronyd sysconfig file] *********************************************************************************
-changed: [node91.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate ntp.conf file] ******************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate ntpd sysconfig file] ************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate ptp4l.conf file] ****************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate ptp4l sysconfig file] ***********************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate phc2sys sysconfig file] *********************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Generate timemaster.conf file] ***********************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Update network sysconfig file] ***********************************************************************************
-changed: [node91.opennova.pe]
-changed: [node92.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node93.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Disable chronyd] *************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Disable ntpd] ****************************************************************************************************
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpd: host"}
-...ignoring
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpd: host"}
-...ignoring
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpd: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpd: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Disable ntpdate] *************************************************************************************************
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpdate: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpdate: host"}
-...ignoring
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpdate: host"}
-...ignoring
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ntpdate: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Disable sntp] ****************************************************************************************************
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service sntp: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service sntp: host"}
-...ignoring
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service sntp: host"}
-...ignoring
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service sntp: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Disable ptp4l] ***************************************************************************************************
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ptp4l: host"}
-...ignoring
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ptp4l: host"}
-...ignoring
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ptp4l: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service ptp4l: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Disable phc2sys] *************************************************************************************************
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service phc2sys: host"}
-...ignoring
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service phc2sys: host"}
-...ignoring
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service phc2sys: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service phc2sys: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Disable timemaster] **********************************************************************************************
-fatal: [node91.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service timemaster: host"}
-...ignoring
-fatal: [node93.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service timemaster: host"}
-...ignoring
-fatal: [node94.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service timemaster: host"}
-...ignoring
-fatal: [node92.opennova.pe]: FAILED! => {"changed": false, "msg": "Could not find the requested service timemaster: host"}
-...ignoring
-
-TASK [rhel-system-roles.timesync : Enable chronyd] **************************************************************************************************
-changed: [node91.opennova.pe]
-changed: [node93.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Enable ntpd] *****************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Enable ptp4l] ****************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Enable phc2sys] **************************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [rhel-system-roles.timesync : Enable timemaster] ***********************************************************************************************
-skipping: [node91.opennova.pe]
-skipping: [node92.opennova.pe]
-skipping: [node93.opennova.pe]
-skipping: [node94.opennova.pe]
-
-TASK [TIMEZONE CONFIGURATION] ***********************************************************************************************************************
-ok: [node91.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
-
-RUNNING HANDLER [rhel-system-roles.timesync : restart chronyd] **************************************************************************************
-changed: [node93.opennova.pe]
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-
-RUNNING HANDLER [restart crond] *********************************************************************************************************************
-changed: [node94.opennova.pe]
-changed: [node92.opennova.pe]
-changed: [node93.opennova.pe]
-
-PLAY RECAP ******************************************************************************************************************************************
-node91.opennova.pe         : ok=17   changed=8    unreachable=0    failed=0    skipped=20   rescued=0    ignored=6
-node92.opennova.pe         : ok=17   changed=8    unreachable=0    failed=0    skipped=20   rescued=0    ignored=6
-node93.opennova.pe         : ok=17   changed=8    unreachable=0    failed=0    skipped=20   rescued=0    ignored=6
-node94.opennova.pe         : ok=17   changed=8    unreachable=0    failed=0    skipped=20   rescued=0    ignored=6
-```
-
-En cualquiera siguiente comando adhoc para validar la sincronizacion.
-```
-[ansible@server09 ansible]$ ansible servers -m shell -a "chronyc sources -v"
-node94.opennova.pe | CHANGED | rc=0 >>
-210 Number of sources = 1
-
-  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
- / .- Source state '*' = current synced, '+' = combined , '-' = not combined,
-| /   '?' = unreachable, 'x' = time may be in error, '~' = time too variable.
-||                                                 .- xxxx [ yyyy ] +/- zzzz
-||      Reachability register (octal) -.           |  xxxx = adjusted offset,
-||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
-||                                \     |          |  zzzz = estimated error.
-||                                 |    |           \
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-^? idm.opennova.pe               0   8     0     -     +0ns[   +0ns] +/-    0ns
-node92.opennova.pe | CHANGED | rc=0 >>
-210 Number of sources = 1
-
-  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
- / .- Source state '*' = current synced, '+' = combined , '-' = not combined,
-| /   '?' = unreachable, 'x' = time may be in error, '~' = time too variable.
-||                                                 .- xxxx [ yyyy ] +/- zzzz
-||      Reachability register (octal) -.           |  xxxx = adjusted offset,
-||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
-||                                \     |          |  zzzz = estimated error.
-||                                 |    |           \
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-^? idm.opennova.pe               0   8     0     -     +0ns[   +0ns] +/-    0ns
-node91.opennova.pe | CHANGED | rc=0 >>
-210 Number of sources = 1
-
-  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
- / .- Source state '*' = current synced, '+' = combined , '-' = not combined,
-| /   '?' = unreachable, 'x' = time may be in error, '~' = time too variable.
-||                                                 .- xxxx [ yyyy ] +/- zzzz
-||      Reachability register (octal) -.           |  xxxx = adjusted offset,
-||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
-||                                \     |          |  zzzz = estimated error.
-||                                 |    |           \
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-^? idm.opennova.pe               0   8     0     -     +0ns[   +0ns] +/-    0ns
-node93.opennova.pe | CHANGED | rc=0 >>
-210 Number of sources = 1
-
-  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
- / .- Source state '*' = current synced, '+' = combined , '-' = not combined,
-| /   '?' = unreachable, 'x' = time may be in error, '~' = time too variable.
-||                                                 .- xxxx [ yyyy ] +/- zzzz
-||      Reachability register (octal) -.           |  xxxx = adjusted offset,
-||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
-||                                \     |          |  zzzz = estimated error.
-||                                 |    |           \
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-^? idm.opennova.pe               0   8     0     -     +0ns[   +0ns] +/-    0ns
-```
-
-# Laboratorio: Trabajando con Ansible Playbooks y Roles
-
-NOTA: 
-- Las tareas a ejecutarse en el nodo de control serán en la estación server0X.opennova.pe, donde X es el numero de usuario del 1 al 6 respectivamente. 
-- Las tareas a ejecutarse en los nodos administrados serán en las estaciones: nodeX1.opennova.pe, nodeX2.opennova.pe, nodeX3.opennova.pe, nodeX4.opennova.pe, donde X es el numero de usuario del 1 al 6 respectivamente. 
-- Si al probar la conectividad via el modulo ping de ansible hacia los nodos administrador le sale el siguiente mensaje:
-```
-[ansible@server09 ansible]$ ansible -m ping prod
-SSH password:
-BECOME password[defaults to SSH password]:
-node91.opennova.pe | FAILED! => {
-    "msg": "Using a SSH password instead of a key is not possible because Host Key checking is enabled and sshpass does not support this.  Please add this host's fingerprint to your known_hosts file to manage this host."
-}
-```
-
-Debe establecer la conexión ssh inicial desde el nodo de control hacia los nodos administrador como indica el **punto 5**. de la seccion **Configurar espacio de trabajo y recursos en el nodo de control**
-
-**Requerimientos:**
-1. Dentro del espacio de trabajo **/home/ansible/ansible** crear los siguientes playbooks.
-* Crear un playbook de nombre **install_webserver.yaml** que contenga la informacion del **punto 1**, modificar el parametro hosts y ejecutarlo en **webservers**
-* Crear un playbook de nombre **uninstall_webserver.yaml** que contenga la informacion del **punto 2**, modificar el parametro hosts  y ejecutarlo en **dev**
-* Crear un playbook de nombre **install_webserver_vars.yaml** que contenga la informacion del **punto 3**, modificar el paremtro hosts y ejecutarlo en **nodeX3.opennova.pe**, donde **X** es el numero de su usuario del **1 al 6**.
-* Crear un playbook de nombre **install_webserver_vars_file.yaml** que contenga la informacion del **punto 4**, modificar el parametro hosts y ejecutarlo en **dev**.
-* Crear un playbook de nombre **install_ftpserver.yaml** que contenga la informacino del **punto 5**, este playbook debera estar dentro del directorio **/home/ansible/ansible/ftp**, modificar el parametro hosts para ejecutarlo en **dev y qa**
-* Crear un playbook de nombre **uninstall_ftpserver.yaml** que contenga la informacion del **punto 6**, este playbook debera estar dentro del directorio **/home/ansible/ansible/ftp**, modificar el parametro hosts para ejecutarlo en **dev**
-* Crear un **rol** llamado **apache** utilizar el procedimiento del **punto 7**, para ejecutar este rol debemos crear un playbook llamado **main_role_apache.yaml** dentro del espacio de trabajo **/home/ansible/ansible**, ejecutar este playbook en **nodeX4.opennova.pe** donde **X** es el numero de su usuario del **1 al 6**.
-*  Instalar el paquete **rhel-system-roles**, de tal manera que el contenido sea accesible al usuario ansible configurado (revisar la directiva **roles_path** en **ansible.cfg** de su espacio de trabajo), crear un playbook llamado **timesync.yaml** dentro del espacio de trabajo **/home/ansible/ansible** que contenga la informacion del **punto 8**, modificar el parametro hosts para ejecutarlo en el grupo **servers**.
