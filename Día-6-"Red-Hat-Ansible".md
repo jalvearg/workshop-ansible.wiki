@@ -1762,7 +1762,8 @@ Crear el archivo con install_ftpserver.yaml dentro de /home/ansible/ansible/ftp/
 
 Ejecutar el playbook install_ftpserver.yaml
 
-```[ansible@tower ftp]$ ansible-playbook -i ~/ansible/inventory install_ftpserver.yaml
+```
+[ansible@tower ftp]$ ansible-playbook -i ~/ansible/inventory install_ftpserver.yaml
 
 PLAY [Deploy FTP Server] ****************************************************************************************************************************
 
@@ -1894,7 +1895,6 @@ changed: [prueba01.local]
 
 PLAY RECAP *******************************************************************************************************************************************
 prueba01.local         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-node93.local         : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 ```
 
 Validar que no se pueda conectar al servicio ftp en los nodos de los grupos de dev y qa.
