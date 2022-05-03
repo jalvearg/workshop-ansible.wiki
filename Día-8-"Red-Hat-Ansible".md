@@ -14,7 +14,7 @@ cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
 ./setup.sh -e 'restore_backup_file=/var/backup/tower-backup-latest.tar.gz' -r
 ```
 
-# Laboratorio 06
+# Laboratorio
 <br>Respalde su plataforma de ansible tower.
 <br>Borre algunos plantillas de trabajo de su infraestructura(sin borrar los archivos .yaml)
 <br>Restaure su plataforma desde un respaldo anterior.
@@ -35,17 +35,6 @@ Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower
 ![Creación de proyecto](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab1.png)
 
 
-<br><strong>Creación de credencial en ansible tower</strong>
-
-![Creación de credencial en ansible tower](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab-credencial.png)
-
-
-<br><strong>Creación de proyecto apuntando a git </strong>
-
-
-![Creación de proyecto apuntando a git](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/gitlab-proyecto-tower.png)
-
-
 <strong><h1>Credenciales</h1></strong>
 
 <p>Tower utiliza las credenciales para la autenticación al iniciar trabajos en máquinas, sincronizar con fuentes de inventario e importar contenido de proyectos desde un sistema de control de versiones.</p>
@@ -56,7 +45,7 @@ Para crear una nueva credencial:
 
 Haga clic en el botón + ubicado en la esquina superior derecha de la pantalla Credenciales.
 
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible011.png?raw=true"></p>
+<p align="left"><img src=""></p>
 
 Ingrese el nombre de su nueva credencial en el campo Nombre .
 
@@ -64,45 +53,39 @@ Opcionalmente, ingrese o seleccione el nombre de la organización a la que está
 
 Ingrese o seleccione el tipo de credencial que desea crear. Para nuestro laboratorio sera credencial del tipo maquina.
 
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible012.png?raw=true"></p>
+<p align="left"><img src=""></p>
 
-Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales. Para nuestro laboratorio usamos el usuario ansible con la clave redhat.
+Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales. Para nuestro laboratorio usamos el usuario root con la clave redhat.
 
 Haga clic en Guardar cuando termine.
 
-# Laboratorio 05: Creando credenciales
-<br>- Cree la credencial llamada AnsibleX el cual es del tipo Maquina con usuario ansible, clave redhat y esta asociada a la organizacion LabX
+# Laboratorio: Creando credenciales
+<br>- Cree la credencial llamada **Por Definir** el cual es del tipo Maquina con usuario root, clave redhat y está asociada a la organización creada.
 
 <strong><h1>Inventarios</h1></strong>
 
 <p>Un inventario es una colección de hosts contra los que se pueden iniciar trabajos, al igual que un archivo de inventario de Ansible. Los inventarios se dividen en grupos y estos grupos contienen los hosts reales. Los grupos pueden obtenerse manualmente, ingresando nombres de host en Tower, o desde uno de los proveedores de nube admitidos por Ansible Tower.</p>
 
-Para crear un inventario manual vamos a la seccion inventarios y agregamos un inventario nuevo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible013.png?raw=true"></p>
-
-Es importante asociar el nuevo invetario a una organizacion y una instancia
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible014.png?raw=true"></p>
+Para crear un inventario manual vamos a la sección inventarios y agregamos un inventario nuevo
+<p align="left"><img src=""></p>
 
 Ingresamos a la seccion de servidores y agregamos un servidor
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible015.png?raw=true"></p>
+<p align="left"><img src=""></p>
 
-Agregamos al primer cliente de nuestra infra
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible016.png?raw=true"></p>
+Agregamos al cliente de nuestra infra
+<p align="left"><img src=""></p>
 
-Repetimos el proceso hasta tener los nodos X1 hasta X4
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible017.png?raw=true"></p>
-
-Validamos la disponibilidad de los nodos seleccionando los 4 nodos y dandole click al boton de ejecutar comandos
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible018.png?raw=true"></p>
+Validamos la disponibilidad del nodo seleccionando y dando click al botón de ejecutar comandos.
+<p align="left"><img src=""></p>
 
 Seleccionamos el modulo PING y la credencial de los pasos anteriores
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible019.png?raw=true"></p>
+<p align="left"><img src=""></p>
 
-Varifique que la salida del sistema indique que los 4 nodos son alcanzables
+Varifique que la salida del sistema indique que el nodo es alcanzable
 
-# Laboratorio 06: Creando Inventarios
-<br>- Cree un inventario general llamado LinuxServers08 que incluya sus 4 nodos clientes
-<br>- Valide que los 4 nodos gestionados sean accesibles a traves del modulo PING
+# Laboratorio: Creando Inventarios
+<br>- Cree un inventario general llamado **Por Definir** que incluya su nodo cliente.
+<br>- Valide que el nodo gestionado sea accesible a través del modulo PING
 
 
 <strong><h1>Proyectos</h1></strong>
@@ -113,8 +96,7 @@ Creamos un proyecto nuevo, primero debemos definir un espacio de trabajo, para e
 
 ```
 [root@server08 ~]$ cd /var/lib/awx/projects/
-[root@server08 ~]$ mkdir test08
-[root@server08 ~]$ chown awx.awx test08
+[root@server08 ~]$ mkdir prueba01
 ``` 
 
 Ahora que tenemos el espacio de trabajo del proyecto podemos ingresar a la interface web
@@ -123,13 +105,13 @@ Ahora que tenemos el espacio de trabajo del proyecto podemos ingresar a la inter
 Creamos un nuevo proyecto recordando asociarloa una organizacion, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
 <p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible021.png?raw=true"></p>
 
-# Laboratorio 07: Creando Proyectos
+# Laboratorio: Creando Proyectos
 <br>- Utilizando el terminal de linux en su servidor, cree un espacio de trabajo para su proyecto TestX
 <br>- Cree el proyecto TestX que pertenesca a su organizacion LabX
 
 <strong><h1>Ejecutando Trabajos</h1></strong>
 
-<p>Una vez creado todos los recurosos minimos dentro de nuestra organizacion, podemos crear trabajos que agrupen nuestros recursos minimos, para ello vamos a la seccion de plantillas, pero necesitamos poblar nuestro recurso con algunos playbooks desarrollados en capitulos previos de esta capacitacion, para efectos de este laboratorio cargamos los playbooks de instalar y desinstlar apache</p>
+<p>Una vez creado todos los recursos mínimos dentro de nuestra organización, podemos crear trabajos que agrupen nuestros recursos mínimos, para ello vamos a la seccion de plantillas, pero necesitamos poblar nuestro recurso con algunos playbooks desarrollados en capítulos previos de esta capacitacion, para efectos de este laboratorio cargamos los playbooks de instalar y desinstlar apache</p>
 
 ``` 
 [root@server08 ]# cd /var/lib/awx/projects/test08
@@ -212,7 +194,7 @@ Ejecutamos la plantilla de desinstalacion
 
 Verificamos que los servidores ya no tienen acceso web
 
-# Laboratorio 08: Ejecutando tareas
+# Laboratorio: Ejecutando tareas
 <br>- Cree 2 plantillas de trabajo, una para instalar el servicio apache y otra para desinstalarlo en sus 4 nodos
 <br>- Las plantillas deberan ejecutarse con el usuario ansible y deberan ser ejecutadas por un usuario de ansible tower que no tenga permisos para editar las tareas, solo ejecutarlas
 
