@@ -30,13 +30,9 @@ cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
 
 Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower. Estos playbooks residen en la instancia de Ansible Tower o en un sistema de control de versiones de código fuente compatible con Tower.
 
-<br><strong>Creación de proyecto Gitlab </strong>
+<br><strong>Creación de proyecto </strong>
 
-![Creación de proyecto Gitlab](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab1.png)
-
-
-![Obtencion de URL](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab2.png)
-
+![Creación de proyecto](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab1.png)
 
 
 <br><strong>Creación de credencial en ansible tower</strong>
