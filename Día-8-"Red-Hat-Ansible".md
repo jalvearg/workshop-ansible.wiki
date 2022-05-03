@@ -244,10 +244,9 @@ Tambien debemos activar el check de elevacion de privilegios
 <br>A01 - Instalar el servicio apache 
 <br>A02 - Instalar el servicio vsftpd 
 <br>B01 - Desinstalar el servicio apache
-<br>B02 - desinstalar el servicio vsftpd
+<br>B02 - Desinstalar el servicio vsftpd
 <br>
-<br>Todos los recursos seran parte del proyecto con su espacio de trabajo propio
-<br>La plantillas deberan ser ejecutada por el usuario alumnoX solo con permisos de ejecucion
+<br>La plantillas deberan ser ejecutada por el usuario que tiene asignado solo permisos de ejecución.
 
 <br>
 <br>
