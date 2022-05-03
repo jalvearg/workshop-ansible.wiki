@@ -34,9 +34,6 @@ Para crear un nuevo usuario:
 
 Haga clic en el agregarbotón, que abre el cuadro de diálogo Crear usuario.
 
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible006.png?raw=true"></p>
-
-
 Ingrese los detalles apropiados en los siguientes campos obligatorios:
 
 Primer nombre
@@ -64,12 +61,12 @@ Auditor del sistema : los auditores heredan implícitamente la capacidad de solo
 
 Administrador del sistema : un administrador del sistema de la torre (también conocido como superusuario) tiene privilegios completos de administración del sistema para la torre, con privilegios completos de lectura y escritura en toda la instalación de la torre. Un administrador del sistema suele ser responsable de gestionar todos los aspectos de la torre y de delegar las responsabilidades del trabajo diario a varios usuarios. ¡Asignar con precaución!
 
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user.png"></p>
 
 
 Al hacer clic en Usuarios (junto a Detalles al ver su organización), se muestran todos los Usuarios asociados con esta Organización. Un usuario es alguien con acceso a Tower con roles y credenciales asociados. Agregar un usuario a una organización lo agrega solo como miembro, la especificación de un rol para el usuario se puede hacer en la pestaña Permisos , como se muestra en el ejemplo a continuación.
 
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user2.png"></p>
 
 Al hacer clic en un usuario, aparecen los detalles de ese usuario, lo que le permite revisar, otorgar, editar y eliminar los permisos asociados para ese usuario.
 
@@ -79,11 +76,8 @@ Haga clic en el boton +.
 
 Seleccione uno o más usuarios de la lista de usuarios disponibles haciendo clic en la casilla de verificación junto a los usuarios para agregarlos como miembros de la organización.
 
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user_org.png"></p>
 
-Al hacer clic en Permisos (junto a Usuarios cuando visualiza su organización), le permite administrar fácilmente los permisos para esta organización.
-
-<p align="left"><img src=""></p>
 
 
 # Laboratorio: Crear Usuarios
@@ -104,7 +98,7 @@ Para crear una nueva credencial:
 
 Haga clic en el botón + ubicado en la esquina superior derecha de la pantalla Credenciales.
 
-<p align="left"><img src=""></p>
+
 
 Ingrese el nombre de su nueva credencial en el campo Nombre .
 
@@ -112,7 +106,6 @@ Opcionalmente, ingrese o seleccione el nombre de la organización a la que está
 
 Ingrese o seleccione el tipo de credencial que desea crear. Para nuestro laboratorio sera credencial del tipo maquina.
 
-<p align="left"><img src=""></p>
 
 Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales. Para nuestro laboratorio usamos el usuario root con la clave redhat.
 
@@ -151,7 +144,7 @@ Creamos un proyecto nuevo, primero debemos definir un espacio de trabajo, para e
 
 
 Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/project01.png"></p>
 
 # Laboratorio: Creando Proyectos
 <br>- Cree el proyecto **Por Definir** que pertenezca a su organización
