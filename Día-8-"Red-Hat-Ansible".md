@@ -149,7 +149,7 @@ Creamos un proyecto nuevo, primero debemos definir un espacio de trabajo, para e
 
 
 Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/project01.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/project01.png"></p>
 
 # Laboratorio: Creando Proyectos
 <br>- Cree el proyecto **Por Definir** que pertenezca a su organización
