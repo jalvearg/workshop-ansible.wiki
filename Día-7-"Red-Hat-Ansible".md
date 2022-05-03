@@ -649,25 +649,5 @@ Podrá observar que el flujo de trabajo se completa de forma exitosa, haciendo m
 <br>cree un plantilla de flujo de trabajo compleja, se recomienda clonar sus plantillas individuales y modificar el inventario a servidor correspondiente al usuario.
 <br>Realice el siguiente flujo de tareas: inicie con la creación de un usuario, luego de un grupo, luego en paralelo la instalacion de apache con su webcontent custonizado y la instalación del ftp, cuando terminen el ftp y el web recién asigne el usuario al grupo
 <br>Realice todas las operaciones con variables ingresadas con formularios en el servidor asignado
-<br>Antes de iniciar el workslow desintale el servicio httpd y vsftp e intente con usuarios y grupos que no existan en el servidor de prueba
+<br>Antes de iniciar el workflow desintale el servicio httpd y vsftp e intente con usuarios y grupos que no existan en el servidor de prueba
 
-# Respaldo y recuperación de la plataforma
-Como parte de las operaciones avanzadas en la plataforma Ansible Tower, es importante respaldar la plataforma de forma programada, para ello usamos el siguiente procedimiento 
-
-```
-mkdir /var/backup
-cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
-./setup.sh -e 'backup_dest=/var/backup/' -b
-```
-
-Luego borramos una plantilla de workflow en la plataforma y procedemos a restaurar desde el respaldo anterior pero ahora apuntando no solo a la carpeta de backup sino hasta el archivo tar.gz
-
-```
-cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
-./setup.sh -e 'restore_backup_file=/var/backup/tower-backup-latest.tar.gz' -r
-```
-
-# Laboratorio 06
-<br>Respalde su plataforma de ansible tower
-<br>Borre algunos plantillas de trabajo de su infraestructura(sin borrar los archivos .yaml o del git)
-<br>Restaure su plataforma desde un respaldo anterior
