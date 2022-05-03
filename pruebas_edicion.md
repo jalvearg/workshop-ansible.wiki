@@ -243,80 +243,6 @@ Al hacer clic en Permisos (junto a Usuarios cuando visualiza su organización), 
 <br>   - adminX = Administrador de la organizacion LabX
 <br>   - userX = Ejecutor de la organizacion LabX
 
-## **Crear el entorno de trabajo entre el servidor y los nodos gestionados**
-
-1. Crear el usuario ansible en el nodo de gestion o tower y asignarle el password redhat, valide el UID del usuario para mantener ese mismo UID en los clientes.
-```
-[root@server08 ~]# useradd ansible
-[root@server08 ~]# id ansible
-uid=1000(ansible) gid=1000(ansible) groups=1000(ansible)
-[root@server08 ~]# echo "redhat" | passwd --stdin ansible
-```
-
-
-2. Configurarle permisos sudo al usuario ansible en el nodo de control
-```
-[root@server08 ~]# echo "ansible ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/ansible
-[root@server08 ~]# cat /etc/sudoers.d/ansible
-ansible ALL=(ALL)       NOPASSWD: ALL
-```
-
-3. Crear par de llaves ssh para el usuario ansible
-```
-[root@server08 ~]# su - ansible
-[root@server08 ~]# ssh-keygen -t rsa -f ~/.ssh/id_rsa -N ""
-```
-
-4. Instalar Python en el nodo administrado
-
-```
-[root@node81 ~]# subscription-manager repos --enable=ansible-2.9-for-rhel-8-x86_64-rpms
-[root@node81 ~]# yum install platform-python -y
-```
-
-5. Crear el usuario ansible en el nodol y asignarle el password redhat, verifique que el UID es el mismo del servidor, en caso de no coincidir pida apoyo al instructor.
-
-```
-[root@node81~]# useradd ansible
-[root@node81 ~]# id ansible
-uid=1000(ansible) gid=1000(ansible) groups=1000(ansible)
-[root@node81 ~]# echo "redhat" | passwd --stdin ansible
-```
-
-6. Configurarle permisos sudo al usuario ansible en el nodo de control
-```
-[root@node81 ~]# echo "ansible ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/ansible
-
-[root@node81 ~]# cat /etc/sudoers.d/ansible
-ansible ALL=(ALL)       NOPASSWD: ALL
-```
-
-Repita los pasos 4 5 y 6 en cada cliente de su infraestructura, nodeX1, nodeX2, nodeX3 y nodeX4
-
-7. Copiar las llaves SSH desde el servidor hacia los clientes ingresando la clave redhat
-```
-[ansible@server08 ~]# ssh-copy-id ansible@node81.opennova.pe
-[ansible@server08 ~]# ssh-copy-id ansible@node82.opennova.pe
-[ansible@server08 ~]# ssh-copy-id ansible@node83.opennova.pe
-[ansible@server08 ~]# ssh-copy-id ansible@node84.opennova.pe
-```
-
-8. Valide la conexion sin contraseña entre el server y los clients
-```
-[ansible@server08 ~]$ ssh node81.opennova.pe "hostname"
-node81.opennova.pe
-[ansible@server08 ~]$ ssh node82.opennova.pe "hostname"
-node82.opennova.pe
-[ansible@server08 ~]$ ssh node83.opennova.pe "hostname"
-node83.opennova.pe
-[ansible@server08 ~]$ ssh node84.opennova.pe "hostname"
-node84.opennova.pe
-```
-
-# Laboratorio 04: Configurando clientes ansible
-<br>- Prepare los clientes ansible en sus estaciones nodeX1, nodeX2, nodeX3 y nodeX4 para que sean gestionados por el server0X.
-
-
 <strong><h1>Credenciales</h1></strong>
 
 <p>Tower utiliza las credenciales para la autenticación al iniciar trabajos en máquinas, sincronizar con fuentes de inventario e importar contenido de proyectos desde un sistema de control de versiones.</p>
@@ -400,7 +326,7 @@ Creamos un nuevo proyecto recordando asociarloa una organizacion, siendo el punt
 
 <strong><h1>Ejecutando Trabajos</h1></strong>
 
-<p>Una vez creado todos los recurosos minimos dentro de nuestra organizacion, podemos crear trabajos que agrupen nuestros recursos minimos, para ello vamos a la seccion de plantillas, pero necesitamos poblar nuestro recurso con algunos playbooks desarrollados en capitulos previos de esta capacitacion, para efectos de este laboratorio cargamos los playbooks de instalar y desinstlar apache</p>
+<p>Una vez creado todos los recurosos minimos dentro de nuestra organización, podemos crear trabajos que agrupen nuestros recursos mínimos, para ello vamos a la seccion de plantillas, pero necesitamos poblar nuestro recurso con algunos playbooks desarrollados en capitulos previos de esta capacitacion, para efectos de este laboratorio cargamos los playbooks de instalar y desinstlar apache</p>
 
 ``` 
 [root@server08 ]# cd /var/lib/awx/projects/test08
