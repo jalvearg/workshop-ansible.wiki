@@ -2,17 +2,15 @@
 
 <p>Una organización es una colección lógica de usuarios , equipos , proyectos e inventarios , y es el nivel más alto en la jerarquía de objetos de Tower.</p>
 
-<p align="left"><img src=""></p>
-
 <br>Puede crear una nueva organización seleccionando el botón +.
-<p align="left"><img src=""></p>
 
 Una organización tiene varios atributos que se pueden configurar:
 
 Ingrese el nombre de su organización (requerido).
 Ingrese una descripción para la organización.
-Introduzca un grupo de instancias en el que ejecutar esta organización.
 Seleccione de la lista del menú desplegable un entorno Ansible virtual personalizado en el que ejecutar esta organización. Este campo solo está presente si se crearon previamente entornos personalizados. Consulte Uso de virtualenv con Ansible Tower en la Guía de actualización y migración de Ansible Tower .
+
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/ans8.1.png"></p>
 
 El número máximo de hosts solo lo puede editar un superusuario para establecer un límite superior en la cantidad de hosts de licencia que puede tener una organización. Establecer este valor en 0 significa que no hay límite.
 
