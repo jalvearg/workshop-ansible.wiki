@@ -26,13 +26,72 @@ cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
 
 , requerir revisores y garantizar compilaciones limpias.
 
-# Proyectos en Ansible Tower
+<strong><h1>Usuarios</h1></strong>
 
-Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower. Estos playbooks residen en la instancia de Ansible Tower o en un sistema de control de versiones de código fuente compatible con Tower.
+<p>Un usuario es alguien que tiene acceso a Tower con permisos y credenciales asociados. Acceda a la página Usuarios haciendo clic en el icono de usuariosicono Usuarios ( ) de la barra de navegación izquierda. La página Usuarios le permite administrar todos los usuarios de Tower. La lista de usuarios puede ordenarse y buscarse por nombre de usuario , nombre o apellido y haga clic en los encabezados para alternar su preferencia de clasificación.</p>
 
-<br><strong>Creación de proyecto </strong>
+Para crear un nuevo usuario:
 
-![Creación de proyecto](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab1.png)
+Haga clic en el agregarbotón, que abre el cuadro de diálogo Crear usuario.
+
+<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible006.png?raw=true"></p>
+
+
+Ingrese los detalles apropiados en los siguientes campos obligatorios:
+
+Primer nombre
+
+Apellido
+
+Organización (elija entre una organización existente; esta es la organización predeterminada si está utilizando una licencia de nivel autosoportado).
+
+Correo electrónico
+
+Nombre de usuario
+
+Contraseña
+
+Contraseña de confirmación
+
+Tipo de usuario
+
+
+Se pueden asignar tres tipos de usuarios de torre:
+
+Usuario normal : los usuarios normales tienen acceso de lectura y escritura limitado a los recursos (como inventario, proyectos y plantillas de trabajo) para los que se le han otorgado los roles y privilegios adecuados a ese usuario.
+
+Auditor del sistema : los auditores heredan implícitamente la capacidad de solo lectura para todos los objetos dentro del entorno de la torre.
+
+Administrador del sistema : un administrador del sistema de la torre (también conocido como superusuario) tiene privilegios completos de administración del sistema para la torre, con privilegios completos de lectura y escritura en toda la instalación de la torre. Un administrador del sistema suele ser responsable de gestionar todos los aspectos de la torre y de delegar las responsabilidades del trabajo diario a varios usuarios. ¡Asignar con precaución!
+
+<p align="left"><img src=""></p>
+
+
+Al hacer clic en Usuarios (junto a Detalles al ver su organización), se muestran todos los Usuarios asociados con esta Organización. Un usuario es alguien con acceso a Tower con roles y credenciales asociados. Agregar un usuario a una organización lo agrega solo como miembro, la especificación de un rol para el usuario se puede hacer en la pestaña Permisos , como se muestra en el ejemplo a continuación.
+
+<p align="left"><img src=""></p>
+
+Al hacer clic en un usuario, aparecen los detalles de ese usuario, lo que le permite revisar, otorgar, editar y eliminar los permisos asociados para ese usuario.
+
+Para agregar un usuario a una organización, el usuario ya debe estar creado en Tower. Para agregar usuarios existentes a la Organización:
+
+Haga clic en el boton +.
+
+Seleccione uno o más usuarios de la lista de usuarios disponibles haciendo clic en la casilla de verificación junto a los usuarios para agregarlos como miembros de la organización.
+
+<p align="left"><img src=""></p>
+
+Al hacer clic en Permisos (junto a Usuarios cuando visualiza su organización), le permite administrar fácilmente los permisos para esta organización.
+
+<p align="left"><img src=""></p>
+
+
+# Laboratorio: Crear Usuarios
+<br>- Crear los siguientes usuarios en su organización, considerando que X es su numero de alumno
+<br>   - primera letra de su nombre+apellido = Administrador de la plataforma
+<br>   - adminX = Administrador de la organizacion LabX
+<br>   - userX = Ejecutor de la organizacion LabX
+
 
 
 <strong><h1>Credenciales</h1></strong>
