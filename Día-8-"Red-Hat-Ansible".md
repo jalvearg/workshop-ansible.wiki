@@ -67,21 +67,11 @@ Haga clic en Guardar cuando termine.
 <p>Un inventario es una colección de hosts contra los que se pueden iniciar trabajos, al igual que un archivo de inventario de Ansible. Los inventarios se dividen en grupos y estos grupos contienen los hosts reales. Los grupos pueden obtenerse manualmente, ingresando nombres de host en Tower, o desde uno de los proveedores de nube admitidos por Ansible Tower.</p>
 
 Para crear un inventario manual vamos a la sección inventarios y agregamos un inventario nuevo
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/crear_inventario1.png"></p>
 
 Ingresamos a la seccion de servidores y agregamos un servidor
-<p align="left"><img src=""></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/host_inventario.png"></p>
 
-Agregamos al cliente de nuestra infra
-<p align="left"><img src=""></p>
-
-Validamos la disponibilidad del nodo seleccionando y dando click al botón de ejecutar comandos.
-<p align="left"><img src=""></p>
-
-Seleccionamos el modulo PING y la credencial de los pasos anteriores
-<p align="left"><img src=""></p>
-
-Varifique que la salida del sistema indique que el nodo es alcanzable
 
 # Laboratorio: Creando Inventarios
 <br>- Cree un inventario general llamado **Por Definir** que incluya su nodo cliente.
@@ -170,29 +160,15 @@ install_apache.yaml  uninstall_apache.yaml
 ``` 
 
 Con estos recursos .yaml podemos ir a la seccion de plantillas y agregamos una nueva plantilla de trabajo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible022.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/crear_plantilla1.png"></p>
 
 
 Creamos la plantilla de trabajo indicando el nombre,inventario, proyecto, playbook de instalacion de apache y la credencial
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible023.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/plantilla.png"></p>
 
 Tambien debemos activar el check de elevacion de privilegios
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible024.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/privilegios.png"></p>
 
-De la misma manera creamos una plantilla de trabajo para la desintalacion de apache, pero con el playbook de desinstalar y con el check de privilegios
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible025.png?raw=true"></p>
-
-Nos deslogueamos con el uuario admin y nos logueamos con el usuaro userX sin privilegios administrativos creado en pasos previos e ingresamos a la seccion de plantillas.
-
-Ejecutamos la plantilla de instalacion
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible026.png?raw=true"></p>
-
-Verificamos la correcta ejecucion de la tarea, tambien podemos abrir navegadores web y validar el acceso del webserver
-
-Ejecutamos la plantilla de desinstalacion
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible027.png?raw=true"></p>
-
-Verificamos que los servidores ya no tienen acceso web
 
 # Laboratorio: Ejecutando tareas
 <br>- Cree 2 plantillas de trabajo, una para instalar el servicio apache y otra para desinstalarlo en sus 4 nodos
