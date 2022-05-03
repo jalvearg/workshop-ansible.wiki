@@ -1,22 +1,5 @@
 <h1>Operaciones avanzadas con Ansible Tower</h1>
-<p>
-<strong>Meta:</strong>
-<br>- Entender los proceso avanzados con Ansible tower, como la integracion con GIT, formularios, worksflows, etc.
-</p>
-<p>
-<strong>Objetivos:</strong>
-<br>- Realizar operaciones avanzadas con Red Hat Ansible Tower(Demostración)
-</p>
-<p>
-<strong>Secciones:</strong>
-<br>-  .(Teórico - Practico)
-<br>- GIT y worksflows.(Teórico)
-<br>- Instalación de Red Hat Ansible. (Demostración)
-</p>
-<p>
-<strong>Laboratorios:</strong>
-<br>- Operaciones avanzadas con Ansible Tower 
-</p>
+
 
 # Integracion con GIT
 
