@@ -148,15 +148,13 @@ Creamos un proyecto nuevo, primero debemos definir un espacio de trabajo, para e
 [root@server08 ~]$ mkdir prueba01
 ``` 
 
-Ahora que tenemos el espacio de trabajo del proyecto podemos ingresar a la interface web
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible020.png?raw=true"></p>
 
-Creamos un nuevo proyecto recordando asociarloa una organizacion, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible021.png?raw=true"></p>
+
+Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
+<p align="left"><img src=""></p>
 
 # Laboratorio: Creando Proyectos
-<br>- Utilizando el terminal de linux en su servidor, cree un espacio de trabajo para su proyecto TestX
-<br>- Cree el proyecto TestX que pertenesca a su organizacion LabX
+<br>- Cree el proyecto **Por Definir** que pertenezca a su organización
 
 <strong><h1>Ejecutando Trabajos</h1></strong>
 
