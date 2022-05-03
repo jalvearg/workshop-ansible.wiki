@@ -83,11 +83,6 @@ Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower
 ![Creación de proyecto apuntando a git](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/gitlab-proyecto-tower.png)
 
 
-
-# Laboratorio 04: Configurando clientes ansible
-<br>- Prepare los clientes ansible en sus estaciones nodeX1, nodeX2, nodeX3 y nodeX4 para que sean gestionados por el server0X.
-
-
 <strong><h1>Credenciales</h1></strong>
 
 <p>Tower utiliza las credenciales para la autenticación al iniciar trabajos en máquinas, sincronizar con fuentes de inventario e importar contenido de proyectos desde un sistema de control de versiones.</p>
