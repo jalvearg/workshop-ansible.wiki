@@ -107,7 +107,12 @@ Opcionalmente, ingrese o seleccione el nombre de la organización a la que está
 Ingrese o seleccione el tipo de credencial que desea crear. Para nuestro laboratorio sera credencial del tipo maquina.
 
 
-Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales. Para nuestro laboratorio usamos el usuario root con la clave redhat.
+
+Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales.
+
+![Credenciales](https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/Credencial_tipo_maquina.png)
+
+ Para nuestro laboratorio usamos el usuario root con la clave redhat.
 
 Haga clic en Guardar cuando termine.
 
