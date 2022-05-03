@@ -40,11 +40,10 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 
 Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower. Estos playbooks residen en la instancia de Ansible Tower o en un sistema de control de versiones de código fuente compatible con Tower.
 
+<br><strong>Creación de proyecto Gitlab </strong>
 
+<br><strong>Creación de credencial en ansible tower</strong>
 
-** Creación de Proyecto en git **
+<br><strong>Creación de proyecto apuntando a git </strong>
 
-** Creación de credencial en ansible tower **
-
-** Creación de proyecto apuntando a git **
 
