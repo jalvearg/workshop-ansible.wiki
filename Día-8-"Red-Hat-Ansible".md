@@ -67,7 +67,17 @@ Los proyectos son colecciones lógicas de playbooks de ansibles en Ansible Tower
 
 ![Creación de proyecto Gitlab](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab1.png)
 
+
+![Obtencion de URL](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab2.png)
+
+
+
 <br><strong>Creación de credencial en ansible tower</strong>
+
+![Creación de credencial en ansible tower](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/Gitlab-credencial.png)
+
 
 <br><strong>Creación de proyecto apuntando a git </strong>
 
+
+![Creación de proyecto apuntando a git](https://github.com/jalvearg/workshop-wiki/blob/0dbb114ed901c7a918c76ec5e48ffca8b1637aef/images/gitlab-proyecto-tower.png)
