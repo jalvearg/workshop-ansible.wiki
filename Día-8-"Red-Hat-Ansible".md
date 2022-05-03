@@ -19,12 +19,28 @@ cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
 <br>Borre algunos plantillas de trabajo de su infraestructura(sin borrar los archivos .yaml)
 <br>Restaure su plataforma desde un respaldo anterior.
 
+<strong><h1>¿Qué es una organización?</h1></strong>
 
+<p>Una organización es una colección lógica de usuarios , equipos , proyectos e inventarios , y es el nivel más alto en la jerarquía de objetos de Tower.</p>
 
-<h1>Operaciones avanzadas con Ansible Tower</h1>
+<p align="left"><img src=""></p>
 
+<br>Puede crear una nueva organización seleccionando el botón +.
+<p align="left"><img src=""></p>
 
-, requerir revisores y garantizar compilaciones limpias.
+Una organización tiene varios atributos que se pueden configurar:
+
+Ingrese el nombre de su organización (requerido).
+Ingrese una descripción para la organización.
+Introduzca un grupo de instancias en el que ejecutar esta organización.
+Seleccione de la lista del menú desplegable un entorno Ansible virtual personalizado en el que ejecutar esta organización. Este campo solo está presente si se crearon previamente entornos personalizados. Consulte Uso de virtualenv con Ansible Tower en la Guía de actualización y migración de Ansible Tower .
+
+El número máximo de hosts solo lo puede editar un superusuario para establecer un límite superior en la cantidad de hosts de licencia que puede tener una organización. Establecer este valor en 0 significa que no hay límite.
+
+# Laboratorio: Crear una organización Tower
+<br>- Crear una nueva organizacion llamada **Por Definir**.
+<br>- La organización deberá estar limitada a 50 estaciones.
+
 
 <strong><h1>Usuarios</h1></strong>
 
@@ -53,13 +69,13 @@ Contraseña de confirmación
 Tipo de usuario
 
 
-Se pueden asignar tres tipos de usuarios de torre:
+Se pueden asignar tres tipos de usuarios de tower:
 
 Usuario normal : los usuarios normales tienen acceso de lectura y escritura limitado a los recursos (como inventario, proyectos y plantillas de trabajo) para los que se le han otorgado los roles y privilegios adecuados a ese usuario.
 
-Auditor del sistema : los auditores heredan implícitamente la capacidad de solo lectura para todos los objetos dentro del entorno de la torre.
+Auditor del sistema : los auditores heredan implícitamente la capacidad de solo lectura para todos los objetos dentro del entorno de tower.
 
-Administrador del sistema : un administrador del sistema de la torre (también conocido como superusuario) tiene privilegios completos de administración del sistema para la torre, con privilegios completos de lectura y escritura en toda la instalación de la torre. Un administrador del sistema suele ser responsable de gestionar todos los aspectos de la torre y de delegar las responsabilidades del trabajo diario a varios usuarios. ¡Asignar con precaución!
+Administrador del sistema : un administrador del sistema de tower (también conocido como superusuario) tiene privilegios completos de administración del sistema para tower, con privilegios completos de lectura y escritura en toda la instalación de tower. Un administrador del sistema suele ser responsable de gestionar todos los aspectos de tower y de delegar las responsabilidades del trabajo diario a varios usuarios. ¡Asignar con precaución!
 
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/users.png"></p>
 
@@ -81,12 +97,10 @@ Seleccione uno o más usuarios de la lista de usuarios disponibles haciendo clic
 
 
 # Laboratorio: Crear Usuarios
-<br>- Crear los siguientes usuarios en su organización, considerando que X es su numero de alumno
+<br>- Crear los siguientes usuarios en su organización,
 <br>   - primera letra de su nombre+apellido = Administrador de la plataforma
-<br>   - adminX = Administrador de la organizacion LabX
-<br>   - userX = Ejecutor de la organizacion LabX
-
-
+<br>   - **Por Definir** = Administrador de la organización creada
+<br>   - **Por Definir** = Ejecutor de la organizacion Lab
 
 <strong><h1>Credenciales</h1></strong>
 
@@ -98,15 +112,11 @@ Para crear una nueva credencial:
 
 Haga clic en el botón + ubicado en la esquina superior derecha de la pantalla Credenciales.
 
-
-
 Ingrese el nombre de su nueva credencial en el campo Nombre .
 
 Opcionalmente, ingrese o seleccione el nombre de la organización a la que está asociada la credencial.
 
 Ingrese o seleccione el tipo de credencial que desea crear. Para nuestro laboratorio sera credencial del tipo maquina.
-
-
 
 Ingrese los detalles apropiados según el tipo de credencial seleccionado, como se describe en la siguiente sección, Tipos de credenciales.
 
@@ -142,11 +152,9 @@ Ingresamos a la seccion de servidores y agregamos un servidor
 Creamos un proyecto nuevo, primero debemos definir un espacio de trabajo, para ello creamos una carpeta en nuestro servidor
 
 ```
-[root@server08 ~]$ cd /var/lib/awx/projects/
-[root@server08 ~]$ mkdir prueba01
+[root@tower ~]$ cd /var/lib/awx/projects/
+[root@tower ~]$ mkdir test
 ``` 
-
-
 
 Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el punto critico de este laboratorio que sea un proyecto manual que apuntara al recurso creado en el paso anterior
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/project01.png"></p>
@@ -159,8 +167,8 @@ Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el pu
 <p>Una vez creado todos los recursos mínimos dentro de nuestra organización, podemos crear trabajos que agrupen nuestros recursos mínimos, para ello vamos a la seccion de plantillas, pero necesitamos poblar nuestro recurso con algunos playbooks desarrollados en capítulos previos de esta capacitacion, para efectos de este laboratorio cargamos los playbooks de instalar y desinstlar apache</p>
 
 ``` 
-[root@server08 ]# cd /var/lib/awx/projects/test08
-[root@server08 test08]# vi install_apache.yaml
+[root@tower ]# cd /var/lib/awx/projects/test
+[root@tower test]# vi install_apache.yaml
 ---
 - name: This sets up an httpd webserver
   hosts: all
@@ -190,7 +198,7 @@ Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el pu
 
 ```
 ```
-[root@server08 test08]# vi uninstall_apache.yaml
+[root@tower test]# vi uninstall_apache.yaml
 ---
 - name: This sets up an httpd webserver
   hosts: all
@@ -210,7 +218,7 @@ Creamos un nuevo proyecto recordando asociarlo a una organización, siendo el pu
       - http
       - https
 
-[root@server08 test08]# ls
+[root@tower test]# ls
 install_apache.yaml  uninstall_apache.yaml
 ``` 
 
@@ -233,14 +241,12 @@ Tambien debemos activar el check de elevacion de privilegios
 # Laboratorio Propuesto
 <br>Con lo aprendido hasta ahora, cree las siguientes plantillas de trabajo considerando que X es su numero de alumno
 <br>
-<br>A01 - Instalar el servicio apache en el inventario ProdX el cual contiene el servidor nodeX1 y nodeX2
-<br>A02 - Instalar el servicio vsftpd con el inventario DevX el cual contiene el servidor nodeX3
-<br>A03 - Instalar los servicios apache y vsfptd con el inventario QAX el cual contiene el servidor nodeX4
-<br>B01 - Desinstalar el servicio apache en el inventario ProdX el cual contiene el servidor nodeX1 y nodeX2
-<br>B02 - desinstalar el servicio vsftpd con el inventario DevX el cual contiene el servidor nodeX3
-<br>B03 - Desinstalar los servicios apache y vsfptd con el inventario QAX el cual contiene el servidor nodeX4
+<br>A01 - Instalar el servicio apache 
+<br>A02 - Instalar el servicio vsftpd 
+<br>B01 - Desinstalar el servicio apache
+<br>B02 - desinstalar el servicio vsftpd
 <br>
-<br>Todos los recursos seran parte del proyecto AlumnoX con su espacio de trabajo propio
+<br>Todos los recursos seran parte del proyecto con su espacio de trabajo propio
 <br>La plantillas deberan ser ejecutada por el usuario alumnoX solo con permisos de ejecucion
 
 <br>
@@ -280,64 +286,3 @@ Playbook de instalaciond de vsftpd
       state: restarted
 
 ``` 
-
-Para instalar apache y vsftpd considerar crear un nuevo playbook que involucre ambos contenidos por ejemplo crear un playbook de nombre **install_apache_and_vsftpd.yaml** con el siguiente contenido:
-
-```
----
-- name: This sets up an httpd webserver
-  hosts: all
-  tasks:
-  - name: Install apache packages
-    yum:
-      name: httpd
-      state: present
-  - name: ensure httpd is running
-    service:
-      name: httpd
-      state: started
-  - name: Open port 80 for http access
-    firewalld:
-      service: http
-      permanent: true
-      state: enabled
-  - name: Open port 443 for https access
-    firewalld:
-      service: https
-      permanent: true
-      state: enabled
-  - name: Restart the firewalld service to load in the firewall changes
-    service:
-      name: firewalld
-      state: restarted
-
-- name: This sets up an vsftp webserver
-  hosts: all
-  tasks:
-  - name: Install vsftpd packages
-    yum:
-      name: vsftpd
-      state: present
-  - name: ensure vsftpd is running
-    service:
-      name: vsftpd
-      state: started
-  - name: Open port 21 for ftp access
-    firewalld:
-      service: ftp
-      permanent: true
-      state: enabled
-  - name: replace line
-    lineinfile:
-      path: /etc/vsftpd/vsftpd.conf
-      regexp: '^anonymous_enable='
-      line: anonymous_enable=YES
-  - name: Restart the firewalld service to load in the firewall changes
-    service:
-      name: firewalld
-      state: restarted
-  - name: Restart vsftpd
-    service:
-      name: vsftpd
-      state: restarted
-```
