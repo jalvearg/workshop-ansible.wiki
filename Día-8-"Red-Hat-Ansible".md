@@ -61,12 +61,12 @@ Auditor del sistema : los auditores heredan implícitamente la capacidad de solo
 
 Administrador del sistema : un administrador del sistema de la torre (también conocido como superusuario) tiene privilegios completos de administración del sistema para la torre, con privilegios completos de lectura y escritura en toda la instalación de la torre. Un administrador del sistema suele ser responsable de gestionar todos los aspectos de la torre y de delegar las responsabilidades del trabajo diario a varios usuarios. ¡Asignar con precaución!
 
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/users.png"></p>
 
 
 Al hacer clic en Usuarios (junto a Detalles al ver su organización), se muestran todos los Usuarios asociados con esta Organización. Un usuario es alguien con acceso a Tower con roles y credenciales asociados. Agregar un usuario a una organización lo agrega solo como miembro, la especificación de un rol para el usuario se puede hacer en la pestaña Permisos , como se muestra en el ejemplo a continuación.
 
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user2.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/user2.png"></p>
 
 Al hacer clic en un usuario, aparecen los detalles de ese usuario, lo que le permite revisar, otorgar, editar y eliminar los permisos asociados para ese usuario.
 
@@ -76,7 +76,7 @@ Haga clic en el boton +.
 
 Seleccione uno o más usuarios de la lista de usuarios disponibles haciendo clic en la casilla de verificación junto a los usuarios para agregarlos como miembros de la organización.
 
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/b88c003313bc6227b1905901961a919866cfc843/images/user_org.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6c263e9f5e2054e2d5072d1d82623bcbcc8f1493/images/user_org.png"></p>
 
 
 
