@@ -49,7 +49,7 @@ Creamos la nueva credencial con el tipo FUENTE DE CONTROL y las credenciales de 
 
 Luego agregamos un nuevo proyecto
 Ingresamos los datos del proyecto considerando las credenciales creadas anterioremente y otros datos propios del repositorio GIT
-<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/Gitlab3.png"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/67b0589a8a084c5fee6445a12531bea15dc8cade/images/git-projetc.png"></p>
 
 Con el proyecto git listo, creamos una nueva plantilla de trabajo. Al crear la nueva plantilla de trabajo, seleccionamos el proyecto de git y vemos que los playbooks en el ya estan disponibles
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6e57e5b20c917f4def10039f201e1f9c9fd7fce7/images/plantilla-git.png"></p>
