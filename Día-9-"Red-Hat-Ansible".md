@@ -34,71 +34,10 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 <br>Los equipos pueden configurar GitHub y Azure DevOps para aplicar flujos de trabajo y procesos coherentes en todo el equipo. Pueden configurar directivas de rama para asegurarse de que las solicitudes de extracción cumplen los requisitos antes de su finalización. Las directivas de rama protegen ramas importantes al evitar inserciones directas, requerir revisores y garantizar compilaciones limpias.
 
 
-**Inicializando el repositorio GIT**
-
-Para inicializar el repositorio creado en el paso anterior, usaremos la linea de comandos desde el serverX considerando el usuario alumnoX en el repositorio tower.
-
-```
-mkdir tower
-cd tower
-touch README.md
-echo "Primer GIT del alumno" > README.md
-git init
-git add README.md
-git commit -m "first commit"
-git remote add origin http://192.168.10.190:3000/alumno08/tower.git
-git push -u origin master
-```
-Validamos la inicializacion del git
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible035.png?raw=true"></p>
-
-**Actualizando el repositorio GIT**
-
-Para agregar nuevos archivos al repositorio, usamos el siguiente procedimiento, considerando que quisiera agregar los archivos /etc/hosts y /etc/fstab
-
-
-```
-cd tower
-cp /etc/fstab .
-cp /etc/hosts .
-git add *
-git commit -m "Actualizacion 01" *
-git push -u origin master
-```
-
-Validamos la actualizacion del git
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible036.png?raw=true"></p>
-
-Para borrar archivos del git usamos
-
-```
-cd tower
-git rm fstab
-git commit -m "Actualizacion 02" fstab
-git push -u origin master
-
-```
-Validamos la actualizacion del git
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible037.png?raw=true"></p>
-
-
-Si quisieramos obtener la informacion del git usamos los comandos
-
-```
-cd /tmp
-git clone http://192.168.10.190:3000/alumno08/tower.git
-cd tower
-ls -l
-```
 
 # Laboratorio 01
-<br>Cree un usuario alumnoX en el git server http://192.168.10.190:3000 donde X es su nuemro de alumno
 <br>Cre un repositorio llamado tower con acceso publico
-<br>Agregue los archivos /etc/fstab /etc/hosts /etc/redhat-release en su repositorio
-<br>Cree una copia de su repositorio publico en /tmp
-<br>Cree un repositorio privado llamado ansible
-<br>Agregue algunos playbooks en su repositorio privado(instalacion e desinstalacion de apache)
-<br>Cree una copia de su repositorio privado en /tmp
+<br>Agregue algunos playbooks en su repositorio (instalacion e desinstalacion de apache)
 <br>
 
 **Creando proyectos con contenido de GIT**
