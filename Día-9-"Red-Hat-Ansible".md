@@ -43,16 +43,13 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 **Creando proyectos con contenido de GIT**
 
 En lugar de crear espacio de trabajo en la ruta /var/lib/awx/projects podemos importar los playbooks desde un GIT que sea gestionado por un area de desarrollo con experiencia en el formato yaml a fin de facilitar el ciclo de pruebas y certificacion de los playbooks. Ansible Tower permite crear proyectos del tipo GIT para ellos necesatamos un git de preferencia privado. El primer paso es crear una credencial que permita el acceso seguro al GIT. En la seccion credenciales agregamos uno nuevo con el boton +
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible038.png?raw=true"></p>
 
 Creamos la nueva credencial con el tipo FUENTE DE CONTROL y las credenciales de acceso del git
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible039.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/Gitlab-credencial.png"></p>
 
 Luego agregamos un nuevo proyecto
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible040.png?raw=true"></p>
-
 Ingresamos los datos del proyecto considerando las credenciales creadas anterioremente y otros datos propios del repositorio GIT
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible041.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/Gitlab3.png"></p>
 
 Con el proyecto git listo, creamos una nueva plantilla de trabajo
 <p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible042.png?raw=true"></p>
