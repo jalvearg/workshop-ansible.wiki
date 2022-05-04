@@ -28,16 +28,13 @@
 <br>Directivas de rama
 <br>Los equipos pueden configurar GitHub y Azure DevOps para aplicar flujos de trabajo y procesos coherentes en todo el equipo. Pueden configurar directivas de rama para asegurarse de que las solicitudes de extracción cumplen los requisitos antes de su finalización. Las directivas de rama protegen ramas importantes al evitar inserciones directas, requerir revisores y garantizar compilaciones limpias.
 
-
-
-# Laboratorio 01
-<br>Cre un repositorio llamado tower con acceso publico
+# Laboratorio (Demostrativo)
+<br>Cree un repositorio llamado tower con acceso publico
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/67b0589a8a084c5fee6445a12531bea15dc8cade/images/Gitlab1.png"></p>
 
 <br>Agregue algunos playbooks en su repositorio (instalacion e desinstalacion de apache)
 <br>
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/2314b89faf1ee057acc4730f96886e22db9bc329/images/playbook-giy.png"></p>
-
 
 **Creando proyectos con contenido de GIT**
 
