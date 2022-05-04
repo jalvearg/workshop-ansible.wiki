@@ -15,6 +15,6 @@ cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
 ```
 
 # Laboratorio
-<br>Respalde su plataforma de ansible tower.
-<br>Borre algunos plantillas de trabajo de su infraestructura(sin borrar los archivos .yaml)
-<br>Restaure su plataforma desde un respaldo anterior.
+<br>Respaldar plataforma de ansible tower.
+<br>Borrar algunas plantillas de trabajo de su infraestructura(sin borrar los archivos .yaml)
+<br>Restaurar plataforma desde el respaldo creado.
