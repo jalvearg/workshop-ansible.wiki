@@ -37,8 +37,12 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 
 # Laboratorio 01
 <br>Cre un repositorio llamado tower con acceso publico
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/67b0589a8a084c5fee6445a12531bea15dc8cade/images/Gitlab1.png"></p>
+
 <br>Agregue algunos playbooks en su repositorio (instalacion e desinstalacion de apache)
 <br>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/2314b89faf1ee057acc4730f96886e22db9bc329/images/playbook-giy.png"></p>
+
 
 **Creando proyectos con contenido de GIT**
 
