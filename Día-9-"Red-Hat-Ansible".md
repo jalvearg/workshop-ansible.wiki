@@ -1,21 +1,16 @@
-# Integracion con GIT
-
-Git es un sistema de control de versiones distribuido. Esto significa que un clon local del proyecto es un repositorio de control de versiones completo. Estos repositorios locales plenamente funcionales permiten trabajar sin conexión o de forma remota fácilmente. Los desarrolladores confirman su trabajo localmente y, a continuación, sincronizan su copia del repositorio con la copia en el servidor. Este paradigma es distinto del control de versiones centralizado, donde los clientes deben sincronizar el código con un servidor antes de crear nuevas versiones.
-
-La flexibilidad y popularidad de Git lo convierten en una excelente opción para cualquier equipo. Muchos desarrolladores y egresados de la universidad ya saben cómo usar Git. La comunidad de usuarios de Git ha creado muchos recursos para entrenar a los desarrolladores y la popularidad de Git facilita la ayuda cuando es necesario. Casi todos los entornos de desarrollo tienen compatibilidad con Git y las herramientas de línea de comandos de Git se ejecutan en todos los sistemas operativos principales.
+# Integración con GIT
 
 <br><strong>Ventajas de Git</strong>
 
 <br>Desarrollo simultáneo
 <br>Todos tienen su propia copia local de código y pueden trabajar simultáneamente en sus propias ramas. Git funciona sin conexión, ya que casi todas las operaciones son locales.
 
-
 <br>Versiones más rápidas
-<br>Las ramas permiten un desarrollo flexible y simultáneo. La rama principal contiene código estable y de alta calidad del que se libera. Las ramas de características contienen trabajo en curso, que se combinan en la rama principal tras la finalización. Al separar la rama de versión del desarrollo en curso, es más fácil administrar el código estable y enviar actualizaciones más rápidamente.
+<br>Las ramas permiten un desarrollo flexible y simultáneo. Las ramas contienen trabajos en curso, que se combinan en la rama principal tras la finalización. Al separar la rama de versión del desarrollo en curso, es más fácil administrar el código estable y enviar actualizaciones más rápidamente.
 
 
 <br>Integración integrada
-<br>Debido a su popularidad, Git se integra en la mayoría de las herramientas y productos. Cada IDE principal tiene compatibilidad integrada con Git y muchas herramientas admiten integración continua, implementación continua, pruebas automatizadas, seguimiento de elementos de trabajo, métricas e integración de características de informes con Git. Esta integración simplifica el flujo de trabajo diario.
+<br>Debido a su popularidad, Git se integra en la mayoría de las herramientas y productos. Cada IDE principal tiene compatibilidad integrada con Git y muchas herramientas admiten CI/CD, pruebas automatizadas, seguimiento de elementos de trabajo, métricas e integración de características de informes con Git. Esta integración simplifica el flujo de trabajo diario.
 
 
 <br>Soporte técnico de la comunidad sólida
@@ -46,16 +41,16 @@ La flexibilidad y popularidad de Git lo convierten en una excelente opción para
 
 **Creando proyectos con contenido de GIT**
 
-En lugar de crear espacio de trabajo en la ruta /var/lib/awx/projects podemos importar los playbooks desde un GIT que sea gestionado por un area de desarrollo con experiencia en el formato yaml a fin de facilitar el ciclo de pruebas y certificacion de los playbooks. Ansible Tower permite crear proyectos del tipo GIT para ellos necesatamos un git de preferencia privado. El primer paso es crear una credencial que permita el acceso seguro al GIT. En la seccion credenciales agregamos uno nuevo con el boton +
+En lugar de crear espacio de trabajo en la ruta /var/lib/awx/projects podemos importar los playbooks desde un GIT. Ansible Tower permite crear proyectos del tipo GIT. El primer paso es crear una credencial que permita el acceso seguro al GIT. En la sección credenciales agregamos uno nuevo con el boton +.
 
-Creamos la nueva credencial con el tipo FUENTE DE CONTROL y las credenciales de acceso del git
+Creamos la nueva credencial con el tipo FUENTE DE CONTROL y las credenciales de acceso del git.
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/Gitlab-credencial.png"></p>
 
-Luego agregamos un nuevo proyecto
-Ingresamos los datos del proyecto considerando las credenciales creadas anterioremente y otros datos propios del repositorio GIT
+Luego agregamos un nuevo proyecto.
+Ingresamos los datos del proyecto considerando las credenciales creadas anterioremente y otros datos propios del repositorio GIT.
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/67b0589a8a084c5fee6445a12531bea15dc8cade/images/git-projetc.png"></p>
 
-Con el proyecto git listo, creamos una nueva plantilla de trabajo. Al crear la nueva plantilla de trabajo, seleccionamos el proyecto de git y vemos que los playbooks en el ya estan disponibles
+Con el proyecto git listo, creamos una nueva plantilla de trabajo. Al crear la nueva plantilla de trabajo, seleccionamos el proyecto de git y vemos que los playbooks en el ya están disponibles.
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6e57e5b20c917f4def10039f201e1f9c9fd7fce7/images/plantilla-git.png"></p>
 
 Con estos procedimientos ya puede usar el GIT para cargar sus playbooks al proyecto de ansible tower, en caso algun playbooks se actulice pero no aparesca en la plataforma, puede actualizar de forma inmediata con el boton refrescar en el proyecto
