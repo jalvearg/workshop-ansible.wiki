@@ -51,14 +51,11 @@ Luego agregamos un nuevo proyecto
 Ingresamos los datos del proyecto considerando las credenciales creadas anterioremente y otros datos propios del repositorio GIT
 <p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/85503837e66d8e3641f6b9b5e8a692edaefd0d68/images/Gitlab3.png"></p>
 
-Con el proyecto git listo, creamos una nueva plantilla de trabajo
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible042.png?raw=true"></p>
-
-Al crear la nueva plantilla de trabajo, seleccionamos el proyecto de git y vemos que los playbooks en el ya estan disponibles
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible043.png?raw=true"></p>
+Con el proyecto git listo, creamos una nueva plantilla de trabajo. Al crear la nueva plantilla de trabajo, seleccionamos el proyecto de git y vemos que los playbooks en el ya estan disponibles
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6e57e5b20c917f4def10039f201e1f9c9fd7fce7/images/plantilla-git.png"></p>
 
 Con estos procedimientos ya puede usar el GIT para cargar sus playbooks al proyecto de ansible tower, en caso algun playbooks se actulice pero no aparesca en la plataforma, puede actualizar de forma inmediata con el boton refrescar en el proyecto
-<p align="left"><img src="https://github.com/workshopopennova/workshopclaropr/blob/main/images/ansible/ansible044.png?raw=true"></p>
+<p align="left"><img src="https://github.com/jalvearg/workshop-wiki/blob/6e57e5b20c917f4def10039f201e1f9c9fd7fce7/images/refresh.png"></p>
 
 
 
