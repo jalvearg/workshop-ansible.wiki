@@ -60,14 +60,14 @@ Como parte de las operaciones avanzadas en la plataforma Ansible Tower, es impor
 
 ```
 mkdir /var/backup
-cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
+cd /root/ansible-tower-setup-3.8.5-3/
 ./setup.sh -e 'backup_dest=/var/backup/' -b
 ```
 
 Luego borramos una plantilla de workflow en la plataforma y procedemos a restaurar desde el respaldo anterior pero ahora apuntando no solo a la carpeta de backup sino hasta el archivo tar.gz
 
 ```
-cd /root/ansible-automation-platform-setup-bundle-1.2.5-1/
+cd /root/ansible-tower-setup-3.8.5-3/
 ./setup.sh -e 'restore_backup_file=/var/backup/tower-backup-latest.tar.gz' -r
 ```
 
