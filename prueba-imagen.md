@@ -1,1 +1,0 @@
-<p align="left"><img src="https://pps.whatsapp.net/v/t61.24694-24/159359458_863527510879304_8164765281171881818_n.jpg?ccb=11-4&oh=01_AdTcIgiuLZ05SYiK0Awd9oIA0dfqVCVf-lOrSHqauhfivw&oe=64F489F5&_nc_cat=104?raw=true"width="800" height="400"></p>
